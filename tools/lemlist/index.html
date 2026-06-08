@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lemlist review and Veliko Framework | Veliko</title>
+<meta name="description" content="lemlist review with the exact Veliko Framework. Workflow position, prompt patterns, chaining recommendations, and anti patterns from operators.">
+<link rel="canonical" href="https://www.veliko.ai/tools/lemlist/">
+<link rel="icon" type="image/png" href="/logos/veliko-icon.png">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-fvYf0AeXffkajyW5NDrUr.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<meta property="og:title" content="lemlist review and Veliko Framework | Veliko">
+<meta property="og:description" content="lemlist review with the exact Veliko Framework. Workflow position, prompt patterns, chaining recommendations, and anti patterns from operators.">
+<meta property="og:image" content="https://www.veliko.ai/logos/veliko-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.veliko.ai/tools/lemlist/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="lemlist review and Veliko Framework | Veliko">
+<meta name="twitter:image" content="https://www.veliko.ai/logos/veliko-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pancake.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"lemlist","description":"Multichannel outbound platform with a 38-skill Claude Code library and an MCP that lets Veliko run the whole loop from one prompt.","brand":{"@type":"Brand","name":"lemlist"},"url":"https://www.veliko.ai/tools/lemlist/","image":"https://www.veliko.ai/logos/veliko-icon.png","sameAs":["https://get.lemlist.com/skrtwnkxw60i"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.veliko.ai/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://www.veliko.ai/tools/"},{"@type":"ListItem","position":3,"name":"lemlist","item":"https://www.veliko.ai/tools/lemlist/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a paid lemlist plan to use the skills?","acceptedAnswer":{"@type":"Answer","text":"The 38 Claude Code skills are MIT licensed and free. The lemlist MCP server and the platform features it exposes (campaign creation, agentic enrichment, multichannel send) require a lemlist account. The 14 day free trial is enough to validate the full Veliko plus lemlist loop end to end before deciding on a tier."}},{"@type":"Question","name":"What does the lemlist MCP server expose?","acceptedAnswer":{"@type":"Answer","text":"Most operations a paid user has in the lemlist UI — create / edit / pause / delete campaigns, retrieve campaign stats, search leads via `lemleads_search`, write sequences, import leads with deduplication, run a campaign audit. Ask the MCP directly inside Claude Code with \"what lemlist operations can you perform?\" for the current list."}},{"@type":"Question","name":"Which 14 skills ship with Veliko out of the box?","acceptedAnswer":{"@type":"Answer","text":"Source — `people-finder`, `list-builder`, `company-finder`. Reason — `icp-definer`, `persona-definer`, `linkedin-outbound-angle`. Write — `copywriting-first-touch`, `copywriting-follow-up`, `copywriting-vp-sequence`, `copywriting-manager-sequence`, `copywriting-ic-sequence`, `cta-designer`, `outbound-campaign-architect`. Loop — `reply-handler`. The other 24 lemlist skills are out of GTM-OS scope (n8n, slide decks, cold call scripts, generic scrapers, CRM dedupe)."}},{"@type":"Question","name":"How does the MCP authenticate?","acceptedAnswer":{"@type":"Answer","text":"Two options. API key via the `X-API-Key` header, generated in lemlist Settings → Integrations and read by Veliko's `.mcp.json` from `LEMLIST_API_KEY` in the environment. Or OAuth via `claude mcp add --transport http lemlist https://app.lemlist.com/mcp` — tokens are valid for one hour and refresh automatically for 30 days."}},{"@type":"Question","name":"Can I swap lemlist's lead sourcing for Crustdata or PredictLeads?","acceptedAnswer":{"@type":"Answer","text":"Yes. The single vendor rule on this page is for the showcase demo, not a hard architectural rule. Veliko adapters let you swap any source layer in. Use Crustdata or PredictLeads if you need broader firmographic or signal coverage than lemlist's People Database. The reasoning, writing, send, and reply layers stay on lemlist."}},{"@type":"Question","name":"What is the Agentic Enrichment feature?","acceptedAnswer":{"@type":"Answer","text":"A new lemlist feature shipped in April 2026. AI agents automatically research every lead — website, LinkedIn, news, hiring activity — before any message is drafted. The output flows into the copywriting skills so personalization is grounded in real signals rather than firmographics alone."}},{"@type":"Question","name":"Do the skills work without Veliko?","acceptedAnswer":{"@type":"Answer","text":"Yes. Install any skill directly with `npx github:l3mpire/claude-skills <name>` and use it standalone in Claude Code. Veliko adds orchestration, state, dedupe, and the campaign loop on top. The skills are useful alone, more useful together."}}]}</script>
+<link rel="stylesheet" href="/tools/_partials/tool-styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="pk-nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><img src="/logos/veliko-icon.png" alt="Veliko">veliko</a>
+    <ul class="nav-links">
+      <li><a href="/resources/" class="has-chev is-active-section" data-resources-trigger aria-haspopup="true" aria-expanded="false">Resources
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </a></li>
+      <li><a href="/community/" class="">Community</a></li>
+      <li><a href="/webinar" class="">Webinar</a></li>
+      <li><a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://app.iclosed.io/e/acquisition-and-consulting-llp/veliko-implementation-call" target="_blank" rel="noopener" class="nav-cta">See Veliko live in action</a></li>
+    </ul>
+  </div>
+</nav>
+<script>
+(function(){
+  var trigger=document.querySelector('[data-resources-trigger]');if(!trigger)return;
+  if(window.matchMedia&&window.matchMedia('(max-width: 768px)').matches)return;
+  var panel=document.createElement('div');panel.className='resources-panel';panel.setAttribute('role','menu');
+  panel.innerHTML='<a href="/blog/" role="menuitem"><strong>Blog</strong><span>Operator notes and playbooks</span></a><a href="/skills/" role="menuitem"><strong>Free skills</strong><span>Claude Code skills you can clone</span></a><a href="/tools/" role="menuitem"><strong>AI native sales tools</strong><span>The opinionated stack reviews</span></a><a href="/mcps/" role="menuitem"><strong>MCPs</strong><span>Model Context Protocol servers</span></a>';
+  document.body.appendChild(panel);
+  function position(){var r=trigger.getBoundingClientRect();panel.style.top=(r.bottom+12)+'px';panel.style.right=Math.max(16,window.innerWidth-r.right)+'px';panel.style.left='auto';}
+  function open(){position();panel.classList.add('open');trigger.setAttribute('aria-expanded','true');}
+  function close(){panel.classList.remove('open');trigger.setAttribute('aria-expanded','false');}
+  trigger.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;e.preventDefault();panel.classList.contains('open')?close():open();});
+  document.addEventListener('click',function(e){if(panel.contains(e.target)||trigger.contains(e.target))return;close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  window.addEventListener('resize',function(){if(panel.classList.contains('open'))position();});
+  window.addEventListener('scroll',function(){if(panel.classList.contains('open'))position();},{passive:true});
+})();
+</script>
+
+
+<main class="page">
+
+  <div class="breadcrumb"><a href="/">~/veliko</a> / <a href="/tools/">tools</a> / lemlist</div>
+
+  <!-- HERO -->
+  <section class="tool-hero">
+    <div class="container">
+      <div class="tool-hero-inner">
+        <div class="tool-hero-logo">L</div>
+        <div>
+          <div class="hero-badge">Content</div>
+          <h1>lemlist review and the <span class="accent">Veliko Framework</span></h1>
+          <p class="tool-verdict">The first outbound platform that ships its own Claude Code skill library plus an MCP. Veliko runs the whole loop from one prompt against a real lemlist account. Walkthrough page with the video and the orchestration skill at [/skills/lemlist-campaign-from-icp/](/skills/lemlist-campaign-from-icp/).</p>
+          <div class="hero-cta-row">
+            <a href="https://get.lemlist.com/skrtwnkxw60i" target="_blank" rel="noopener sponsored" class="hero-cta-btn" onclick="if(window.plausible){plausible('Outbound Click',{props:{target:'Try lemlist'}})}">Try lemlist <span class="arrow">→</span></a>
+            <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener" class="hero-cta-repo" onclick="if(window.plausible){plausible('Outbound Click',{props:{target:'Repo from tool page'}})}">View the integration on GitHub <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glance">
+        <div class="glance-cell glance-fit">
+          <div class="glance-label">Veliko Fit Score</div>
+          <div class="glance-value">9/10</div>
+        </div>
+        
+      <div class="glance-cell">
+        <div class="glance-label">Pricing</div>
+        <div class="glance-value">from $59/mo</div>
+      </div>
+      <div class="glance-cell">
+        <div class="glance-label">Trial</div>
+        <div class="glance-value">14 days free</div>
+      </div>
+      <div class="glance-cell">
+        <div class="glance-label">Skills</div>
+        <div class="glance-value">38 open source</div>
+      </div>
+        <div class="glance-cell">
+          <div class="glance-label">Last reviewed</div>
+          <div class="glance-value">2026-05-18</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- WHAT IT DOES -->
+  <section class="tool-section">
+    <div class="container-narrow">
+      <div class="eyebrow">What it does</div>
+      <h2>lemlist, plainly</h2>
+      <p>lemlist is a multichannel outbound platform — email, LinkedIn, calls — with a built in people database, intent signals, and a 14 day free trial. In April 2026 it shipped two things that change how it pairs with Veliko: a library of 38 open source Claude Code skills (icp definition, persona definition, list building, sequence writing, reply handling, and more) plus an MCP server at `https://app.lemlist.com/mcp` that exposes most platform operations as Claude Code tools.</p>
+<p>Stack alone, the 38 skills are atomic verbs. They take inputs, produce outputs, and forget. Veliko is the missing layer above them. Veliko owns the campaign state in SQLite, routes by seniority, picks the right lemlist skill for each lead, calls the lemlist MCP to push the campaign live, then loops replies back through lemlist&#39;s reply handler skill. From one Claude Code prompt, the whole outbound loop runs end to end against a real lemlist account.</p>
+<p>The single vendor rule on this page: every node in the showcase workflow is lemlist. Source uses lemlist&#39;s People Database via the `lemleads_search` MCP operation. Enrichment is the new lemlist Agentic Enrichment that runs AI agents over every lead before any message is drafted. Writing uses lemlist&#39;s seniority routed copywriting skills. Sending is lemlist&#39;s own multichannel engine. Reply handling is lemlist&#39;s reply handler skill. Other lead sourcing options can plug in as swap in adapters, but they are not on the demo path.</p>
+    </div>
+  </section>
+
+  <!-- WHERE IT SLOTS IN -->
+  <section class="tool-section alt-bg">
+    <div class="container-narrow">
+      <div class="eyebrow">Where it slots in</div>
+      <h2>Position in the GTM operating system</h2>
+      <div class="workflow-diagram"><div class="workflow-step">Intake</div><div class="workflow-arrow">→</div><div class="workflow-step">Enrich</div><div class="workflow-arrow">→</div><div class="workflow-step">Score</div><div class="workflow-arrow">→</div><div class="workflow-step">Route</div><div class="workflow-arrow">→</div><div class="workflow-step active">Draft</div><div class="workflow-arrow">→</div><div class="workflow-step">Send</div><div class="workflow-arrow">→</div><div class="workflow-step">Listen</div></div>
+      <p>lemlist sits across the **source**, **draft**, and **send** nodes of Veliko&#39;s topology, with its own loop back on **listen**. Veliko orchestrates the path between them, persists campaign state, and decides which lemlist skill fires for each lead. The lemlist MCP is the bridge that lets Veliko create campaigns, read stats, and pull reply events from inside Claude Code.</p>
+    </div>
+  </section>
+
+  <!-- VELIKO FRAMEWORK -->
+  <section class="tool-section">
+    <div class="container-narrow">
+      <div class="eyebrow">The Veliko Framework</div>
+      <h2>Deploying lemlist inside a Veliko workflow</h2>
+
+      <div class="framework-block">
+        <h3>Workflow position</h3>
+        <p>Multi node. Lead sourcing uses `people-finder` / `list-builder` / `company-finder` skills against lemlist&#39;s People Database. Reasoning uses `icp-definer` / `persona-definer` / `linkedin-outbound-angle`. Writing uses the seniority routed `copywriting-vp-sequence` / `manager-sequence` / `ic-sequence` plus `cta-designer` and `outbound-campaign-architect`. Sending hands off to lemlist&#39;s multichannel platform via the MCP. Replies route through `reply-handler`.
+</p>
+      </div>
+
+      <div class="framework-block">
+        <h3>Prompt patterns</h3>
+        <p class="framework-note">Copy paste prompts for Claude Code that invoke lemlist.</p>
+        <div class="prompt-pattern">Veliko, run a lemlist intent signal trigger for the &quot;HR tech VPs hiring AEs&quot; segment. Use lemlist `people-finder` to source the list, run agentic enrichment, route by seniority through `persona-definer`, draft a three email VP sequence with `copywriting-vp-sequence` plus `cta-designer`, then push to lemlist as campaign &quot;VP HRTech Q2.&quot;
+→ Veliko handles routing and state, lemlist handles everything else.
+</div><div class="prompt-pattern">Veliko, find 50 companies hiring sales engineers in Series B SaaS via lemlist `company-finder`. Filter to companies hiring in the last 14 days. Define personas with `persona-definer`, draft manager level sequences with `copywriting-manager-sequence`, push to lemlist as campaign &quot;SE Hiring Manager.&quot;
+→ No external data provider in this prompt. The whole graph runs against lemlist.
+</div><div class="prompt-pattern">Veliko, on every new reply on the &quot;VP HRTech Q2&quot; lemlist campaign, run lemlist `reply-handler` to draft a response, surface the draft in Notion for human review, log the reply category for the weekly campaign report.
+→ Veliko state plus lemlist primitives equals a reply loop you actually trust.
+</div>
+      </div>
+
+      <div class="framework-block">
+        <h3>Chaining recommendations</h3>
+        <div class="chain-row"><span class="chain-label">Upstream</span><span>lemlist intent signals or `lemleads_search` (MCP) → lemlist `people-finder` / `list-builder` / `company-finder` skills → lemlist Agentic Enrichment</span></div><div class="chain-row"><span class="chain-label">Downstream</span><span>lemlist reasoning skills (`icp-definer`, `persona-definer`, `linkedin-outbound-angle`) → lemlist copywriting skills (seniority routed) → lemlist MCP `create_campaign` → lemlist multichannel send → Veliko `track-campaigns` → lemlist `reply-handler`</span></div>
+      </div>
+
+      <div class="framework-block">
+        <h3>Anti patterns to avoid</h3>
+        <div class="anti-pattern">Don&#39;t ship a campaign from raw lemlist skills without state. The skills are stateless. Without Veliko tracking what&#39;s been sent to whom, you&#39;ll send touch one to the same VP three times. Pipe through Veliko so every send writes to SQLite.</div><div class="anti-pattern">Don&#39;t write copy with the seniority routing skills without first running `persona-definer`. The VP / Manager / IC split is the differentiator. Skipping persona reasoning means the seniority skills pick the wrong template, which costs reply rate.</div><div class="anti-pattern">Don&#39;t push to lemlist via MCP `create_campaign` without a dry run first. Veliko can render the full sequence locally and ask for a one prompt confirmation before the MCP call. Skipping that step has burned campaigns.</div><div class="anti-pattern">Don&#39;t disable lemlist Agentic Enrichment to save credits. The whole point of running this from Claude Code is that enrichment happens before the copywriting skills see the lead — letting them personalize on real signals. Disabling it makes the copy generic and the reply rate drops.</div>
+      </div>
+
+      <div class="framework-block">
+        <h3>Veliko skill availability</h3>
+        <p>Fourteen lemlist skills ship with Veliko out of the box under `.claude/skills/lemlist/`. They cover the full loop: `people-finder`, `list-builder`, `company-finder` (source), `icp-definer`, `persona-definer`, `linkedin-outbound-angle` (reason), `copywriting-first-touch`, `copywriting-follow-up`, `copywriting-vp-sequence`, `copywriting-manager-sequence`, `copywriting-ic-sequence`, `cta-designer`, `outbound-campaign-architect` (write), `reply-handler` (loop). The remaining 24 lemlist skills are available standalone from the upstream repo — install any of them with `npx github:l3mpire/claude-skills &lt;skill-name&gt; --project`. The lemlist MCP at `https://app.lemlist.com/mcp` is pre declared in Veliko&#39;s `.mcp.json` and reads `LEMLIST_API_KEY` from the environment. OAuth is the alternative for interactive use.
+</p>
+        <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system/tree/main/.claude/skills/lemlist-campaign-from-icp" target="_blank" rel="noopener" class="skill-flag available">✓ Veliko skill available. View on GitHub.</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPERATOR TAKE -->
+  <section class="tool-section alt-bg">
+    <div class="container-narrow">
+      <div class="eyebrow">Operator take</div>
+      <h2>Pros, cons, who it's for</h2>
+      <div class="pcw-grid">
+        <div class="pcw-col pros">
+          <h4>Pros</h4>
+          <ul><li>38 open source Claude Code skills cover the full outbound loop, not just sequence writing</li><li>Native MCP server exposes campaign creation, lead search, stats, replies — same operations a paid user has in the UI</li><li>Agentic Enrichment shipped April 2026, AI agents research every lead before any message is drafted</li><li>Three published price tiers, 14 day free trial, no card to start</li><li>One vendor for source, enrich, write, send, reply. No 5 contracts to stitch together.</li><li>Skills are MIT, bundled into Veliko with full attribution. Update from upstream any time.</li></ul>
+        </div>
+        <div class="pcw-col cons">
+          <h4>Cons</h4>
+          <ul><li>The whole point of running through Veliko is to keep state outside lemlist. Sending raw from lemlist&#39;s UI skips the routing logic, so the value of this integration only lands if you commit to Claude Code as the entry point.</li><li>The seniority routed copywriting skills require a real persona analysis first. Skip `persona-definer` and the copy reverts to generic.</li><li>Multichannel send (email plus LinkedIn plus calls) sits on the Multichannel Expert tier or higher. The Email Pro tier supports the skills and MCP but not the LinkedIn or call channels.</li><li>lemlist&#39;s intent signals are good but not as broad as a dedicated company signal provider (PredictLeads, Crustdata). For deep firmographic enrichment you&#39;ll still want to swap in an adapter.</li></ul>
+        </div>
+        <div class="pcw-col who">
+          <h4>Who it's for</h4>
+          <ul><li>GTM engineers who want one outbound vendor and one orchestration layer (Veliko), not five vendors and a Zapier graph</li><li>Founders running their own outbound from Claude Code who want a real platform underneath</li><li>Agencies managing multiple client campaigns who want the same Claude Code prompts to drive different lemlist accounts via `--tenant`</li><li>Operators evaluating whether AI native outbound is real — the 14 day free trial plus the 38 open source skills are the cheapest way to find out</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="tool-section">
+    <div class="container-narrow">
+      <div class="eyebrow">Pricing reality</div>
+      <h2>What you'll really spend</h2>
+      <p>lemlist runs three published tiers. The Email Pro plan opens the door at $59 per user per month with email sending, warm up, and the core sequence engine. The Multichannel Expert plan steps up to $99 per user per month and adds LinkedIn outreach, calls, and the AI personalization features. The Outreach Scale plan at $159 per user per month adds advanced multi account, send reputation tools, and higher seat caps. The 38 Claude Code skills and the MCP server are available across all paid tiers, with the MCP exposing the same operations a paid user has in the UI. A 14 day free trial covers all tiers, no card required.</p>
+      <div class="pricing-grid">
+    <div class="pricing-col">
+      <h4>Email Pro</h4>
+      <div class="price">from $59</div>
+      <p>Email only. Sequence engine, warm up, send infrastructure. Right for solo operators or small teams running outbound from one mailbox.</p>
+    </div>
+  
+    <div class="pricing-col">
+      <h4>Multichannel Expert</h4>
+      <div class="price">from $99</div>
+      <p>Adds LinkedIn, calls, AI personalization. The right tier for the Veliko workflow on this page since the demo uses multichannel sequences.</p>
+    </div>
+  
+    <div class="pricing-col">
+      <h4>Outreach Scale</h4>
+      <div class="price">from $159</div>
+      <p>Multi account, advanced send reputation, higher seat caps. For agencies and teams running outbound at scale.</p>
+    </div>
+  </div>
+    </div>
+  </section>
+
+  <!-- ALTERNATIVES -->
+  <section class="tool-section alt-bg">
+    <div class="container-narrow">
+      <div class="eyebrow">Alternatives</div>
+      <h2>Tools to consider instead</h2>
+      <div class="alt-list">
+    <a href="/tools/instantly/" class="alt-row">
+      <div class="alt-name">Instantly</div>
+      <div class="alt-rule">Switch when you want a cheaper email only sequencer and don&#39;t need multichannel or a skill library.</div>
+      <div class="alt-arrow">→</div>
+    </a>
+  
+    <a href="/tools/heyreach/" class="alt-row">
+      <div class="alt-name">HeyReach</div>
+      <div class="alt-rule">Switch when you want LinkedIn native sequencing with stronger native LinkedIn ergonomics.</div>
+      <div class="alt-arrow">→</div>
+    </a>
+  
+    <a href="/tools/outreach/" class="alt-row">
+      <div class="alt-name">Outreach</div>
+      <div class="alt-rule">Switch when you&#39;re at the enterprise tier and need CRM grade reporting plus deep Salesforce integration.</div>
+      <div class="alt-arrow">→</div>
+    </a>
+  </div>
+    </div>
+  </section>
+
+  <!-- STACKS -->
+  <section class="tool-section">
+    <div class="container-narrow">
+      <div class="eyebrow">Stacks</div>
+      <h2>Where lemlist appears in Veliko stacks</h2>
+      <div class="stack-list">
+    <a href="/stacks/ai-native-outbound-stack/" class="alt-row">
+      <div class="alt-name">AI native outbound stack</div>
+      <div class="alt-rule">Send and write layer with built in skill library and MCP</div>
+      <div class="alt-arrow">→</div>
+    </a>
+  </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="tool-section alt-bg">
+    <div class="container-narrow">
+      <div class="eyebrow">FAQ</div>
+      <h2>Frequently asked</h2>
+      <div class="faq-list">
+    <details class="faq-item">
+      <summary>Do I need a paid lemlist plan to use the skills?</summary>
+      <p>The 38 Claude Code skills are MIT licensed and free. The lemlist MCP server and the platform features it exposes (campaign creation, agentic enrichment, multichannel send) require a lemlist account. The 14 day free trial is enough to validate the full Veliko plus lemlist loop end to end before deciding on a tier.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>What does the lemlist MCP server expose?</summary>
+      <p>Most operations a paid user has in the lemlist UI — create / edit / pause / delete campaigns, retrieve campaign stats, search leads via `lemleads_search`, write sequences, import leads with deduplication, run a campaign audit. Ask the MCP directly inside Claude Code with &quot;what lemlist operations can you perform?&quot; for the current list.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>Which 14 skills ship with Veliko out of the box?</summary>
+      <p>Source — `people-finder`, `list-builder`, `company-finder`. Reason — `icp-definer`, `persona-definer`, `linkedin-outbound-angle`. Write — `copywriting-first-touch`, `copywriting-follow-up`, `copywriting-vp-sequence`, `copywriting-manager-sequence`, `copywriting-ic-sequence`, `cta-designer`, `outbound-campaign-architect`. Loop — `reply-handler`. The other 24 lemlist skills are out of GTM-OS scope (n8n, slide decks, cold call scripts, generic scrapers, CRM dedupe).</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>How does the MCP authenticate?</summary>
+      <p>Two options. API key via the `X-API-Key` header, generated in lemlist Settings → Integrations and read by Veliko&#39;s `.mcp.json` from `LEMLIST_API_KEY` in the environment. Or OAuth via `claude mcp add --transport http lemlist https://app.lemlist.com/mcp` — tokens are valid for one hour and refresh automatically for 30 days.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>Can I swap lemlist&#39;s lead sourcing for Crustdata or PredictLeads?</summary>
+      <p>Yes. The single vendor rule on this page is for the showcase demo, not a hard architectural rule. Veliko adapters let you swap any source layer in. Use Crustdata or PredictLeads if you need broader firmographic or signal coverage than lemlist&#39;s People Database. The reasoning, writing, send, and reply layers stay on lemlist.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>What is the Agentic Enrichment feature?</summary>
+      <p>A new lemlist feature shipped in April 2026. AI agents automatically research every lead — website, LinkedIn, news, hiring activity — before any message is drafted. The output flows into the copywriting skills so personalization is grounded in real signals rather than firmographics alone.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>Do the skills work without Veliko?</summary>
+      <p>Yes. Install any skill directly with `npx github:l3mpire/claude-skills &lt;name&gt;` and use it standalone in Claude Code. Veliko adds orchestration, state, dedupe, and the campaign loop on top. The skills are useful alone, more useful together.</p>
+    </details>
+  </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="tool-cta">
+    <div class="container-narrow">
+      <div class="cta-card">
+        <div class="cta-text">
+          <h2>Run lemlist from Claude Code today.</h2>
+          <p>Open source. Your data on your machine.</p>
+        </div>
+        <div class="cta-btns">
+          <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system/tree/main/.claude/skills/lemlist-campaign-from-icp" class="btn btn-primary" target="_blank" rel="noopener">Clone the lemlist Veliko skill</a>
+          <a href="https://app.iclosed.io/e/acquisition-and-consulting-llp/veliko-implementation-call" class="btn btn-secondary" target="_blank" rel="noopener">See Veliko live in action</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tool-meta-footer">Last reviewed 2026-05-18 by Vaishnav S Chandran</div>
+
+</main>
+
+<footer class="pk-footer">
+  <div class="footer-inner">
+    <div class="footer-left">© Veliko by Earleads · 2026</div>
+    <div class="footer-links">
+      <a href="/blog/">Blog</a>
+      <a href="/skills/">Skills</a>
+      <a href="/tools/">Tools</a>
+      <a href="/mcps/">MCPs</a>
+      <a href="/community/">Community</a>
+      <a href="/webinar/">Webinar</a>
+      <a href="/resources/">Resources</a>
+      <a href="/ai-information/">AI Info</a>
+      <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+/* Pancake overrides for individual tool pages.
+   Reskin only — every section, slot, and link from the live page is preserved.
+   Hero, glance, framework, pcw, pricing, alt, faq, cta all use Pancake tokens. */
+.tool-hero{padding:48px 0 24px}
+.tool-hero-inner{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+@media(max-width:700px){.tool-hero-inner{grid-template-columns:1fr;gap:18px}}
+.tool-hero-logo{width:84px;height:84px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:34px;color:var(--pink-deep);overflow:hidden;flex-shrink:0}
+.tool-hero-logo img{width:100%;height:100%;object-fit:contain;padding:12px}
+.tool-hero h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);letter-spacing:-0.03em;line-height:1.05;margin:14px 0 14px;color:var(--text)}
+.tool-hero h1 .accent{color:var(--pink-deep);background:none;-webkit-text-fill-color:initial}
+.tool-verdict{font-size:1.05rem;color:var(--text-secondary);line-height:1.55;font-style:italic;border-left:3px solid var(--pink-deep);padding:4px 0 4px 16px;margin-bottom:18px}
+.hero-cta-row{display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap}
+.hero-cta-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;border:var(--border-thick);border-color:var(--pink-deep);font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:var(--shadow-pink);transition:all 0.15s ease;border-radius:0}
+.hero-cta-btn:hover{box-shadow:2px 2px 0 var(--pink-deep);transform:translate(2px,2px)}
+.hero-cta-btn .arrow{transition:transform 0.15s}
+.hero-cta-note{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted)}
+.hero-cta-repo{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;background:var(--bg-card);color:var(--text);border:var(--border-thick);border-color:var(--text);font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:var(--shadow);transition:all 0.15s ease;border-radius:0}
+.hero-cta-repo:hover{box-shadow:2px 2px 0 var(--text);transform:translate(2px,2px)}
+.hero-cta-repo .arrow{font-family:'JetBrains Mono',monospace;font-weight:700}
+
+/* VIDEO */
+.tool-video{padding-top:36px;padding-bottom:36px}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow-lg);overflow:hidden;margin-top:18px}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* GLANCE */
+.glance{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:36px 0 0;max-width:980px}
+@media(max-width:900px){.glance{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.glance{grid-template-columns:1fr}}
+.glance-cell{padding:18px 20px;background:var(--bg-card);border:var(--border-thick);margin-left:-2.5px;border-radius:0}
+.glance-cell:first-child{margin-left:0}
+.glance-fit{background:var(--pink-wash)}
+.glance-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;font-weight:600}
+.glance-value{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.glance-fit .glance-value{font-size:22px;color:var(--pink-deep)}
+@media(max-width:900px){.glance-cell{border-left:var(--border-thick) !important;margin-left:0 !important;margin-top:-2.5px}.glance-cell:first-child{margin-top:0}}
+
+/* SECTIONS */
+.tool-section{padding:56px 0}
+.tool-section.alt-bg{background:rgba(255,255,255,0.35)}
+.tool-section h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(1.5rem,2.5vw,2rem);letter-spacing:-0.02em;margin-bottom:18px;line-height:1.15}
+.tool-section h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:-0.01em;margin:0 0 10px;color:var(--text)}
+.tool-section p{font-size:1rem;color:var(--text-secondary);line-height:1.65;margin-bottom:12px}
+.tool-section .eyebrow{margin-bottom:12px}
+.framework-note{font-size:13px;color:var(--text-muted);margin-bottom:10px}
+
+/* WORKFLOW DIAGRAM */
+.workflow-diagram{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:20px 0 24px;padding:22px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow)}
+.workflow-step{padding:9px 14px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;background:var(--bg);border:var(--border-thin);color:var(--text-secondary)}
+.workflow-step.active{background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;border-color:var(--pink-deep);box-shadow:2px 2px 0 var(--pink-deep)}
+.workflow-arrow{color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-weight:700}
+
+/* FRAMEWORK BLOCKS */
+.framework-block{padding:22px 24px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow);margin-bottom:16px}
+.framework-block h3{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.framework-block h3::before{content:'';width:8px;height:8px;background:var(--pink-deep);display:inline-block;flex-shrink:0}
+.prompt-pattern{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.55;background:var(--pink-wash);border:var(--border-thin);border-left:3px solid var(--pink-deep);padding:14px 16px;margin:10px 0;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.chain-row{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:8px 0;font-size:14px;color:var(--text-secondary)}
+.chain-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--pink-deep);font-weight:600;min-width:88px}
+.anti-pattern{padding:11px 16px;background:var(--pink-wash);border:var(--border-thin);border-left:3px solid var(--pink-deep);margin:8px 0;font-size:14px;color:var(--text)}
+.anti-pattern::before{content:'⚠ ';color:var(--pink-deep);font-weight:700}
+.skill-flag{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;margin-top:12px;border:var(--border-thin);text-decoration:none;transition:all 0.15s ease}
+.skill-flag.available{background:rgba(72,187,120,0.14);color:#2f855a;border-color:#2f855a;box-shadow:2px 2px 0 #2f855a}
+.skill-flag.available:hover{box-shadow:0 0 0 #2f855a;transform:translate(2px,2px)}
+.skill-flag.requested{background:var(--pink-wash);color:var(--pink-deep);border-color:var(--pink-deep);box-shadow:2px 2px 0 var(--pink-deep)}
+.skill-flag.requested:hover{box-shadow:0 0 0 var(--pink-deep);transform:translate(2px,2px)}
+
+/* PROS / CONS / WHO */
+.pcw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:20px}
+@media(max-width:800px){.pcw-grid{grid-template-columns:1fr}}
+.pcw-col{padding:22px 24px;background:var(--bg-card);border:var(--border-thick);margin-left:-2.5px}
+.pcw-col:first-child{margin-left:0}
+.pcw-col.pros{background:rgba(72,187,120,0.06)}
+.pcw-col.cons{background:var(--pink-wash)}
+.pcw-col h4{font-family:'Outfit',sans-serif;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px}
+.pcw-col.pros h4{color:#2f855a}
+.pcw-col.cons h4{color:var(--pink-deep)}
+.pcw-col.who h4{color:var(--text)}
+.pcw-col ul{list-style:none;padding:0;margin:0}
+.pcw-col li{font-size:14px;line-height:1.55;padding:7px 0;color:var(--text-secondary);padding-left:18px;position:relative}
+.pcw-col li::before{content:'›';position:absolute;left:0;top:7px;color:var(--pink-deep);font-weight:800}
+@media(max-width:800px){.pcw-col{border-left:var(--border-thick) !important;margin-left:0 !important;margin-top:-2.5px}.pcw-col:first-child{margin-top:0}}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:20px}
+@media(max-width:800px){.pricing-grid{grid-template-columns:1fr}}
+.pricing-col{padding:24px;background:var(--bg-card);border:var(--border-thick);margin-left:-2.5px;display:flex;flex-direction:column}
+.pricing-col:first-child{margin-left:0;background:var(--pink-wash)}
+.pricing-col h4{font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;margin-bottom:10px;color:var(--text)}
+.pricing-col .price{font-family:'Outfit',sans-serif;font-size:26px;font-weight:800;color:var(--pink-deep);margin:4px 0 12px;letter-spacing:-0.02em}
+.pricing-col p{font-size:13px;color:var(--text-secondary);line-height:1.5;margin:0}
+@media(max-width:800px){.pricing-col{border-left:var(--border-thick) !important;margin-left:0 !important;margin-top:-2.5px}.pricing-col:first-child{margin-top:0}}
+
+/* ALTERNATIVES + STACKS */
+.alt-list,.stack-list{display:flex;flex-direction:column;gap:0;margin-top:20px}
+.alt-row{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px 22px;background:var(--bg-card);border:var(--border-thick);text-decoration:none;color:inherit;transition:transform 0.15s ease, box-shadow 0.15s ease;box-shadow:var(--shadow);margin-top:-2.5px}
+.alt-row:first-child{margin-top:0}
+.alt-row:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lg)}
+.alt-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;letter-spacing:-0.01em}
+.alt-rule{font-size:13px;color:var(--text-secondary);line-height:1.5}
+.alt-arrow{color:var(--pink-deep);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:18px}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:0;margin-top:20px}
+.faq-item{padding:0;background:var(--bg-card);border:var(--border-thick);margin-top:-2.5px;cursor:pointer}
+.faq-item:first-child{margin-top:0}
+.faq-item summary{font-family:'Outfit',sans-serif;font-size:16px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 24px;color:var(--text)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';font-family:'Outfit',sans-serif;font-weight:700;font-size:22px;color:var(--pink-deep);width:24px;text-align:center;flex-shrink:0;transition:transform 0.2s}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{padding:0 24px 20px;font-size:14.5px;color:var(--text-secondary);line-height:1.65;margin:0}
+
+/* CTA */
+.tool-cta{padding:48px 0 56px}
+.cta-card{padding:36px 40px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow-lg);display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;position:relative;overflow:hidden}
+.cta-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 100% 0,rgba(224,122,149,0.18),transparent 60%);pointer-events:none}
+@media(max-width:700px){.cta-card{grid-template-columns:1fr;text-align:center;padding:28px 24px}}
+.cta-text{position:relative}
+.cta-text h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.6rem;letter-spacing:-0.02em;margin-bottom:8px;line-height:1.15;color:var(--text)}
+.cta-text p{font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.55}
+.cta-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;position:relative}
+@media(max-width:700px){.cta-btns{justify-content:center}}
+.cta-btns .btn{padding:12px 22px;font-size:14px}
+
+/* META FOOTER */
+.tool-meta-footer{padding:24px 0 56px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted)}
+
+/* Breadcrumb truncate */
+.breadcrumb{margin-bottom:8px}
+</style>
+
+<!-- Newsletter slide-up popup (shared with rest of site) -->
+<style>
+.nl-popup{position:fixed;right:24px;bottom:24px;width:360px;max-width:calc(100vw - 32px);background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.6);border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(201,80,110,0.18),0 4px 16px rgba(0,0,0,0.06);z-index:9999;transform:translateY(calc(100% + 32px));opacity:0;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1),opacity 0.4s ease;font-family:'Inter',sans-serif}
+.nl-popup.show{transform:translateY(0);opacity:1}
+.nl-popup-close{position:absolute;top:12px;right:12px;width:28px;height:28px;border:none;background:rgba(26,26,26,0.06);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:rgba(26,26,26,0.5);font-size:16px;line-height:1;transition:background 0.2s,color 0.2s;padding:0}
+.nl-popup-close:hover{background:rgba(26,26,26,0.12);color:#1a1a1a}
+.nl-popup-eyebrow{font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;background:linear-gradient(135deg,#E07A95,#C9506E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.nl-popup-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:600;color:#1a1a1a;margin:0 0 6px;line-height:1.3}
+.nl-popup-sub{font-size:13px;color:rgba(26,26,26,0.6);line-height:1.5;margin:0 0 16px}
+.nl-popup-form{display:flex;gap:8px}
+.nl-popup-input{flex:1;min-width:0;padding:10px 12px;border:1px solid rgba(26,26,26,0.12);border-radius:10px;background:rgba(255,255,255,0.6);font-family:'Inter',sans-serif;font-size:13px;color:#1a1a1a;outline:none;transition:border-color 0.2s,background 0.2s}
+.nl-popup-input:focus{border-color:#E07A95;background:#fff}
+.nl-popup-btn{padding:10px 16px;background:linear-gradient(135deg,#E07A95,#C9506E);color:#fff;border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform 0.2s,box-shadow 0.2s}
+.nl-popup-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(201,80,110,0.3)}
+.nl-popup-btn:disabled{opacity:0.6;cursor:wait;transform:none;box-shadow:none}
+.nl-popup-msg{margin-top:10px;font-size:12px;color:rgba(26,26,26,0.6);min-height:14px}
+.nl-popup-msg.error{color:#C9506E}
+.nl-popup-msg.success{color:#1a1a1a}
+@media(max-width:480px){.nl-popup{right:12px;bottom:12px;left:12px;width:auto}}
+</style>
+<div class="nl-popup" id="nlPopup" role="dialog" aria-label="Subscribe to newsletter" aria-hidden="true">
+  <button class="nl-popup-close" id="nlPopupClose" aria-label="Close">&times;</button>
+  <div class="nl-popup-eyebrow">Weekly newsletter</div>
+  <h3 class="nl-popup-title">GTM engineering, from the inside</h3>
+  <p class="nl-popup-sub">What's actually working in AI-native Go to market. One email, every week. No fluff.</p>
+  <form class="nl-popup-form" id="nlPopupForm">
+    <input type="email" class="nl-popup-input" id="nlPopupEmail" placeholder="you@company.com" required autocomplete="email">
+    <button type="submit" class="nl-popup-btn" id="nlPopupBtn">Subscribe</button>
+  </form>
+  <div class="nl-popup-msg" id="nlPopupMsg"></div>
+</div>
+<script>
+(function(){
+  var STORAGE_KEY='veliko_nl_state_v1';
+  var SESSION_KEY='veliko_nl_session_counted';
+  var SESSION_THRESHOLD=3;
+  var REPROMPT_DAYS=14;
+  var SUBSTACK_URL='https://vaishnavschandran.substack.com/api/v1/free';
+
+  function readState(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{}}catch(e){return{}}}
+  function writeState(s){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}}
+
+  var state=readState();
+  if(state.subscribed){return}
+  if(!sessionStorage.getItem(SESSION_KEY)){
+    sessionStorage.setItem(SESSION_KEY,'1');
+    state.sessions=(state.sessions||0)+1;
+    writeState(state);
+  }
+  if(state.dismissedAt){
+    var elapsedDays=(Date.now()-state.dismissedAt)/(1000*60*60*24);
+    if(elapsedDays<REPROMPT_DAYS){return}
+  }
+  if(state.sessions<SESSION_THRESHOLD){return}
+
+  var popup=document.getElementById('nlPopup');
+  var closeBtn=document.getElementById('nlPopupClose');
+  var form=document.getElementById('nlPopupForm');
+  var emailInput=document.getElementById('nlPopupEmail');
+  var submitBtn=document.getElementById('nlPopupBtn');
+  var msg=document.getElementById('nlPopupMsg');
+
+  function show(){popup.classList.add('show');popup.setAttribute('aria-hidden','false');if(window.plausible){plausible('Newsletter Popup Shown')}}
+  function hide(){popup.classList.remove('show');popup.setAttribute('aria-hidden','true')}
+  function dismiss(){var s=readState();s.dismissedAt=Date.now();writeState(s);hide();if(window.plausible){plausible('Newsletter Popup Dismissed')}}
+
+  closeBtn.addEventListener('click',dismiss);
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=emailInput.value.trim();
+    if(!email){return}
+    submitBtn.disabled=true;
+    msg.className='nl-popup-msg';
+    msg.textContent='Subscribing...';
+    fetch(SUBSTACK_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,first_url:location.href,first_referrer:document.referrer||''})
+    }).then(function(){
+      var s=readState();s.subscribed=true;s.subscribedAt=Date.now();writeState(s);
+      msg.className='nl-popup-msg success';msg.textContent='Check your inbox to confirm.';
+      if(window.plausible){plausible('Newsletter Subscribed')}
+      setTimeout(hide,2200);
+    }).catch(function(){
+      var s=readState();s.subscribed=true;s.subscribedAt=Date.now();writeState(s);
+      msg.className='nl-popup-msg success';msg.textContent='Check your inbox to confirm.';
+      if(window.plausible){plausible('Newsletter Subscribed')}
+      setTimeout(hide,2200);
+    });
+  });
+
+  setTimeout(show,2500);
+})();
+</script>
+
+
+</body>
+</html>

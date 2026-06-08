@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veliko Blog, AI native GTM and operator playbooks</title>
+<meta name="description" content="Notes from operators building the future of GTM. AI-native outbound, GTM engineering, operator playbooks, and Veliko updates.">
+<link rel="icon" type="image/png" href="/logos/veliko-icon.png">
+<meta property="og:title" content="Veliko Blog, AI native GTM and operator playbooks">
+<meta property="og:description" content="Notes from operators building the future of GTM.">
+<meta property="og:image" content="https://www.veliko.ai/logos/veliko-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.veliko.ai/blog">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Veliko Blog, AI native GTM and operator playbooks">
+<meta name="twitter:image" content="https://www.veliko.ai/logos/veliko-icon.png">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-fvYf0AeXffkajyW5NDrUr.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pancake.css">
+<style>
+/* Blog hub overrides — chrome only. All cards inherit .dir-card from pancake.css */
+.blog-hero{padding:32px 0 18px;text-align:center}
+.blog-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:24px auto 36px;max-width:980px}
+.blog-filters .dir-filter{margin-left:-2.5px}
+.blog-filters .dir-filter:first-child{margin-left:0}
+.blog-featured{max-width:980px;margin:0 auto 36px;display:grid;grid-template-columns:1.05fr 1fr;gap:0;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow-lg);text-decoration:none;color:inherit;transition:transform .2s ease,box-shadow .2s ease}
+.blog-featured:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--text)}
+.blog-featured.hidden{display:none}
+.blog-featured-cover{background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;padding:40px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;border-right:var(--border-thick);min-height:300px;position:relative;overflow:hidden}
+.blog-featured-cover::before{content:'';position:absolute;width:420px;height:420px;background:radial-gradient(circle,rgba(255,255,255,0.18),transparent 70%);top:-120px;right:-100px;pointer-events:none}
+.blog-featured-tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;background:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.55);padding:5px 12px;align-self:flex-start;position:relative;z-index:1}
+.blog-featured-headline{font-family:'Outfit',sans-serif;font-size:clamp(1.7rem,2.6vw,2.3rem);font-weight:800;line-height:1.12;letter-spacing:-0.02em;position:relative;z-index:1;max-width:380px}
+.blog-featured-headline em{font-style:italic;font-weight:700;opacity:.95}
+.blog-featured-foot{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;letter-spacing:.06em;text-transform:uppercase}
+.blog-featured-body{padding:40px 40px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.blog-featured-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--pink-deep);text-transform:uppercase;font-weight:600}
+.blog-featured-meta{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);font-weight:600}
+.blog-featured-meta .post-tag{padding:3px 8px;background:var(--pink-wash);border:1.5px solid var(--pink-deep);color:var(--pink-deep)}
+.blog-featured-title{font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:800;letter-spacing:-0.02em;line-height:1.18;color:var(--text);margin:4px 0 0}
+.blog-featured-excerpt{font-size:15px;color:var(--text-secondary);line-height:1.55;margin:0}
+.blog-featured-arrow{margin-top:6px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;color:var(--pink-deep);display:inline-flex;align-items:center;gap:6px}
+/* Post grid uses pancake .dir-grid.three. Card-specific overrides for blog cards: */
+.dir-grid.blog-grid{grid-template-columns:repeat(3,1fr);max-width:1100px;gap:0}
+.dir-grid.blog-grid .dir-card{margin-left:-2.5px;margin-top:-2.5px;min-height:0;padding:0;overflow:hidden}
+.dir-grid.blog-grid .dir-card:nth-child(3n+1){margin-left:0}
+.blog-card .blog-card-cover{aspect-ratio:1200/630;background:var(--pink-wash);overflow:hidden;border-bottom:var(--border-thick)}
+.blog-card .blog-card-cover img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.blog-card:hover .blog-card-cover img{transform:scale(1.03)}
+.blog-card .blog-card-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.blog-card .blog-card-meta{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);font-weight:600;flex-wrap:wrap}
+.blog-card .blog-card-tag{padding:3px 8px;background:var(--pink-wash);border:1.5px solid var(--pink-deep);color:var(--pink-deep)}
+.blog-card .blog-card-source{margin-left:auto;color:var(--text-muted);font-size:10px}
+.blog-card .blog-card-title{font-family:'Outfit',sans-serif;font-size:1.15rem;font-weight:700;line-height:1.25;letter-spacing:-0.01em;color:var(--text);margin:4px 0 0}
+.blog-card .blog-card-excerpt{font-size:14px;color:var(--text-secondary);line-height:1.55;margin:0}
+.blog-card .blog-card-arrow{margin-top:auto;padding-top:14px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;color:var(--pink-deep);display:inline-flex;align-items:center;gap:6px}
+.blog-card.hidden{display:none}
+.blog-empty{display:none;text-align:center;padding:60px 0;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase}
+.blog-nl-cta{max-width:820px;margin:60px auto 80px;padding:48px 40px;text-align:center;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow-lg)}
+.blog-nl-cta h2{font-family:'Outfit',sans-serif;font-size:clamp(1.6rem,2.8vw,2.1rem);font-weight:800;letter-spacing:-0.02em;line-height:1.2;margin-bottom:12px;color:var(--text)}
+.blog-nl-cta p{font-size:15px;color:var(--text-secondary);line-height:1.55;max-width:520px;margin:0 auto 24px}
+.fade-up{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.in{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+  .blog-featured{grid-template-columns:1fr}
+  .blog-featured-cover{border-right:none;border-bottom:var(--border-thick);min-height:220px;padding:32px 28px}
+  .blog-featured-body{padding:32px 28px}
+  .dir-grid.blog-grid{grid-template-columns:repeat(2,1fr)}
+  .dir-grid.blog-grid .dir-card{margin-left:-2.5px}
+  .dir-grid.blog-grid .dir-card:nth-child(3n+1){margin-left:-2.5px}
+  .dir-grid.blog-grid .dir-card:nth-child(2n+1){margin-left:0}
+}
+@media(max-width:680px){
+  .dir-grid.blog-grid{grid-template-columns:1fr}
+  .dir-grid.blog-grid .dir-card{margin-left:0 !important}
+}
+</style>
+<!-- AUTO:JSONLD:START -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.veliko.ai/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.veliko.ai/blog/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","url":"https://www.veliko.ai/blog/","name":"Veliko Blog","description":"Notes from operators building the future of GTM. AI native outbound, GTM engineering, operator playbooks, and Veliko updates.","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}},"blogPost":[{"@type":"BlogPosting","headline":"10 LinkedIn Outreach Mistakes Killing Reply Rates in 2026","url":"https://www.veliko.ai/blog/linkedin-outreach-mistakes/","datePublished":"2026-06-06","dateModified":"2026-06-06","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Ten LinkedIn outreach mistakes operators still ship in 2026. The request copy, the first DM, the follow up streak, the multichannel timing, and the three fixes that move reply rates fastest.","image":"https://www.veliko.ai/blog/hero/linkedin-outreach-mistakes.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Waterfall Enrichment in 2026: The Operator Playbook","url":"https://www.veliko.ai/blog/waterfall-enrichment/","datePublished":"2026-06-05","dateModified":"2026-06-05","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Cascade contact requests through cheap, accurate, then deep search providers. Lift coverage from 55 to 85 percent and land verified contacts at operator economics.","image":"https://www.veliko.ai/blog/hero/waterfall-enrichment.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"10 Ways to Reduce Your Cost Per Booked Meeting in 2026","url":"https://www.veliko.ai/blog/ways-to-reduce-cost-per-meeting/","datePublished":"2026-06-05","dateModified":"2026-06-05","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Ten operator levers that compress cost per booked meeting in 2026. Tool consolidation, agent automation, signal routing, ICP tightening, channel and cadence tuning.","image":"https://www.veliko.ai/blog/hero/ways-to-reduce-cost-per-meeting.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"The 10 Best Sales Engagement Platforms in 2026: An Operator's Map","url":"https://www.veliko.ai/blog/best-sales-engagement-platforms-2026/","datePublished":"2026-06-04","dateModified":"2026-06-04","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Ten sales engagement platforms ranked through an operator lens. The legacy incumbents, the AI native challengers, the vertical specialists, and the orchestration layer that runs underneath all of them.","image":"https://www.veliko.ai/blog/hero/best-sales-engagement-platforms-2026.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Building Your Own GTM Agent: From Claude Code to Production","url":"https://www.veliko.ai/blog/building-your-own-gtm-agent/","datePublished":"2026-06-04","dateModified":"2026-06-04","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"How to build a GTM agent in 2026 from scratch. Runtime, skill, MCPs, guardrails, and a working qualifier you can ship this week.","image":"https://www.veliko.ai/blog/hero/building-your-own-gtm-agent.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Apollo Alternatives in 2026: The Composable Stack vs the Suite","url":"https://www.veliko.ai/blog/apollo-alternatives/","datePublished":"2026-06-03","dateModified":"2026-06-03","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Two reasons teams outgrow Apollo, the composable stack that replaces it by job to be done, and the migration playbook in five steps.","image":"https://www.veliko.ai/blog/hero/apollo-alternatives.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Clay Alternatives in 2026: The Operator's Map","url":"https://www.veliko.ai/blog/clay-alternatives/","datePublished":"2026-06-03","dateModified":"2026-06-03","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Open source, all in one suites, data APIs, and the markdown skill runtime. A fair map of the Clay alternatives worth running in 2026.","image":"https://www.veliko.ai/blog/hero/clay-alternatives.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Veliko vs Amplemarket: Skills vs the All in One AI SDR","url":"https://www.veliko.ai/blog/veliko-vs-amplemarket/","datePublished":"2026-06-02","dateModified":"2026-06-02","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"An honest read on Amplemarket's enterprise AI SDR suite against Veliko's open source operator OS. When each one wins, by team size and motion.","image":"https://www.veliko.ai/blog/hero/veliko-vs-amplemarket.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Veliko vs Reply.io: Composable Outbound vs the Platform Suite","url":"https://www.veliko.ai/blog/veliko-vs-reply-io/","datePublished":"2026-06-02","dateModified":"2026-06-02","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Reply.io is the all in one sales engagement suite with Jason as its AI SDR. Veliko is the markdown operating system that calls MCPs. Here is how to pick.","image":"https://www.veliko.ai/blog/hero/veliko-vs-reply-io.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Veliko vs Instantly: Operator Control vs Volume Sending in 2026","url":"https://www.veliko.ai/blog/veliko-vs-instantly/","datePublished":"2026-06-01","dateModified":"2026-06-01","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Instantly owns the wire. Veliko owns the motion around it. Where each one wins, what they cost together, and the setup serious outbound teams actually run.","image":"https://www.veliko.ai/blog/hero/veliko-vs-instantly.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Veliko vs Smartlead: Markdown Skills or a Template Library","url":"https://www.veliko.ai/blog/veliko-vs-smartlead/","datePublished":"2026-06-01","dateModified":"2026-06-01","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"An operator level comparison of Veliko and Smartlead. Where each one wins, where each one breaks, and why the personalization model is the real fork in the road.","image":"https://www.veliko.ai/blog/hero/veliko-vs-smartlead.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Veliko vs n8n in 2026: GTM Workflows That Actually Compound","url":"https://www.veliko.ai/blog/veliko-vs-n8n/","datePublished":"2026-05-31","dateModified":"2026-05-31","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"An honest comparison of n8n, the horizontal workflow runtime, and Veliko, the vertical GTM operating system. Where each one wins, and how to combine them.","image":"https://www.veliko.ai/blog/hero/veliko-vs-n8n.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Veliko MCPs vs Forge, Smartlead, Amplemarket: Curated vs Bundled","url":"https://www.veliko.ai/blog/veliko-mcps-vs-forge-smartlead-amplemarket/","datePublished":"2026-05-26","dateModified":"2026-05-26","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"The honest comparison between vendor bundled MCP servers and a curated MCP directory built for cold outbound operators.","image":"https://www.veliko.ai/blog/hero/veliko-mcps-vs-forge-smartlead-amplemarket.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Veliko vs Apollo: Agent Stack vs SaaS Database in 2026","url":"https://www.veliko.ai/blog/veliko-vs-apollo/","datePublished":"2026-05-26","dateModified":"2026-05-26","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"The honest operator read on Veliko vs Apollo. Bundled SaaS database, dialer, and sequencer versus an unbundled CLI core with bring your own data and sender.","image":"https://www.veliko.ai/blog/hero/veliko-vs-apollo.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Veliko vs Outreach vs Salesloft: When to Consolidate the SDR Stack","url":"https://www.veliko.ai/blog/veliko-vs-outreach-salesloft/","datePublished":"2026-05-25","dateModified":"2026-05-25","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"An honest three way read on Veliko, Outreach, and Salesloft. Where the per seat platforms still earn their seat, where Veliko replaces them, and the consolidation play for 30 plus rep SDR teams.","image":"https://www.veliko.ai/blog/hero/veliko-vs-outreach-salesloft.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Veliko vs pipe0: The Open Source Clay Alternative Question, Settled","url":"https://www.veliko.ai/blog/veliko-vs-pipe0/","datePublished":"2026-05-25","dateModified":"2026-05-25","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"pipe0 is API enrichment done well. Veliko is the GTM operating system that orchestrates enrichment plus everything around it. Here is the honest comparison.","image":"https://www.veliko.ai/blog/hero/veliko-vs-pipe0.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Veliko vs GTM Skills: Two Takes on the Agentic GTM Operating System","url":"https://www.veliko.ai/blog/veliko-vs-gtm-skills/","datePublished":"2026-05-24","dateModified":"2026-05-24","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"An operator's comparison of two products claiming the same category. Center of gravity, persona fit, where each one breaks, and the honest pick for your team.","image":"https://www.veliko.ai/blog/hero/veliko-vs-gtm-skills.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Outbound vs Inbound in 2026: The Operator Plays Both Sides","url":"https://www.veliko.ai/blog/outbound-vs-inbound/","datePublished":"2026-05-23","dateModified":"2026-05-23","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Outbound vs inbound is the wrong question in 2026. How to wire inbound signals into outbound triggers and run both from one operating system.","image":"https://www.veliko.ai/blog/hero/outbound-vs-inbound.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Veliko vs BlackMagic AI: Two Ways to Ship Open Source GTM in 2026","url":"https://www.veliko.ai/blog/veliko-vs-blackmagic-ai/","datePublished":"2026-05-23","dateModified":"2026-05-23","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"BlackMagic stands up on your cloud. Veliko runs from Claude Code on your machine. Two open source plays, two operator profiles, one honest routing call.","image":"https://www.veliko.ai/blog/hero/veliko-vs-blackmagic-ai.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"LinkedIn Connection Message Templates That Convert in 2026","url":"https://www.veliko.ai/blog/linkedin-connection-message/","datePublished":"2026-05-22","dateModified":"2026-05-22","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Why generic invites die at the inbox, the signal based framework that still works, plus five real examples and the workflow that drafts them at scale.","image":"https://www.veliko.ai/blog/hero/linkedin-connection-message.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"MCP for Sales: The Protocol Under Your GTM Stack","url":"https://www.veliko.ai/blog/mcp-for-sales/","datePublished":"2026-05-22","dateModified":"2026-05-22","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"The protocol underneath the sales stack matters more than the next point tool. Five MCPs to install, how they chain, and the orchestration layer that runs them.","image":"https://www.veliko.ai/blog/hero/mcp-for-sales.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Claude Code for Sales: Why Operators Run Pipeline From the Terminal","url":"https://www.veliko.ai/blog/claude-code-for-sales/","datePublished":"2026-05-21","dateModified":"2026-05-21","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"A developer tool quietly became the best sales runtime of 2026. Here's why operators are ripping out Outreach and Salesforce automations to run pipeline from one prompt.","image":"https://www.veliko.ai/blog/hero/claude-code-for-sales.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"RB2B vs Clearbit: The 2026 Operator Pick for Visitor Identification","url":"https://www.veliko.ai/blog/rb2b-vs-clearbit/","datePublished":"2026-05-21","dateModified":"2026-05-21","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"A fair comparison of RB2B and Clearbit Reveal on coverage, pricing, and integrations, plus where each one fits in a 2026 GTM stack.","image":"https://www.veliko.ai/blog/hero/rb2b-vs-clearbit.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Demand Generation in 2026: From Funnels to Operating Systems","url":"https://www.veliko.ai/blog/demand-generation/","datePublished":"2026-05-20","dateModified":"2026-05-20","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"The operator's guide to modern demand generation. Signals, intent, multi touch, creation vs capture, and the stack that runs the whole motion.","image":"https://www.veliko.ai/blog/hero/demand-generation.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Sales Prospecting in 2026: The Operator Field Manual","url":"https://www.veliko.ai/blog/sales-prospecting/","datePublished":"2026-05-20","dateModified":"2026-05-20","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"A pragmatic field manual for sales prospecting. Define the prospect, source clean data, personalize on real signals, sequence with discipline, learn from every reply.","image":"https://www.veliko.ai/blog/hero/sales-prospecting.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"AI Native Outbound: The Architecture, the Cost, and the Build Path","url":"https://www.veliko.ai/blog/ai-native-outbound/","datePublished":"2026-05-19","dateModified":"2026-05-19","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Define the category, not the buzzword. The six properties, the build vs buy math, and the migration path from AI assisted outbound.","image":"https://www.veliko.ai/blog/hero/ai-native-outbound.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Best Prospecting Tools in 2026: An Operator's Ranked List","url":"https://www.veliko.ai/blog/best-prospecting-tools/","datePublished":"2026-05-19","dateModified":"2026-05-19","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"An honest tier list of the best prospecting tools in 2026. Tier S to Tier C, plus stack recommendations by team size and motion.","image":"https://www.veliko.ai/blog/hero/best-prospecting-tools.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"LinkedIn Outreach Strategy 2026: The Compounding Approach","url":"https://www.veliko.ai/blog/linkedin-outreach-strategy/","datePublished":"2026-05-19","dateModified":"2026-05-19","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Three layers, one rhythm, and the operating system that ties presence, prospecting, and conversation into a LinkedIn outreach strategy that compounds.","image":"https://www.veliko.ai/blog/hero/linkedin-outreach-strategy.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Outbound Prospecting in 2026: The Operator Method That Compounds","url":"https://www.veliko.ai/blog/outbound-prospecting/","datePublished":"2026-05-18","dateModified":"2026-05-18","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"How signal triggered targeting, multi channel orchestration, and a markdown configured operator OS replace the 2020 cold outbound playbook.","image":"https://www.veliko.ai/blog/hero/outbound-prospecting.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"AI Sales Agents in 2026: What Works, What Fails, What to Build","url":"https://www.veliko.ai/blog/ai-sales-agents/","datePublished":"2026-05-17","dateModified":"2026-05-17","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"An honest read on AI sales agents. Which tasks they win, which tasks they break, and the build path operators take when buying a black box stops paying off.","image":"https://www.veliko.ai/blog/hero/ai-sales-agents.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Sales Engagement Platforms in 2026: The Unbundling Playbook","url":"https://www.veliko.ai/blog/sales-engagement-platform/","datePublished":"2026-05-17","dateModified":"2026-05-17","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Outreach and Salesloft built the category. In 2026 the bundle is splitting into four small layers operators run themselves for a fraction of the cost.","image":"https://www.veliko.ai/blog/hero/sales-engagement-platform.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Buying Trigger Outbound in 2026: The Operator Playbook","url":"https://www.veliko.ai/blog/buying-trigger-outbound/","datePublished":"2026-05-16","dateModified":"2026-05-16","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"The operator playbook for buying trigger outbound. Detect, draft, send, and learn from the signals that actually move buyers.","image":"https://www.veliko.ai/blog/hero/buying-trigger-outbound.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"The 2026 GTM Stack: From 15 Tools to One Operating System","url":"https://www.veliko.ai/blog/gtm-stack/","datePublished":"2026-05-16","dateModified":"2026-05-16","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Why every operator builds the 15 tool GTM stack, where the integration glue eats time, and the six tool minimum that runs from one prompt.","image":"https://www.veliko.ai/blog/hero/gtm-stack.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Claude Code for Marketing in 2026: The Skills That Replace Your SaaS Stack","url":"https://www.veliko.ai/blog/claude-code-for-marketing/","datePublished":"2026-05-15","dateModified":"2026-05-15","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"The operator field map for Claude Code for marketing. Five categories of skill, Earleads examples, and the cost picture against Hubspot plus point tools.","image":"https://www.veliko.ai/blog/hero/claude-code-for-marketing.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"ICP Definition in 2026: From Persona to Signal Stack","url":"https://www.veliko.ai/blog/icp-definition/","datePublished":"2026-05-15","dateModified":"2026-05-15","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Persona only ICPs are dead. Signal stack ICPs are how operators actually target in 2026.","image":"https://www.veliko.ai/blog/hero/icp-definition.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"The Agentic GTM Operating System: 2026 Category Definition","url":"https://www.veliko.ai/blog/agentic-gtm-operating-system/","datePublished":"2026-05-14","dateModified":"2026-05-14","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"What the agentic GTM operating system category is, the three properties that define it, and how closed agents like Clay split from open frameworks like Veliko.","image":"https://www.veliko.ai/blog/hero/agentic-gtm-operating-system.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Veliko vs Outreach: AI Native Stack vs Enterprise Sequencer","url":"https://www.veliko.ai/blog/veliko-vs-outreach/","datePublished":"2026-05-14","dateModified":"2026-05-14","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"An honest comparison of Veliko and Outreach. Where the enterprise sequencer still wins, where the operator OS replaces it, and how to run both without paying twice.","image":"https://www.veliko.ai/blog/hero/veliko-vs-outreach.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"How to Migrate from Clay to Veliko Without Breaking Pipeline","url":"https://www.veliko.ai/blog/how-to-migrate-from-clay-to-veliko/","datePublished":"2026-05-13","dateModified":"2026-05-13","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"A step by step migration playbook for operators leaving Clay. Audit tables, map skills, swap providers, run in parallel, cut over without losing a single send.","image":"https://www.veliko.ai/blog/hero/how-to-migrate-from-clay-to-veliko.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Unipile vs PhantomBuster vs HeyReach in 2026: An Honest Comparison","url":"https://www.veliko.ai/blog/unipile-vs-phantombuster-vs-heyreach/","datePublished":"2026-05-13","dateModified":"2026-05-13","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Three architectures for LinkedIn automation in 2026. Browser scraper, official API, and mailbox cluster. What gets you banned, what scales, what to pick.","image":"https://www.veliko.ai/blog/hero/unipile-vs-phantombuster-vs-heyreach.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Veliko vs Clay: When to Use Which in 2026","url":"https://www.veliko.ai/blog/veliko-vs-clay/","datePublished":"2026-05-12","dateModified":"2026-05-12","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"A direct, ICP by ICP comparison of Veliko and Clay. Where each one wins, where each one breaks, and why GTM engineers should run both through Claude Code.","image":"https://www.veliko.ai/blog/hero/veliko-vs-clay.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Lead Enrichment in 2026: Beyond Single Vendor Stacks","url":"https://www.veliko.ai/blog/lead-enrichment/","datePublished":"2026-05-05","dateModified":"2026-05-05","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"The waterfall enrichment pattern that beats single vendor stacks. Crustdata plus FullEnrich, cost economics, and stack picks per ICP.","image":"https://www.veliko.ai/blog/hero/lead-enrichment.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Signal Based Outbound in 2026: The Operator Workflow","url":"https://www.veliko.ai/blog/signal-based-outbound/","datePublished":"2026-05-05","dateModified":"2026-05-05","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"End to end signal triggered outbound. Where the signals come from, how to wire the trigger to the message, and the stack that runs the whole loop.","image":"https://www.veliko.ai/blog/hero/signal-based-outbound.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"The Open Source, Free Clay Alternative for Operators in 2026","url":"https://www.veliko.ai/blog/open-source-clay-alternative/","datePublished":"2026-05-04","dateModified":"2026-05-04","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Honest comparison of Veliko and Clay. What the open source GTM operating system replaces, where Clay still wins, and the migration path.","image":"https://www.veliko.ai/blog/hero/open-source-clay-alternative.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Cold Email Deliverability in 2026: The Infrastructure Playbook","url":"https://www.veliko.ai/blog/cold-email-deliverability/","datePublished":"2026-05-03","dateModified":"2026-05-03","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Why deliverability cratered, how many send domains you need, the warmup ramp that works, sender rotation, content rules, and the monitoring loop that keeps your inbox placement.","image":"https://www.veliko.ai/blog/hero/cold-email-deliverability.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"LinkedIn Automation in 2026: Why Browser Bots Are Dead","url":"https://www.veliko.ai/blog/linkedin-automation/","datePublished":"2026-05-03","dateModified":"2026-05-03","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Behavioral fingerprinting killed scraping. API based automation through Unipile is the new way to run LinkedIn at scale.","image":"https://www.veliko.ai/blog/hero/linkedin-automation.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"AI SDR Tools in 2026: The Operator's Field Map","url":"https://www.veliko.ai/blog/ai-sdr-tools/","datePublished":"2026-04-30","dateModified":"2026-04-30","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Four categories of AI SDR tools, where each one breaks at scale, and the orchestration layer that runs underneath any serious play.","image":"https://www.veliko.ai/blog/hero/ai-sdr-tools.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"B2B Lead Generation in 2026: The Operator Playbook for Compounding Pipeline","url":"https://www.veliko.ai/blog/b2b-lead-generation/","datePublished":"2026-04-30","dateModified":"2026-04-30","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"The complete guide to modern B2B lead generation. Inbound, outbound, signal based, and partner led playbooks plus the GTM operating system that runs them.","image":"https://www.veliko.ai/blog/hero/b2b-lead-generation.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"LinkedIn Prospecting in 2026: The Operator Workflow That Compounds","url":"https://www.veliko.ai/blog/linkedin-prospecting/","datePublished":"2026-04-30","dateModified":"2026-04-30","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"LinkedIn is the highest signal channel in B2B and the easiest one to burn. The 2026 operator workflow for prospecting at volume without flagging your account.","image":"https://www.veliko.ai/blog/hero/linkedin-prospecting.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}},{"@type":"BlogPosting","headline":"Outbound Lead Generation: The 2026 Operator Workflow End to End","url":"https://www.veliko.ai/blog/outbound-lead-generation/","datePublished":"2026-04-30","dateModified":"2026-04-30","author":{"@type":"Person","name":"Vaishnav S Chandran"},"description":"Outbound is back, but only for operators who run it as a system. The end to end playbook from sourcing to reply, with the GTM operating system that orchestrates every step.","image":"https://www.veliko.ai/blog/hero/outbound-lead-generation.png","publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Veliko blog posts","numberOfItems":49,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.veliko.ai/blog/linkedin-outreach-mistakes/","name":"10 LinkedIn Outreach Mistakes Killing Reply Rates in 2026"},{"@type":"ListItem","position":2,"url":"https://www.veliko.ai/blog/waterfall-enrichment/","name":"Waterfall Enrichment in 2026: The Operator Playbook"},{"@type":"ListItem","position":3,"url":"https://www.veliko.ai/blog/ways-to-reduce-cost-per-meeting/","name":"10 Ways to Reduce Your Cost Per Booked Meeting in 2026"},{"@type":"ListItem","position":4,"url":"https://www.veliko.ai/blog/best-sales-engagement-platforms-2026/","name":"The 10 Best Sales Engagement Platforms in 2026: An Operator's Map"},{"@type":"ListItem","position":5,"url":"https://www.veliko.ai/blog/building-your-own-gtm-agent/","name":"Building Your Own GTM Agent: From Claude Code to Production"},{"@type":"ListItem","position":6,"url":"https://www.veliko.ai/blog/apollo-alternatives/","name":"Apollo Alternatives in 2026: The Composable Stack vs the Suite"},{"@type":"ListItem","position":7,"url":"https://www.veliko.ai/blog/clay-alternatives/","name":"Clay Alternatives in 2026: The Operator's Map"},{"@type":"ListItem","position":8,"url":"https://www.veliko.ai/blog/veliko-vs-amplemarket/","name":"Veliko vs Amplemarket: Skills vs the All in One AI SDR"},{"@type":"ListItem","position":9,"url":"https://www.veliko.ai/blog/veliko-vs-reply-io/","name":"Veliko vs Reply.io: Composable Outbound vs the Platform Suite"},{"@type":"ListItem","position":10,"url":"https://www.veliko.ai/blog/veliko-vs-instantly/","name":"Veliko vs Instantly: Operator Control vs Volume Sending in 2026"},{"@type":"ListItem","position":11,"url":"https://www.veliko.ai/blog/veliko-vs-smartlead/","name":"Veliko vs Smartlead: Markdown Skills or a Template Library"},{"@type":"ListItem","position":12,"url":"https://www.veliko.ai/blog/veliko-vs-n8n/","name":"Veliko vs n8n in 2026: GTM Workflows That Actually Compound"},{"@type":"ListItem","position":13,"url":"https://www.veliko.ai/blog/veliko-mcps-vs-forge-smartlead-amplemarket/","name":"Veliko MCPs vs Forge, Smartlead, Amplemarket: Curated vs Bundled"},{"@type":"ListItem","position":14,"url":"https://www.veliko.ai/blog/veliko-vs-apollo/","name":"Veliko vs Apollo: Agent Stack vs SaaS Database in 2026"},{"@type":"ListItem","position":15,"url":"https://www.veliko.ai/blog/veliko-vs-outreach-salesloft/","name":"Veliko vs Outreach vs Salesloft: When to Consolidate the SDR Stack"},{"@type":"ListItem","position":16,"url":"https://www.veliko.ai/blog/veliko-vs-pipe0/","name":"Veliko vs pipe0: The Open Source Clay Alternative Question, Settled"},{"@type":"ListItem","position":17,"url":"https://www.veliko.ai/blog/veliko-vs-gtm-skills/","name":"Veliko vs GTM Skills: Two Takes on the Agentic GTM Operating System"},{"@type":"ListItem","position":18,"url":"https://www.veliko.ai/blog/outbound-vs-inbound/","name":"Outbound vs Inbound in 2026: The Operator Plays Both Sides"},{"@type":"ListItem","position":19,"url":"https://www.veliko.ai/blog/veliko-vs-blackmagic-ai/","name":"Veliko vs BlackMagic AI: Two Ways to Ship Open Source GTM in 2026"},{"@type":"ListItem","position":20,"url":"https://www.veliko.ai/blog/linkedin-connection-message/","name":"LinkedIn Connection Message Templates That Convert in 2026"},{"@type":"ListItem","position":21,"url":"https://www.veliko.ai/blog/mcp-for-sales/","name":"MCP for Sales: The Protocol Under Your GTM Stack"},{"@type":"ListItem","position":22,"url":"https://www.veliko.ai/blog/claude-code-for-sales/","name":"Claude Code for Sales: Why Operators Run Pipeline From the Terminal"},{"@type":"ListItem","position":23,"url":"https://www.veliko.ai/blog/rb2b-vs-clearbit/","name":"RB2B vs Clearbit: The 2026 Operator Pick for Visitor Identification"},{"@type":"ListItem","position":24,"url":"https://www.veliko.ai/blog/demand-generation/","name":"Demand Generation in 2026: From Funnels to Operating Systems"},{"@type":"ListItem","position":25,"url":"https://www.veliko.ai/blog/sales-prospecting/","name":"Sales Prospecting in 2026: The Operator Field Manual"},{"@type":"ListItem","position":26,"url":"https://www.veliko.ai/blog/ai-native-outbound/","name":"AI Native Outbound: The Architecture, the Cost, and the Build Path"},{"@type":"ListItem","position":27,"url":"https://www.veliko.ai/blog/best-prospecting-tools/","name":"Best Prospecting Tools in 2026: An Operator's Ranked List"},{"@type":"ListItem","position":28,"url":"https://www.veliko.ai/blog/linkedin-outreach-strategy/","name":"LinkedIn Outreach Strategy 2026: The Compounding Approach"},{"@type":"ListItem","position":29,"url":"https://www.veliko.ai/blog/outbound-prospecting/","name":"Outbound Prospecting in 2026: The Operator Method That Compounds"},{"@type":"ListItem","position":30,"url":"https://www.veliko.ai/blog/ai-sales-agents/","name":"AI Sales Agents in 2026: What Works, What Fails, What to Build"},{"@type":"ListItem","position":31,"url":"https://www.veliko.ai/blog/sales-engagement-platform/","name":"Sales Engagement Platforms in 2026: The Unbundling Playbook"},{"@type":"ListItem","position":32,"url":"https://www.veliko.ai/blog/buying-trigger-outbound/","name":"Buying Trigger Outbound in 2026: The Operator Playbook"},{"@type":"ListItem","position":33,"url":"https://www.veliko.ai/blog/gtm-stack/","name":"The 2026 GTM Stack: From 15 Tools to One Operating System"},{"@type":"ListItem","position":34,"url":"https://www.veliko.ai/blog/claude-code-for-marketing/","name":"Claude Code for Marketing in 2026: The Skills That Replace Your SaaS Stack"},{"@type":"ListItem","position":35,"url":"https://www.veliko.ai/blog/icp-definition/","name":"ICP Definition in 2026: From Persona to Signal Stack"},{"@type":"ListItem","position":36,"url":"https://www.veliko.ai/blog/agentic-gtm-operating-system/","name":"The Agentic GTM Operating System: 2026 Category Definition"},{"@type":"ListItem","position":37,"url":"https://www.veliko.ai/blog/veliko-vs-outreach/","name":"Veliko vs Outreach: AI Native Stack vs Enterprise Sequencer"},{"@type":"ListItem","position":38,"url":"https://www.veliko.ai/blog/how-to-migrate-from-clay-to-veliko/","name":"How to Migrate from Clay to Veliko Without Breaking Pipeline"},{"@type":"ListItem","position":39,"url":"https://www.veliko.ai/blog/unipile-vs-phantombuster-vs-heyreach/","name":"Unipile vs PhantomBuster vs HeyReach in 2026: An Honest Comparison"},{"@type":"ListItem","position":40,"url":"https://www.veliko.ai/blog/veliko-vs-clay/","name":"Veliko vs Clay: When to Use Which in 2026"},{"@type":"ListItem","position":41,"url":"https://www.veliko.ai/blog/lead-enrichment/","name":"Lead Enrichment in 2026: Beyond Single Vendor Stacks"},{"@type":"ListItem","position":42,"url":"https://www.veliko.ai/blog/signal-based-outbound/","name":"Signal Based Outbound in 2026: The Operator Workflow"},{"@type":"ListItem","position":43,"url":"https://www.veliko.ai/blog/open-source-clay-alternative/","name":"The Open Source, Free Clay Alternative for Operators in 2026"},{"@type":"ListItem","position":44,"url":"https://www.veliko.ai/blog/cold-email-deliverability/","name":"Cold Email Deliverability in 2026: The Infrastructure Playbook"},{"@type":"ListItem","position":45,"url":"https://www.veliko.ai/blog/linkedin-automation/","name":"LinkedIn Automation in 2026: Why Browser Bots Are Dead"},{"@type":"ListItem","position":46,"url":"https://www.veliko.ai/blog/ai-sdr-tools/","name":"AI SDR Tools in 2026: The Operator's Field Map"},{"@type":"ListItem","position":47,"url":"https://www.veliko.ai/blog/b2b-lead-generation/","name":"B2B Lead Generation in 2026: The Operator Playbook for Compounding Pipeline"},{"@type":"ListItem","position":48,"url":"https://www.veliko.ai/blog/linkedin-prospecting/","name":"LinkedIn Prospecting in 2026: The Operator Workflow That Compounds"},{"@type":"ListItem","position":49,"url":"https://www.veliko.ai/blog/outbound-lead-generation/","name":"Outbound Lead Generation: The 2026 Operator Workflow End to End"}]}</script>
+<!-- AUTO:JSONLD:END -->
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="pk-nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><img src="/logos/veliko-icon.png" alt="Veliko">veliko</a>
+    <ul class="nav-links">
+      <li><a href="/resources/" class="has-chev is-active-section" data-resources-trigger aria-haspopup="true" aria-expanded="false">Resources
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </a></li>
+      <li><a href="/community/" class="">Community</a></li>
+      <li><a href="/webinar" class="">Webinar</a></li>
+      <li><a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://app.iclosed.io/e/acquisition-and-consulting-llp/veliko-implementation-call" target="_blank" rel="noopener" class="nav-cta">See Veliko live in action</a></li>
+    </ul>
+  </div>
+</nav>
+<script>
+(function(){
+  var trigger=document.querySelector('[data-resources-trigger]');if(!trigger)return;
+  if(window.matchMedia&&window.matchMedia('(max-width: 768px)').matches)return;
+  var panel=document.createElement('div');panel.className='resources-panel';panel.setAttribute('role','menu');
+  panel.innerHTML='<a href="/blog/" role="menuitem" class="active"><strong>Blog</strong><span>Operator notes and playbooks</span></a><a href="/skills/" role="menuitem"><strong>Free skills</strong><span>Claude Code skills you can clone</span></a><a href="/tools/" role="menuitem"><strong>AI native sales tools</strong><span>The opinionated stack reviews</span></a><a href="/mcps/" role="menuitem"><strong>MCPs</strong><span>Model Context Protocol servers</span></a>';
+  document.body.appendChild(panel);
+  function position(){var r=trigger.getBoundingClientRect();panel.style.top=(r.bottom+12)+'px';panel.style.right=Math.max(16,window.innerWidth-r.right)+'px';panel.style.left='auto';}
+  function open(){position();panel.classList.add('open');trigger.setAttribute('aria-expanded','true');}
+  function close(){panel.classList.remove('open');trigger.setAttribute('aria-expanded','false');}
+  trigger.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;e.preventDefault();panel.classList.contains('open')?close():open();});
+  document.addEventListener('click',function(e){if(panel.contains(e.target)||trigger.contains(e.target))return;close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  window.addEventListener('resize',function(){if(panel.classList.contains('open'))position();});
+  window.addEventListener('scroll',function(){if(panel.classList.contains('open'))position();},{passive:true});
+})();
+</script>
+
+<main class="page">
+
+<div class="breadcrumb"><a href="/">~/veliko</a> / blog</div>
+
+<!-- HERO -->
+<section class="hero blog-hero">
+  <div class="container">
+    <div class="hero-badge fade-up">The Veliko Blog</div>
+    <h1 class="fade-up">Notes from operators building the future of <span class="accent">GTM</span>.</h1>
+    <p class="hero-sub fade-up">Field-tested playbooks, system architecture deep dives, and updates on the open-source operating system replacing the SaaS GTM stack.</p>
+  </div>
+</section>
+
+<!-- POSTS -->
+<section class="section section-tight">
+  <div class="container">
+
+    <div class="dir-toolbar blog-filters fade-up" id="filters">
+      <button class="dir-filter filter-pill active" data-filter="all">All posts</button>
+      <button class="dir-filter filter-pill" data-filter="gtm-engineering">GTM Engineering</button>
+      <button class="dir-filter filter-pill" data-filter="ai-native-outbound">AI-Native Outbound</button>
+      <button class="dir-filter filter-pill" data-filter="lead-generation">Lead Generation</button>
+      <button class="dir-filter filter-pill" data-filter="linkedin-outbound">LinkedIn Outbound</button>
+      <button class="dir-filter filter-pill" data-filter="cold-email">Cold Email</button>
+      <button class="dir-filter filter-pill" data-filter="data-enrichment">Data Enrichment</button>
+      <button class="dir-filter filter-pill" data-filter="veliko-updates">Veliko Updates</button>
+      <button class="dir-filter filter-pill" data-filter="operator-playbooks">Operator Playbooks</button>
+    </div>
+
+    <!-- FEATURED POST (NATIVE) -->
+    <a href="/blog/what-is-ai-native-gtm-engineering" class="blog-featured fade-up post-item" data-category="gtm-engineering">
+      <div class="blog-featured-cover">
+        <span class="blog-featured-tag">Featured · Native article</span>
+        <div class="blog-featured-headline">What is <em>AI-native GTM engineering</em>?</div>
+        <div class="blog-featured-foot"><span>Vaishnav S Chandran</span><span>7 min read</span></div>
+      </div>
+      <div class="blog-featured-body">
+        <div class="blog-featured-eyebrow">Operator playbook</div>
+        <div class="blog-featured-meta">
+          <span class="post-tag">GTM Engineering</span>
+          <span class="post-date">Apr 26, 2026</span>
+        </div>
+        <h2 class="blog-featured-title">A field guide to what comes after the SaaS GTM stack.</h2>
+        <p class="blog-featured-excerpt">The stack is over. Reasoning is what models do now. A definition of AI-native GTM engineering, the architecture underneath it, and the six properties that separate a real system from another AI SDR wrapper.</p>
+        <span class="blog-featured-arrow">Read article <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </div>
+    </a>
+
+    <!-- POST GRID -->
+    <div class="dir-grid blog-grid">
+      <!-- AUTO:POSTS:START -->
+      <a href="/blog/linkedin-outreach-mistakes/" class="dir-card blog-card fade-up post-item" data-category="linkedin-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/linkedin-outreach-mistakes.svg" alt="Operator reviewing LinkedIn outreach reply rates on a laptop" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">LinkedIn Outbound</span>
+            <span class="blog-card-date">Jun 6, 2026</span>
+          </div>
+          <h3 class="blog-card-title">10 LinkedIn Outreach Mistakes Killing Reply Rates in 2026</h3>
+          <p class="blog-card-excerpt">Ten LinkedIn outreach mistakes operators still ship in 2026. The request copy, the first DM, the follow up streak, the multichannel timing, and the three fixes that move reply rates fastest.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/waterfall-enrichment/" class="dir-card blog-card fade-up post-item" data-category="data-enrichment">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/waterfall-enrichment.svg" alt="Operator reviewing a waterfall enrichment cascade across multiple data providers" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Data Enrichment</span>
+            <span class="blog-card-date">Jun 5, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Waterfall Enrichment in 2026: The Operator Playbook</h3>
+          <p class="blog-card-excerpt">Cascade contact requests through cheap, accurate, then deep search providers. Lift coverage from 55 to 85 percent and land verified contacts at operator economics.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/ways-to-reduce-cost-per-meeting/" class="dir-card blog-card fade-up post-item" data-category="operator-playbooks">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/ways-to-reduce-cost-per-meeting.svg" alt="Operator dashboard showing cost per booked meeting trending down across an outbound playbook" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Operator Playbooks</span>
+            <span class="blog-card-date">Jun 5, 2026</span>
+          </div>
+          <h3 class="blog-card-title">10 Ways to Reduce Your Cost Per Booked Meeting in 2026</h3>
+          <p class="blog-card-excerpt">Ten operator levers that compress cost per booked meeting in 2026. Tool consolidation, agent automation, signal routing, ICP tightening, channel and cadence tuning.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/best-sales-engagement-platforms-2026/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/best-sales-engagement-platforms-2026.svg" alt="Operator comparing sales engagement platforms on a single screen in 2026" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">Jun 4, 2026</span>
+          </div>
+          <h3 class="blog-card-title">The 10 Best Sales Engagement Platforms in 2026: An Operator&#39;s Map</h3>
+          <p class="blog-card-excerpt">Ten sales engagement platforms ranked through an operator lens. The legacy incumbents, the AI native challengers, the vertical specialists, and the orchestration layer that runs underneath all of them.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/building-your-own-gtm-agent/" class="dir-card blog-card fade-up post-item" data-category="gtm-engineering">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/building-your-own-gtm-agent.svg" alt="Operator at a laptop wiring a GTM agent from Claude Code to production" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">GTM Engineering</span>
+            <span class="blog-card-date">Jun 4, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Building Your Own GTM Agent: From Claude Code to Production</h3>
+          <p class="blog-card-excerpt">How to build a GTM agent in 2026 from scratch. Runtime, skill, MCPs, guardrails, and a working qualifier you can ship this week.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/apollo-alternatives/" class="dir-card blog-card fade-up post-item" data-category="comparisons">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/apollo-alternatives.svg" alt="Operator mapping Apollo alternatives across database, sequencer, and signal layers" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">comparisons</span>
+            <span class="blog-card-date">Jun 3, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Apollo Alternatives in 2026: The Composable Stack vs the Suite</h3>
+          <p class="blog-card-excerpt">Two reasons teams outgrow Apollo, the composable stack that replaces it by job to be done, and the migration playbook in five steps.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/clay-alternatives/" class="dir-card blog-card fade-up post-item" data-category="comparisons">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/clay-alternatives.svg" alt="Operator comparing Clay alternatives on a workspace covered in tool logos and notes" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">comparisons</span>
+            <span class="blog-card-date">Jun 3, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Clay Alternatives in 2026: The Operator&#39;s Map</h3>
+          <p class="blog-card-excerpt">Open source, all in one suites, data APIs, and the markdown skill runtime. A fair map of the Clay alternatives worth running in 2026.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/veliko-vs-amplemarket/" class="dir-card blog-card fade-up post-item" data-category="comparisons">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/veliko-vs-amplemarket.svg" alt="Operator weighing an all in one AI SDR suite against a folder of Veliko skills" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">comparisons</span>
+            <span class="blog-card-date">Jun 2, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Veliko vs Amplemarket: Skills vs the All in One AI SDR</h3>
+          <p class="blog-card-excerpt">An honest read on Amplemarket&#39;s enterprise AI SDR suite against Veliko&#39;s open source operator OS. When each one wins, by team size and motion.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/veliko-vs-reply-io/" class="dir-card blog-card fade-up post-item" data-category="comparisons">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/veliko-vs-reply-io.svg" alt="Operator weighing Reply.io&#39;s suite dashboard against a Veliko markdown skill in Claude Code" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">comparisons</span>
+            <span class="blog-card-date">Jun 2, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Veliko vs Reply.io: Composable Outbound vs the Platform Suite</h3>
+          <p class="blog-card-excerpt">Reply.io is the all in one sales engagement suite with Jason as its AI SDR. Veliko is the markdown operating system that calls MCPs. Here is how to pick.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/veliko-vs-instantly/" class="dir-card blog-card fade-up post-item" data-category="comparisons">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/veliko-vs-instantly.svg" alt="Operator comparing veliko orchestration in Claude Code against Instantly cold email sending" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">comparisons</span>
+            <span class="blog-card-date">Jun 1, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Veliko vs Instantly: Operator Control vs Volume Sending in 2026</h3>
+          <p class="blog-card-excerpt">Instantly owns the wire. Veliko owns the motion around it. Where each one wins, what they cost together, and the setup serious outbound teams actually run.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/veliko-vs-smartlead/" class="dir-card blog-card fade-up post-item" data-category="comparisons">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/veliko-vs-smartlead.svg" alt="Operator comparing Veliko skills and Smartlead campaign templates on screen" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">comparisons</span>
+            <span class="blog-card-date">Jun 1, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Veliko vs Smartlead: Markdown Skills or a Template Library</h3>
+          <p class="blog-card-excerpt">An operator level comparison of Veliko and Smartlead. Where each one wins, where each one breaks, and why the personalization model is the real fork in the road.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/veliko-vs-n8n/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/veliko-vs-n8n.svg" alt="Operator comparing Veliko and n8n side by side on a workflow planning whiteboard" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">May 31, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Veliko vs n8n in 2026: GTM Workflows That Actually Compound</h3>
+          <p class="blog-card-excerpt">An honest comparison of n8n, the horizontal workflow runtime, and Veliko, the vertical GTM operating system. Where each one wins, and how to combine them.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/veliko-mcps-vs-forge-smartlead-amplemarket/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/veliko-mcps-vs-forge-smartlead-amplemarket.svg" alt="Operator comparing curated and bundled MCP servers for cold outbound workflows" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">May 26, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Veliko MCPs vs Forge, Smartlead, Amplemarket: Curated vs Bundled</h3>
+          <p class="blog-card-excerpt">The honest comparison between vendor bundled MCP servers and a curated MCP directory built for cold outbound operators.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/veliko-vs-apollo/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/veliko-vs-apollo.svg" alt="Operator reviewing an outbound stack comparison between Veliko and Apollo" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">May 26, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Veliko vs Apollo: Agent Stack vs SaaS Database in 2026</h3>
+          <p class="blog-card-excerpt">The honest operator read on Veliko vs Apollo. Bundled SaaS database, dialer, and sequencer versus an unbundled CLI core with bring your own data and sender.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/veliko-vs-outreach-salesloft/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/veliko-vs-outreach-salesloft.svg" alt="Operator comparing Veliko, Outreach, and Salesloft workflows on a laptop screen" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">May 25, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Veliko vs Outreach vs Salesloft: When to Consolidate the SDR Stack</h3>
+          <p class="blog-card-excerpt">An honest three way read on Veliko, Outreach, and Salesloft. Where the per seat platforms still earn their seat, where Veliko replaces them, and the consolidation play for 30 plus rep SDR teams.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/veliko-vs-pipe0/" class="dir-card blog-card fade-up post-item" data-category="data-enrichment">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/veliko-vs-pipe0.svg" alt="Operator comparing pipe0 enrichment output to a Veliko GTM workflow on a laptop" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Data Enrichment</span>
+            <span class="blog-card-date">May 25, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Veliko vs pipe0: The Open Source Clay Alternative Question, Settled</h3>
+          <p class="blog-card-excerpt">pipe0 is API enrichment done well. Veliko is the GTM operating system that orchestrates enrichment plus everything around it. Here is the honest comparison.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/veliko-vs-gtm-skills/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/veliko-vs-gtm-skills.svg" alt="Veliko vs GTM Skills comparison illustration for the agentic GTM operating system category" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">May 24, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Veliko vs GTM Skills: Two Takes on the Agentic GTM Operating System</h3>
+          <p class="blog-card-excerpt">An operator&#39;s comparison of two products claiming the same category. Center of gravity, persona fit, where each one breaks, and the honest pick for your team.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/outbound-vs-inbound/" class="dir-card blog-card fade-up post-item" data-category="lead-generation">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/outbound-vs-inbound.svg" alt="Operator wiring inbound signals into outbound triggers from one screen" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Lead Generation</span>
+            <span class="blog-card-date">May 23, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Outbound vs Inbound in 2026: The Operator Plays Both Sides</h3>
+          <p class="blog-card-excerpt">Outbound vs inbound is the wrong question in 2026. How to wire inbound signals into outbound triggers and run both from one operating system.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/veliko-vs-blackmagic-ai/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/veliko-vs-blackmagic-ai.svg" alt="Operator comparing two open source GTM platforms on a single workstation" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">May 23, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Veliko vs BlackMagic AI: Two Ways to Ship Open Source GTM in 2026</h3>
+          <p class="blog-card-excerpt">BlackMagic stands up on your cloud. Veliko runs from Claude Code on your machine. Two open source plays, two operator profiles, one honest routing call.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/linkedin-connection-message/" class="dir-card blog-card fade-up post-item" data-category="linkedin-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/linkedin-connection-message.svg" alt="Operator drafting LinkedIn connection messages from a signal feed" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">LinkedIn Outbound</span>
+            <span class="blog-card-date">May 22, 2026</span>
+          </div>
+          <h3 class="blog-card-title">LinkedIn Connection Message Templates That Convert in 2026</h3>
+          <p class="blog-card-excerpt">Why generic invites die at the inbox, the signal based framework that still works, plus five real examples and the workflow that drafts them at scale.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/mcp-for-sales/" class="dir-card blog-card fade-up post-item" data-category="gtm-engineering">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/mcp-for-sales.svg" alt="Operator workspace showing MCP servers connected to a Claude Code sales agent" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">GTM Engineering</span>
+            <span class="blog-card-date">May 22, 2026</span>
+          </div>
+          <h3 class="blog-card-title">MCP for Sales: The Protocol Under Your GTM Stack</h3>
+          <p class="blog-card-excerpt">The protocol underneath the sales stack matters more than the next point tool. Five MCPs to install, how they chain, and the orchestration layer that runs them.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/claude-code-for-sales/" class="dir-card blog-card fade-up post-item" data-category="gtm-engineering">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/claude-code-for-sales.svg" alt="Operator running a sales workflow inside Claude Code on a laptop" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">GTM Engineering</span>
+            <span class="blog-card-date">May 21, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Claude Code for Sales: Why Operators Run Pipeline From the Terminal</h3>
+          <p class="blog-card-excerpt">A developer tool quietly became the best sales runtime of 2026. Here&#39;s why operators are ripping out Outreach and Salesforce automations to run pipeline from one prompt.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/rb2b-vs-clearbit/" class="dir-card blog-card fade-up post-item" data-category="data-enrichment">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/rb2b-vs-clearbit.svg" alt="Operator reviewing website visitor identification dashboards comparing RB2B and Clearbit" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Data Enrichment</span>
+            <span class="blog-card-date">May 21, 2026</span>
+          </div>
+          <h3 class="blog-card-title">RB2B vs Clearbit: The 2026 Operator Pick for Visitor Identification</h3>
+          <p class="blog-card-excerpt">A fair comparison of RB2B and Clearbit Reveal on coverage, pricing, and integrations, plus where each one fits in a 2026 GTM stack.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/demand-generation/" class="dir-card blog-card fade-up post-item" data-category="operator-playbooks">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/demand-generation.svg" alt="Operator running a multi channel demand generation workflow from one screen" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Operator Playbooks</span>
+            <span class="blog-card-date">May 20, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Demand Generation in 2026: From Funnels to Operating Systems</h3>
+          <p class="blog-card-excerpt">The operator&#39;s guide to modern demand generation. Signals, intent, multi touch, creation vs capture, and the stack that runs the whole motion.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/sales-prospecting/" class="dir-card blog-card fade-up post-item" data-category="lead-generation">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/sales-prospecting.svg" alt="Operator at a desk running a sales prospecting workflow from one Claude Code prompt" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Lead Generation</span>
+            <span class="blog-card-date">May 20, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Sales Prospecting in 2026: The Operator Field Manual</h3>
+          <p class="blog-card-excerpt">A pragmatic field manual for sales prospecting. Define the prospect, source clean data, personalize on real signals, sequence with discipline, learn from every reply.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/ai-native-outbound/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/ai-native-outbound.svg" alt="Operator at a desk reviewing an AI native outbound architecture diagram" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">May 19, 2026</span>
+          </div>
+          <h3 class="blog-card-title">AI Native Outbound: The Architecture, the Cost, and the Build Path</h3>
+          <p class="blog-card-excerpt">Define the category, not the buzzword. The six properties, the build vs buy math, and the migration path from AI assisted outbound.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/best-prospecting-tools/" class="dir-card blog-card fade-up post-item" data-category="lead-generation">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/best-prospecting-tools.svg" alt="Operator reviewing a tier list of the best prospecting tools on screen" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Lead Generation</span>
+            <span class="blog-card-date">May 19, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Best Prospecting Tools in 2026: An Operator&#39;s Ranked List</h3>
+          <p class="blog-card-excerpt">An honest tier list of the best prospecting tools in 2026. Tier S to Tier C, plus stack recommendations by team size and motion.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/linkedin-outreach-strategy/" class="dir-card blog-card fade-up post-item" data-category="linkedin-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/linkedin-outreach-strategy.svg" alt="Operator mapping a LinkedIn outreach strategy across presence, prospecting, and conversation" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">LinkedIn Outbound</span>
+            <span class="blog-card-date">May 19, 2026</span>
+          </div>
+          <h3 class="blog-card-title">LinkedIn Outreach Strategy 2026: The Compounding Approach</h3>
+          <p class="blog-card-excerpt">Three layers, one rhythm, and the operating system that ties presence, prospecting, and conversation into a LinkedIn outreach strategy that compounds.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/outbound-prospecting/" class="dir-card blog-card fade-up post-item" data-category="lead-generation">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/outbound-prospecting.svg" alt="Operator running an outbound prospecting workflow from a single Claude Code prompt" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Lead Generation</span>
+            <span class="blog-card-date">May 18, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Outbound Prospecting in 2026: The Operator Method That Compounds</h3>
+          <p class="blog-card-excerpt">How signal triggered targeting, multi channel orchestration, and a markdown configured operator OS replace the 2020 cold outbound playbook.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/ai-sales-agents/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/ai-sales-agents.svg" alt="Operator at a desk sorting AI sales agent tasks into keep and cut columns" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">May 17, 2026</span>
+          </div>
+          <h3 class="blog-card-title">AI Sales Agents in 2026: What Works, What Fails, What to Build</h3>
+          <p class="blog-card-excerpt">An honest read on AI sales agents. Which tasks they win, which tasks they break, and the build path operators take when buying a black box stops paying off.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/sales-engagement-platform/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/sales-engagement-platform.svg" alt="Operator reviewing an unbundled sales engagement platform stack on screen" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">May 17, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Sales Engagement Platforms in 2026: The Unbundling Playbook</h3>
+          <p class="blog-card-excerpt">Outreach and Salesloft built the category. In 2026 the bundle is splitting into four small layers operators run themselves for a fraction of the cost.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/buying-trigger-outbound/" class="dir-card blog-card fade-up post-item" data-category="signal-based-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/buying-trigger-outbound.svg" alt="Operator wiring a buying trigger from signal source to outbound sequence" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Signal Based Outbound</span>
+            <span class="blog-card-date">May 16, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Buying Trigger Outbound in 2026: The Operator Playbook</h3>
+          <p class="blog-card-excerpt">The operator playbook for buying trigger outbound. Detect, draft, send, and learn from the signals that actually move buyers.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/gtm-stack/" class="dir-card blog-card fade-up post-item" data-category="gtm-engineering">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/gtm-stack.svg" alt="Operator mapping a modern GTM stack of tools and an operating system layer" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">GTM Engineering</span>
+            <span class="blog-card-date">May 16, 2026</span>
+          </div>
+          <h3 class="blog-card-title">The 2026 GTM Stack: From 15 Tools to One Operating System</h3>
+          <p class="blog-card-excerpt">Why every operator builds the 15 tool GTM stack, where the integration glue eats time, and the six tool minimum that runs from one prompt.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/claude-code-for-marketing/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/claude-code-for-marketing.svg" alt="Operator running marketing skills from Claude Code on a single screen" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">May 15, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Claude Code for Marketing in 2026: The Skills That Replace Your SaaS Stack</h3>
+          <p class="blog-card-excerpt">The operator field map for Claude Code for marketing. Five categories of skill, Earleads examples, and the cost picture against Hubspot plus point tools.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/icp-definition/" class="dir-card blog-card fade-up post-item" data-category="operator-playbooks">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/icp-definition.svg" alt="Operator mapping a signal stack ICP scoring system on a laptop" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Operator Playbooks</span>
+            <span class="blog-card-date">May 15, 2026</span>
+          </div>
+          <h3 class="blog-card-title">ICP Definition in 2026: From Persona to Signal Stack</h3>
+          <p class="blog-card-excerpt">Persona only ICPs are dead. Signal stack ICPs are how operators actually target in 2026.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/agentic-gtm-operating-system/" class="dir-card blog-card fade-up post-item" data-category="gtm-engineering">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/agentic-gtm-operating-system.svg" alt="Operator running an agentic GTM operating system from one prompt" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">GTM Engineering</span>
+            <span class="blog-card-date">May 14, 2026</span>
+          </div>
+          <h3 class="blog-card-title">The Agentic GTM Operating System: 2026 Category Definition</h3>
+          <p class="blog-card-excerpt">What the agentic GTM operating system category is, the three properties that define it, and how closed agents like Clay split from open frameworks like Veliko.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/veliko-vs-outreach/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/veliko-vs-outreach.svg" alt="Operator comparing Veliko and Outreach workflows on a laptop screen" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">May 14, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Veliko vs Outreach: AI Native Stack vs Enterprise Sequencer</h3>
+          <p class="blog-card-excerpt">An honest comparison of Veliko and Outreach. Where the enterprise sequencer still wins, where the operator OS replaces it, and how to run both without paying twice.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/how-to-migrate-from-clay-to-veliko/" class="dir-card blog-card fade-up post-item" data-category="operator-playbooks">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/how-to-migrate-from-clay-to-veliko.svg" alt="Operator migrating GTM workflows from a Clay table to a markdown configured Veliko workspace" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Operator Playbooks</span>
+            <span class="blog-card-date">May 13, 2026</span>
+          </div>
+          <h3 class="blog-card-title">How to Migrate from Clay to Veliko Without Breaking Pipeline</h3>
+          <p class="blog-card-excerpt">A step by step migration playbook for operators leaving Clay. Audit tables, map skills, swap providers, run in parallel, cut over without losing a single send.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/unipile-vs-phantombuster-vs-heyreach/" class="dir-card blog-card fade-up post-item" data-category="linkedin-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/unipile-vs-phantombuster-vs-heyreach.svg" alt="Operator comparing Unipile, PhantomBuster, and HeyReach for LinkedIn automation" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">LinkedIn Outbound</span>
+            <span class="blog-card-date">May 13, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Unipile vs PhantomBuster vs HeyReach in 2026: An Honest Comparison</h3>
+          <p class="blog-card-excerpt">Three architectures for LinkedIn automation in 2026. Browser scraper, official API, and mailbox cluster. What gets you banned, what scales, what to pick.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/veliko-vs-clay/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/veliko-vs-clay.svg" alt="Operator comparing Veliko and Clay workflow setups on screen" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">May 12, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Veliko vs Clay: When to Use Which in 2026</h3>
+          <p class="blog-card-excerpt">A direct, ICP by ICP comparison of Veliko and Clay. Where each one wins, where each one breaks, and why GTM engineers should run both through Claude Code.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/lead-enrichment/" class="dir-card blog-card fade-up post-item" data-category="data-enrichment">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/lead-enrichment.svg" alt="Operator running a waterfall lead enrichment workflow across multiple data providers" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Data Enrichment</span>
+            <span class="blog-card-date">May 5, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Lead Enrichment in 2026: Beyond Single Vendor Stacks</h3>
+          <p class="blog-card-excerpt">The waterfall enrichment pattern that beats single vendor stacks. Crustdata plus FullEnrich, cost economics, and stack picks per ICP.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/signal-based-outbound/" class="dir-card blog-card fade-up post-item" data-category="signal-based-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/signal-based-outbound.svg" alt="Operator wiring signal triggers to outbound actions on a single screen workflow" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Signal Based Outbound</span>
+            <span class="blog-card-date">May 5, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Signal Based Outbound in 2026: The Operator Workflow</h3>
+          <p class="blog-card-excerpt">End to end signal triggered outbound. Where the signals come from, how to wire the trigger to the message, and the stack that runs the whole loop.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/open-source-clay-alternative/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/open-source-clay-alternative.svg" alt="Operator reviewing an open source Clay alternative running from a Claude Code prompt" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">May 4, 2026</span>
+          </div>
+          <h3 class="blog-card-title">The Open Source, Free Clay Alternative for Operators in 2026</h3>
+          <p class="blog-card-excerpt">Honest comparison of Veliko and Clay. What the open source GTM operating system replaces, where Clay still wins, and the migration path.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/cold-email-deliverability/" class="dir-card blog-card fade-up post-item" data-category="cold-email">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/cold-email-deliverability.svg" alt="Operator monitoring cold email deliverability across multiple send domains and inboxes" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Cold Email</span>
+            <span class="blog-card-date">May 3, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Cold Email Deliverability in 2026: The Infrastructure Playbook</h3>
+          <p class="blog-card-excerpt">Why deliverability cratered, how many send domains you need, the warmup ramp that works, sender rotation, content rules, and the monitoring loop that keeps your inbox placement.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/linkedin-automation/" class="dir-card blog-card fade-up post-item" data-category="linkedin-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/linkedin-automation.svg" alt="Operator monitoring LinkedIn outreach dashboards on a single screen" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">LinkedIn Outbound</span>
+            <span class="blog-card-date">May 3, 2026</span>
+          </div>
+          <h3 class="blog-card-title">LinkedIn Automation in 2026: Why Browser Bots Are Dead</h3>
+          <p class="blog-card-excerpt">Behavioral fingerprinting killed scraping. API based automation through Unipile is the new way to run LinkedIn at scale.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/ai-sdr-tools/" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/ai-sdr-tools.svg" alt="Operator at a desk reviewing AI SDR workflow tooling on screen" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI Native Outbound</span>
+            <span class="blog-card-date">Apr 30, 2026</span>
+          </div>
+          <h3 class="blog-card-title">AI SDR Tools in 2026: The Operator&#39;s Field Map</h3>
+          <p class="blog-card-excerpt">Four categories of AI SDR tools, where each one breaks at scale, and the orchestration layer that runs underneath any serious play.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/b2b-lead-generation/" class="dir-card blog-card fade-up post-item" data-category="lead-generation">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/b2b-lead-generation.svg" alt="Operators reviewing dashboards during a B2B lead generation planning session" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Lead Generation</span>
+            <span class="blog-card-date">Apr 30, 2026</span>
+          </div>
+          <h3 class="blog-card-title">B2B Lead Generation in 2026: The Operator Playbook for Compounding Pipeline</h3>
+          <p class="blog-card-excerpt">The complete guide to modern B2B lead generation. Inbound, outbound, signal based, and partner led playbooks plus the GTM operating system that runs them.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/linkedin-prospecting/" class="dir-card blog-card fade-up post-item" data-category="linkedin-outbound">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/linkedin-prospecting.svg" alt="Operator running LinkedIn prospecting from a clean workspace" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">LinkedIn Outbound</span>
+            <span class="blog-card-date">Apr 30, 2026</span>
+          </div>
+          <h3 class="blog-card-title">LinkedIn Prospecting in 2026: The Operator Workflow That Compounds</h3>
+          <p class="blog-card-excerpt">LinkedIn is the highest signal channel in B2B and the easiest one to burn. The 2026 operator workflow for prospecting at volume without flagging your account.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="/blog/outbound-lead-generation/" class="dir-card blog-card fade-up post-item" data-category="lead-generation">
+        <div class="blog-card-cover">
+          <img src="/blog/hero/outbound-lead-generation.svg" alt="GTM operator running an outbound lead generation workflow from a laptop" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Lead Generation</span>
+            <span class="blog-card-date">Apr 30, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Outbound Lead Generation: The 2026 Operator Workflow End to End</h3>
+          <p class="blog-card-excerpt">Outbound is back, but only for operators who run it as a system. The end to end playbook from sourcing to reply, with the GTM operating system that orchestrates every step.</p>
+          <span class="blog-card-arrow">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+      <!-- AUTO:POSTS:END -->
+
+      <a href="https://vaishnavschandran.substack.com/p/veliko-wasnt-supposed-to-be-a-company" target="_blank" rel="noopener" class="dir-card blog-card fade-up post-item" data-category="veliko-updates">
+        <div class="blog-card-cover">
+          <img src="https://substackcdn.com/image/fetch/$s_!F439!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F033ee13a-e060-40cb-a3dc-282b2a868a79_2940x1662.png" alt="Veliko wasn't supposed to be a company" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Veliko Updates</span>
+            <span class="blog-card-date">Apr 24, 2026</span>
+            <span class="blog-card-source">Substack ↗</span>
+          </div>
+          <h3 class="blog-card-title">Veliko wasn't supposed to be a company.</h3>
+          <p class="blog-card-excerpt">A 30-day side project hit 3,000+ waitlist signups, $7K closed in 7 days, and partnerships with the biggest brands in the space.</p>
+          <span class="blog-card-arrow">Read on Substack <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://vaishnavschandran.substack.com/p/i-open-sourced-a-clay-alternative" target="_blank" rel="noopener" class="dir-card blog-card fade-up post-item" data-category="ai-native-outbound">
+        <div class="blog-card-cover">
+          <img src="https://substackcdn.com/image/fetch/$s_!3woY!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7bfa6ede-714c-49f8-b35a-d869dc345b28_5000x6250.png" alt="I open sourced a Clay alternative" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">AI-Native Outbound</span>
+            <span class="blog-card-date">Apr 17, 2026</span>
+            <span class="blog-card-source">Substack ↗</span>
+          </div>
+          <h3 class="blog-card-title">I open sourced a Clay alternative.</h3>
+          <p class="blog-card-excerpt">2,000 people requested access. The webinar hit a hard limit. Here's the replay, the GitHub, and what we shipped to fix it.</p>
+          <span class="blog-card-arrow">Read on Substack <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://vaishnavschandran.substack.com/p/day-3030-i-built-an-ai-native-clay" target="_blank" rel="noopener" class="dir-card blog-card fade-up post-item" data-category="gtm-engineering">
+        <div class="blog-card-cover">
+          <img src="https://substackcdn.com/image/fetch/$s_!F5VX!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fed0cd52b-3843-419a-aef2-bff1695e7019_2316x3088.jpeg" alt="Day 30/30: I built an AI-native Clay alternative" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">GTM Engineering</span>
+            <span class="blog-card-date">Apr 9, 2026</span>
+            <span class="blog-card-source">Substack ↗</span>
+          </div>
+          <h3 class="blog-card-title">Day 30/30: I built an AI-native Clay alternative.</h3>
+          <p class="blog-card-excerpt">20+ skills, multiple data providers, full pipeline. The 30-day challenge wrapped into what would have been a seed-funded engineering team's roadmap last year.</p>
+          <span class="blog-card-arrow">Read on Substack <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="blog-empty" id="emptyState">No posts in this category yet. Check back soon.</div>
+
+    <!-- NEWSLETTER CTA -->
+    <div class="blog-nl-cta fade-up">
+      <h2>Get the next one in your inbox.</h2>
+      <p>Field notes on AI-native go-to-market, every week. No fluff.</p>
+      <a href="https://vaishnavschandran.substack.com/subscribe" target="_blank" rel="noopener" class="btn btn-primary">Subscribe to the newsletter</a>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="pk-footer">
+  <div class="footer-inner">
+    <div class="footer-left">© Veliko by Earleads · 2026</div>
+    <div class="footer-links">
+      <a href="/blog/">Blog</a>
+      <a href="/skills/">Skills</a>
+      <a href="/tools/">Tools</a>
+      <a href="/mcps/">MCPs</a>
+      <a href="/community/">Community</a>
+      <a href="/webinar/">Webinar</a>
+      <a href="/resources/">Resources</a>
+      <a href="/ai-information/">AI Info</a>
+      <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Fade-up on scroll
+(function(){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})
+  },{threshold:0.12,rootMargin:'0px 0px -50px 0px'});
+  document.querySelectorAll('.fade-up').forEach(function(el){obs.observe(el)});
+})();
+
+// Filter pills
+(function(){
+  var pills=document.querySelectorAll('.filter-pill');
+  var posts=document.querySelectorAll('.post-item');
+  var empty=document.getElementById('emptyState');
+  pills.forEach(function(pill){
+    pill.addEventListener('click',function(){
+      var filter=pill.getAttribute('data-filter');
+      pills.forEach(function(p){p.classList.remove('active')});
+      pill.classList.add('active');
+      var visible=0;
+      posts.forEach(function(post){
+        if(filter==='all'||post.getAttribute('data-category')===filter){
+          post.classList.remove('hidden');
+          visible++;
+        } else {
+          post.classList.add('hidden');
+        }
+      });
+      empty.style.display=visible===0?'block':'none';
+      if(window.plausible){plausible('Blog Filter',{props:{category:filter}})}
+    });
+  });
+})();
+</script>
+
+<!-- Newsletter slide-up popup (shared with rest of site) -->
+<style>
+.nl-popup{position:fixed;right:24px;bottom:24px;width:360px;max-width:calc(100vw - 32px);background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow-lg);padding:24px;z-index:9999;transform:translateY(calc(100% + 32px));opacity:0;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1),opacity 0.4s ease;font-family:'Inter',sans-serif}
+.nl-popup.show{transform:translateY(0);opacity:1}
+.nl-popup-close{position:absolute;top:10px;right:10px;width:28px;height:28px;border:1.5px solid var(--text);background:var(--bg-card);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text);font-size:16px;line-height:1;padding:0}
+.nl-popup-close:hover{background:var(--pink-wash)}
+.nl-popup-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--pink-deep);margin-bottom:8px}
+.nl-popup-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;color:var(--text);margin:0 0 6px;line-height:1.3}
+.nl-popup-sub{font-size:13px;color:var(--text-secondary);line-height:1.5;margin:0 0 16px}
+.nl-popup-form{display:flex;gap:8px}
+.nl-popup-input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid var(--text);background:var(--bg-card);font-family:'Inter',sans-serif;font-size:13px;color:var(--text);outline:none}
+.nl-popup-input:focus{border-color:var(--pink-deep)}
+.nl-popup-btn{padding:10px 16px;background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;border:1.5px solid var(--pink-deep);font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:3px 3px 0 var(--pink-deep)}
+.nl-popup-btn:hover{box-shadow:1px 1px 0 var(--pink-deep);transform:translate(2px,2px)}
+.nl-popup-btn:disabled{opacity:0.6;cursor:wait;transform:none;box-shadow:none}
+.nl-popup-msg{margin-top:10px;font-size:12px;color:var(--text-secondary);min-height:14px}
+.nl-popup-msg.error{color:var(--pink-deep)}
+.nl-popup-msg.success{color:var(--text)}
+@media(max-width:480px){.nl-popup{right:12px;bottom:12px;left:12px;width:auto}}
+</style>
+<div class="nl-popup" id="nlPopup" role="dialog" aria-label="Subscribe to newsletter" aria-hidden="true">
+  <button class="nl-popup-close" id="nlPopupClose" aria-label="Close">&times;</button>
+  <div class="nl-popup-eyebrow">Weekly newsletter</div>
+  <h3 class="nl-popup-title">GTM engineering, from the inside</h3>
+  <p class="nl-popup-sub">What's actually working in AI-native Go to market. One email, every week. No fluff.</p>
+  <form class="nl-popup-form" id="nlPopupForm">
+    <input type="email" class="nl-popup-input" id="nlPopupEmail" placeholder="you@company.com" required autocomplete="email">
+    <button type="submit" class="nl-popup-btn" id="nlPopupBtn">Subscribe</button>
+  </form>
+  <div class="nl-popup-msg" id="nlPopupMsg"></div>
+</div>
+<script>
+(function(){
+  var STORAGE_KEY='veliko_nl_state_v1';
+  var SESSION_KEY='veliko_nl_session_counted';
+  var SESSION_THRESHOLD=3;
+  var REPROMPT_DAYS=14;
+  var SUBSTACK_URL='https://vaishnavschandran.substack.com/api/v1/free';
+
+  function readState(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{}}catch(e){return{}}}
+  function writeState(s){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}}
+
+  var state=readState();
+  if(state.subscribed){return}
+  if(!sessionStorage.getItem(SESSION_KEY)){
+    sessionStorage.setItem(SESSION_KEY,'1');
+    state.sessions=(state.sessions||0)+1;
+    writeState(state);
+  }
+  if(state.dismissedAt){
+    var elapsedDays=(Date.now()-state.dismissedAt)/(1000*60*60*24);
+    if(elapsedDays<REPROMPT_DAYS){return}
+  }
+  if(state.sessions<SESSION_THRESHOLD){return}
+
+  var popup=document.getElementById('nlPopup');
+  var closeBtn=document.getElementById('nlPopupClose');
+  var form=document.getElementById('nlPopupForm');
+  var emailInput=document.getElementById('nlPopupEmail');
+  var submitBtn=document.getElementById('nlPopupBtn');
+  var msg=document.getElementById('nlPopupMsg');
+
+  function show(){popup.classList.add('show');popup.setAttribute('aria-hidden','false');if(window.plausible){plausible('Newsletter Popup Shown')}}
+  function hide(){popup.classList.remove('show');popup.setAttribute('aria-hidden','true')}
+  function dismiss(){var s=readState();s.dismissedAt=Date.now();writeState(s);hide();if(window.plausible){plausible('Newsletter Popup Dismissed')}}
+
+  closeBtn.addEventListener('click',dismiss);
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=emailInput.value.trim();
+    if(!email){return}
+    submitBtn.disabled=true;
+    msg.className='nl-popup-msg';
+    msg.textContent='Subscribing...';
+    fetch(SUBSTACK_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,first_url:location.href,first_referrer:document.referrer||''})
+    }).then(function(){
+      var s=readState();s.subscribed=true;s.subscribedAt=Date.now();writeState(s);
+      msg.className='nl-popup-msg success';msg.textContent='Check your inbox to confirm.';
+      if(window.plausible){plausible('Newsletter Subscribed')}
+      setTimeout(hide,2200);
+    }).catch(function(){
+      var s=readState();s.subscribed=true;s.subscribedAt=Date.now();writeState(s);
+      msg.className='nl-popup-msg success';msg.textContent='Check your inbox to confirm.';
+      if(window.plausible){plausible('Newsletter Subscribed')}
+      setTimeout(hide,2200);
+    });
+  });
+
+  setTimeout(show,2500);
+})();
+</script>
+
+</body>
+</html>
+
+

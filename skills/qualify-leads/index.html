@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leads Qualification (7-gate) Claude Code skill | Veliko</title>
+<meta name="description" content="Leads Qualification (7-gate) skill review with trigger phrases, required inputs, chaining recommendations, and anti patterns from production Veliko workflows.">
+<link rel="canonical" href="https://www.veliko.ai/skills/qualify-leads/">
+<link rel="icon" type="image/png" href="/logos/veliko-icon.png">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-fvYf0AeXffkajyW5NDrUr.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<meta property="og:title" content="Leads Qualification (7-gate) Claude Code skill | Veliko">
+<meta property="og:description" content="Leads Qualification (7-gate) skill review with trigger phrases, required inputs, chaining recommendations, and anti patterns from production Veliko workflows.">
+<meta property="og:image" content="https://www.veliko.ai/logos/veliko-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.veliko.ai/skills/qualify-leads/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Leads Qualification (7-gate) Claude Code skill | Veliko">
+<meta name="twitter:image" content="https://www.veliko.ai/logos/veliko-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pancake.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Leads Qualification (7-gate)","description":"500 leads in. ~40 Hot, ~80 Warm. The rest filtered without touching a single spreadsheet.","url":"https://www.veliko.ai/skills/qualify-leads/","codeRepository":"https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system/tree/main/.claude/skills/qualify-leads","programmingLanguage":"Markdown","runtimePlatform":"Claude Code"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.veliko.ai/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://www.veliko.ai/skills/"},{"@type":"ListItem","position":3,"name":"Leads Qualification (7-gate)","item":"https://www.veliko.ai/skills/qualify-leads/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the 7 gates?","acceptedAnswer":{"@type":"Answer","text":"ICP fit, company size, region match, role match, intent signals, dedupe against existing CRM, and a weighted final score. Each is configurable via the ICP file."}},{"@type":"Question","name":"Why a waterfall instead of parallel scoring?","acceptedAnswer":{"@type":"Answer","text":"Cost. Some gates require Crustdata enrichment which costs credits. The waterfall fails leads cheaply at gate 1 or 2 before triggering expensive checks downstream."}},{"@type":"Question","name":"Can I customize the gates?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each client gets a custom ICP file. Add or remove gates, change thresholds, weight gates differently. The skill reads the file at runtime."}},{"@type":"Question","name":"How does dedupe work?","acceptedAnswer":{"@type":"Answer","text":"The skill queries the Unified Leads DB and any connected CRM (HubSpot, Salesforce) before writing new leads. Existing customers and active prospects are filtered out automatically."}},{"@type":"Question","name":"What's the failure mode if Crustdata is down?","acceptedAnswer":{"@type":"Answer","text":"Gates that require Crustdata fail open (lead passes the gate but is flagged for manual review). Gates that don't depend on Crustdata still work. The skill never silently drops leads."}},{"@type":"Question","name":"How long does qualification take for 1,000 leads?","acceptedAnswer":{"@type":"Answer","text":"Roughly 15 to 30 minutes depending on Crustdata response times and how many leads make it past gate 4 (where enrichment kicks in). Most fail earlier and skip the slow checks."}}]}</script>
+<link rel="stylesheet" href="/tools/_partials/tool-styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="pk-nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><img src="/logos/veliko-icon.png" alt="Veliko">veliko</a>
+    <ul class="nav-links">
+      <li><a href="/resources/" class="has-chev is-active-section" data-resources-trigger aria-haspopup="true" aria-expanded="false">Resources
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </a></li>
+      <li><a href="/community/" class="">Community</a></li>
+      <li><a href="/webinar" class="">Webinar</a></li>
+      <li><a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://app.iclosed.io/e/acquisition-and-consulting-llp/veliko-implementation-call" target="_blank" rel="noopener" class="nav-cta">See Veliko live in action</a></li>
+    </ul>
+  </div>
+</nav>
+<script>
+(function(){
+  var trigger=document.querySelector('[data-resources-trigger]');if(!trigger)return;
+  if(window.matchMedia&&window.matchMedia('(max-width: 768px)').matches)return;
+  var panel=document.createElement('div');panel.className='resources-panel';panel.setAttribute('role','menu');
+  panel.innerHTML='<a href="/blog/" role="menuitem"><strong>Blog</strong><span>Operator notes and playbooks</span></a><a href="/skills/" role="menuitem"><strong>Free skills</strong><span>Claude Code skills you can clone</span></a><a href="/tools/" role="menuitem"><strong>AI native sales tools</strong><span>The opinionated stack reviews</span></a><a href="/mcps/" role="menuitem"><strong>MCPs</strong><span>Model Context Protocol servers</span></a>';
+  document.body.appendChild(panel);
+  function position(){var r=trigger.getBoundingClientRect();panel.style.top=(r.bottom+12)+'px';panel.style.right=Math.max(16,window.innerWidth-r.right)+'px';panel.style.left='auto';}
+  function open(){position();panel.classList.add('open');trigger.setAttribute('aria-expanded','true');}
+  function close(){panel.classList.remove('open');trigger.setAttribute('aria-expanded','false');}
+  trigger.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;e.preventDefault();panel.classList.contains('open')?close():open();});
+  document.addEventListener('click',function(e){if(panel.contains(e.target)||trigger.contains(e.target))return;close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  window.addEventListener('resize',function(){if(panel.classList.contains('open'))position();});
+  window.addEventListener('scroll',function(){if(panel.classList.contains('open'))position();},{passive:true});
+})();
+</script>
+
+
+<main class="page">
+
+<div class="breadcrumb"><a href="/">~/veliko</a> / <a href="/skills/">skills</a> / Leads Qualification (7-gate)</div>
+
+<section class="tool-hero">
+  <div class="container">
+    <div class="tool-hero-inner">
+      <div class="tool-hero-logo"><img src="/logos/veliko-icon.png" alt="Leads Qualification (7-gate) logo"></div>
+      <div>
+        <div class="tool-eyebrow">Prospecting · Claude Code skill</div>
+        <h1>Leads Qualification (7-gate) skill and the Veliko Framework</h1>
+        <p class="tool-verdict">The Veliko replacement for Clay. 7 waterfall gates that score any lead source against your ICP. Outputs to the Unified Leads DB ready for campaign.</p>
+      </div>
+    </div>
+
+    <div class="glance">
+      <div class="glance-cell glance-fit">
+        <div class="glance-label">Veliko Fit Score</div>
+        <div class="glance-value">10/10</div>
+      </div>
+      
+      <div class="glance-cell">
+        <div class="glance-label">License</div>
+        <div class="glance-value">MIT (Veliko)</div>
+      </div>
+      <div class="glance-cell">
+        <div class="glance-label">Gates</div>
+        <div class="glance-value">7 waterfall checks</div>
+      </div>
+      <div class="glance-cell">
+        <div class="glance-label">Sources</div>
+        <div class="glance-value">5 input types</div>
+      </div>
+      <div class="glance-cell">
+        <div class="glance-label">Last reviewed</div>
+        <div class="glance-value">2026-04-29</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">Trigger phrases</div>
+    <h2>Say this to fire the Leads Qualification (7-gate) skill</h2>
+    <p class="tool-section-lede">Any of these natural language phrases activates the skill inside Claude Code.</p>
+    <div class="trigger-grid"><div class="prompt-pattern">qualify these leads</div><div class="prompt-pattern">run leads qualification</div><div class="prompt-pattern">score these prospects</div><div class="prompt-pattern">qualify content engagers</div><div class="prompt-pattern">qualify LinkedIn post likers</div><div class="prompt-pattern">qualify post commenters</div><div class="prompt-pattern">qualify from CSV</div><div class="prompt-pattern">run the qualification pipeline</div><div class="prompt-pattern">ICP check these</div></div>
+  </div>
+</section>
+
+<section class="tool-section tool-section-alt">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">What it does</div>
+    <h2>Leads Qualification (7-gate), plainly</h2>
+    <div class="prose-block"><p>The Leads Qualification skill takes leads from any source (CSV upload, LinkedIn post engagers, profile visitors, Notion list, or webhook) and runs them through 7 sequential gates: ICP fit, company size, region, role match, intent signals, dedupe, and final score. Output goes to the Unified Leads DB in Notion with a 0 to 100 fit score per lead.</p>
+<p>Earleads built this skill specifically to replace Clay.com workflows. Clay&#39;s UI is friendlier; this skill is integrated, programmable, and free of per-credit waterfall pricing surprises. For any operator running their own Veliko-driven GTM, this is the canonical qualification step between intake and outreach.</p></div>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">Where it slots in</div>
+    <h2>Position in the GTM operating system</h2>
+    <div class="workflow-diagram"><div class="workflow-step">Intake</div><div class="workflow-arrow">→</div><div class="workflow-step">Enrich</div><div class="workflow-arrow">→</div><div class="workflow-step active">Score</div><div class="workflow-arrow">→</div><div class="workflow-step">Route</div><div class="workflow-arrow">→</div><div class="workflow-step">Draft</div><div class="workflow-arrow">→</div><div class="workflow-step">Send</div><div class="workflow-arrow">→</div><div class="workflow-step">Listen</div></div>
+    <div class="prose-block"><p>The Leads Qualification skill sits at the **score** node. Every lead Veliko surfaces (from Crustdata, Predictleads, LinkedIn engagement scrapes, profile visitors) flows through here before becoming an outreach target.</p>
+<p>The 7-gate waterfall is sequential: each gate runs only if the previous gate passed. This makes scoring cheap on average because most leads fail an early gate before triggering expensive checks (Crustdata enrichment, full ICP analysis).</p></div>
+  </div>
+</section>
+
+<section class="tool-section tool-section-alt">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">The Veliko Framework</div>
+    <h2>Running the Leads Qualification (7-gate) skill end to end</h2>
+
+    <div class="framework-stack">
+      <div class="framework-block">
+        <h3>Workflow position</h3>
+        <p>The qualification and scoring node. Veliko passes raw leads in, gets scored leads out. Output is written to the Unified Leads DB; only leads above the score threshold are eligible for downstream campaigns.
+</p>
+      </div>
+
+      <div class="framework-block">
+        <h3>Required inputs</h3>
+        <ul class="io-list"><li style="font-size:14px;line-height:1.6;color:rgba(26,26,26,0.78);padding:6px 0">→ A lead list from one of 5 sources (CSV, JSON, Notion, LinkedIn visitors, post engagers)</li><li style="font-size:14px;line-height:1.6;color:rgba(26,26,26,0.78);padding:6px 0">→ The client&#39;s ICP definition (lives in `01_Projects/Clients/{name}/Positioning/`)</li><li style="font-size:14px;line-height:1.6;color:rgba(26,26,26,0.78);padding:6px 0">→ Crustdata API key for enrichment gates</li><li style="font-size:14px;line-height:1.6;color:rgba(26,26,26,0.78);padding:6px 0">→ Unified Leads DB data source ID (`56e04a3e-a757-4714-b328-1e5910a80bb1`)</li></ul>
+      </div>
+
+      <div class="framework-block">
+        <h3>Outputs</h3>
+        <ul class="io-list"><li style="font-size:14px;line-height:1.6;color:rgba(26,26,26,0.78);padding:6px 0">→ Scored leads (0 to 100) written to the Unified Leads DB</li><li style="font-size:14px;line-height:1.6;color:rgba(26,26,26,0.78);padding:6px 0">→ Per-lead gate breakdown (which gates passed, which failed, why)</li><li style="font-size:14px;line-height:1.6;color:rgba(26,26,26,0.78);padding:6px 0">→ Summary stats (total in, total qualified, biggest disqualifier)</li></ul>
+      </div>
+
+      <div class="framework-block">
+        <h3>Chaining recommendations</h3>
+        <div class="chain-row"><span class="chain-label">Upstream</span><span>linkedin-scraping or Notion CSV upload → earleads-leads-qualification</span></div><div class="chain-row"><span class="chain-label">Downstream</span><span>Qualified leads → unipile-campaign or email-sequence</span></div>
+      </div>
+
+      <div class="framework-block">
+        <h3>Anti patterns to avoid</h3>
+        <div class="anti-pattern">Don&#39;t run qualification without an explicit ICP file. The skill needs concrete criteria. Vague ICP returns vague scores.</div><div class="anti-pattern">Don&#39;t skip the dedupe gate. Running campaigns to leads who are already in the CRM as customers is the fastest way to lose trust.</div><div class="anti-pattern">Don&#39;t use the skill on lists above 5,000 leads in a single run. Crustdata credits and Notion writeback both throttle. Chunk into 500-lead batches.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">Operator take</div>
+    <h2>Pros, cons, who it's for</h2>
+    <div class="pcw-grid">
+      <div class="pcw-col pros">
+        <h4>Pros</h4>
+        <ul><li>7 waterfall gates catch bad leads cheaply (most fail at gate 1 or 2)</li><li>Replaces Clay.com with no per-credit billing surprises</li><li>5 input source types covers all common Veliko lead origins</li><li>Output goes directly to Unified Leads DB, ready for campaign</li><li>Pre-flight credit check prevents accidental large bills</li></ul>
+      </div>
+      <div class="pcw-col cons">
+        <h4>Cons</h4>
+        <ul><li>Requires upfront work to write a clean ICP definition file</li><li>Crustdata credits cost money; high volume runs add up</li><li>Notion writeback rate limits at 40 pages per batch</li><li>Single-tenant by default; multi-client setup requires per-client ICP files</li></ul>
+      </div>
+      <div class="pcw-col who">
+        <h4>Who it's for</h4>
+        <ul><li>Veliko operators who source from multiple lead sources and need consistent scoring</li><li>Agencies running qualification for multiple clients (one ICP file per client)</li><li>Founders running outbound who care about hit rate, not just volume</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tool-section tool-section-alt">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">Dependencies</div>
+    <h2>What this skill expects to find</h2>
+    <div class="prose-block deps-block"><h3>MCP servers</h3><ul><li>Crustdata MCP (enrichment gates)</li><li>Notion MCP (writeback)</li></ul><h3>Environment variables</h3><ul><li><code>CRUSTDATA_API_KEY</code></li><li><code>NOTION_API_KEY</code></li></ul><p>Reads ICP definition from `01_Projects/Clients/{client}/Positioning/`. The skill pre-flights credit usage against Crustdata before running, so you&#39;ll never accidentally burn 1000 credits on a bad query.
+</p></div>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">Related</div>
+    <h2>The Leads Qualification (7-gate) ecosystem inside Veliko</h2>
+    <div class="alt-list">
+    <a href="/skills/linkedin-scraping/" class="alt-row">
+      <div class="alt-name">LinkedIn Scraping skill</div>
+      <div class="alt-rule">Common upstream. Engagement scrapes flow into qualification.</div>
+      <div class="alt-arrow">→</div>
+    </a>
+  </div>
+  </div>
+</section>
+
+<section class="tool-section tool-section-alt">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">Alternatives</div>
+    <h2>Skills that overlap</h2>
+    <div class="alt-list">
+    <a href="#" class="alt-row">
+      <div class="alt-name">Clay.com</div>
+      <div class="alt-rule">Switch when you want a visual no-code workflow over the same waterfall logic.</div>
+      <div class="alt-arrow">→</div>
+    </a>
+  
+    <a href="#" class="alt-row">
+      <div class="alt-name">Manual scoring in HubSpot</div>
+      <div class="alt-rule">Skip the skill for very small lead lists (under 50). Manual scoring in HubSpot is faster.</div>
+      <div class="alt-arrow">→</div>
+    </a>
+  </div>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">FAQ</div>
+    <h2>Frequently asked</h2>
+    <div class="faq-list">
+    <details class="faq-item">
+      <summary>What are the 7 gates?</summary>
+      <p>ICP fit, company size, region match, role match, intent signals, dedupe against existing CRM, and a weighted final score. Each is configurable via the ICP file.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>Why a waterfall instead of parallel scoring?</summary>
+      <p>Cost. Some gates require Crustdata enrichment which costs credits. The waterfall fails leads cheaply at gate 1 or 2 before triggering expensive checks downstream.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>Can I customize the gates?</summary>
+      <p>Yes. Each client gets a custom ICP file. Add or remove gates, change thresholds, weight gates differently. The skill reads the file at runtime.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>How does dedupe work?</summary>
+      <p>The skill queries the Unified Leads DB and any connected CRM (HubSpot, Salesforce) before writing new leads. Existing customers and active prospects are filtered out automatically.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>What&#39;s the failure mode if Crustdata is down?</summary>
+      <p>Gates that require Crustdata fail open (lead passes the gate but is flagged for manual review). Gates that don&#39;t depend on Crustdata still work. The skill never silently drops leads.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>How long does qualification take for 1,000 leads?</summary>
+      <p>Roughly 15 to 30 minutes depending on Crustdata response times and how many leads make it past gate 4 (where enrichment kicks in). Most fail earlier and skip the slow checks.</p>
+    </details>
+  </div>
+  </div>
+</section>
+
+<section class="tool-cta">
+  <div class="container-narrow">
+    <div class="cta-card">
+      <div class="cta-text">
+        <div class="tool-section-eyebrow">Clone the skill</div>
+        <h2>Get the Leads Qualification (7-gate) skill</h2>
+        <p>Clone the Veliko skill set, drop in your env, run from your next Claude Code session.</p>
+        <div class="runnable"><code>gh repo clone Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system &amp;&amp; cp -r VELIKO-the-GTM-operating-system/.claude/skills/earleads-leads-qualification ./.claude/skills/
+</code></div>
+      </div>
+      <div class="cta-btns">
+        <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system/tree/main/.claude/skills/qualify-leads" class="btn-pink" target="_blank" rel="noopener">View on GitHub</a>
+        <a href="https://app.iclosed.io/e/acquisition-and-consulting-llp/veliko-implementation-call" class="btn-glass" target="_blank" rel="noopener">See Veliko live in action</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tool-meta-footer">Last reviewed 2026-04-29 by Vaishnav S Chandran</div>
+
+</main>
+
+<footer class="pk-footer">
+  <div class="footer-inner">
+    <div class="footer-left">© Veliko by Earleads · 2026</div>
+    <div class="footer-links">
+      <a href="/blog/">Blog</a>
+      <a href="/skills/">Skills</a>
+      <a href="/mcps/">MCPs</a>
+      <a href="/tools/">Tools</a>
+      <a href="/webinar/">Webinar</a>
+      <a href="/community/">Community</a>
+      <a href="/ai-information/">AI Info</a>
+      <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+/* Pancake overrides for /skills/{slug}/ detail pages — sits on top of tool-styles.css */
+.tool-hero{padding:48px 0 24px;background:transparent}
+.tool-hero-inner{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+@media(max-width:700px){.tool-hero-inner{grid-template-columns:1fr;gap:18px}}
+.tool-hero-logo{width:88px;height:88px;border-radius:0;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:36px;color:var(--pink-deep);overflow:hidden}
+.tool-hero-logo img{width:100%;height:100%;object-fit:contain;padding:14px}
+.tool-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--pink-deep);background:var(--pink-wash);border:var(--border-thin);border-color:var(--pink-deep);padding:5px 14px;border-radius:0;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px;display:inline-block}
+.tool-hero h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-0.035em;line-height:1.05;margin-bottom:18px;color:var(--text)}
+.tool-verdict{font-family:'Inter',sans-serif;font-size:1.1rem;line-height:1.55;color:var(--text-secondary);font-style:normal;border-left:3px solid var(--pink-deep);padding-left:16px;background:transparent}
+.glance{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-radius:0;overflow:visible;margin:36px 0 0;border:var(--border-thick);background:var(--bg-card);box-shadow:var(--shadow)}
+@media(max-width:900px){.glance{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.glance{grid-template-columns:1fr}}
+.glance-cell{padding:18px 20px;background:var(--bg-card);border-right:1.5px solid rgba(26,26,26,0.08);border-bottom:none}
+.glance-cell:last-child{border-right:none}
+.glance-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;font-weight:500}
+.glance-value{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.glance-fit{background:var(--pink-wash)}
+.glance-fit .glance-value{font-size:22px;color:var(--pink-deep)}
+
+.tool-section{padding:56px 0;background:transparent}
+.tool-section-alt{background:rgba(255,255,255,0.28)}
+.tool-section .container-narrow > h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(1.6rem,2.8vw,2.1rem);letter-spacing:-0.025em;margin-bottom:14px;color:var(--text);line-height:1.15}
+.tool-section h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;margin:0 0 8px;color:var(--text);letter-spacing:-0.01em}
+.tool-section-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;color:var(--pink-deep);text-transform:uppercase;font-weight:500;margin-bottom:10px;display:inline-block}
+.tool-section-lede{font-size:14px;color:var(--text-secondary);margin-bottom:18px}
+.prose-block p{font-size:16px;line-height:1.65;color:var(--text-secondary);margin-bottom:14px}
+.prose-block p:last-child{margin-bottom:0}
+.prose-block strong{color:var(--text);font-weight:600}
+
+/* Trigger phrases — pancake terminal pill grid */
+.trigger-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:8px;border:var(--border-thick);background:var(--bg-card)}
+@media(max-width:640px){.trigger-grid{grid-template-columns:1fr}}
+.prompt-pattern{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text);background:var(--bg-card);padding:14px 18px;border-right:1.5px solid rgba(26,26,26,0.08);border-bottom:1.5px solid rgba(26,26,26,0.08);position:relative}
+.prompt-pattern::before{content:'> ';color:var(--pink-deep);font-weight:600}
+.trigger-grid .prompt-pattern:nth-child(2n){border-right:none}
+.trigger-grid .prompt-pattern:nth-last-child(-n+2){border-bottom:none}
+@media(max-width:640px){.prompt-pattern{border-right:none}.trigger-grid .prompt-pattern{border-bottom:1.5px solid rgba(26,26,26,0.08) !important}.trigger-grid .prompt-pattern:last-child{border-bottom:none !important}}
+
+/* Workflow diagram — pancake terminal strip */
+.workflow-diagram{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:24px 0 28px;padding:22px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow);border-radius:0}
+.workflow-step{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;padding:7px 12px;background:var(--bg);border:var(--border-thin);color:var(--text-secondary)}
+.workflow-step.active{background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;border-color:var(--pink-deep);box-shadow:2px 2px 0 var(--pink-deep)}
+.workflow-arrow{color:var(--pink-deep);font-weight:700;font-size:14px}
+
+/* Framework blocks — pancake cards */
+.framework-stack{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.framework-block{padding:22px 24px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow);border-radius:0;margin-bottom:0}
+.framework-block h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:0.08em;color:var(--pink-deep);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.framework-block h3::before{content:'';width:8px;height:8px;background:var(--pink-deep);display:inline-block;flex-shrink:0;border-radius:0}
+.framework-block p{font-size:15px;line-height:1.6;color:var(--text-secondary);margin:0}
+.framework-block ul.io-list{list-style:none;padding:0;margin:0}
+.framework-block ul.io-list li{font-family:'Inter',sans-serif;font-size:14.5px;line-height:1.55;color:var(--text-secondary);padding:6px 0;border-bottom:var(--border-dashed)}
+.framework-block ul.io-list li:last-child{border-bottom:none}
+.chain-row{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:8px 0;font-size:14px;color:var(--text-secondary)}
+.chain-label{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--pink-deep);background:var(--pink-wash);border:var(--border-thin);border-color:var(--pink-deep);padding:3px 8px;flex-shrink:0}
+.anti-pattern{padding:12px 16px;background:var(--pink-wash);border:var(--border-thin);border-color:var(--pink-deep);border-radius:0;margin:8px 0;font-size:14px;line-height:1.5;color:var(--text)}
+.anti-pattern::before{content:'! ';color:var(--pink-deep);font-weight:800;font-family:'JetBrains Mono',monospace}
+
+/* Pros / Cons / Who */
+.pcw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:12px}
+@media(max-width:800px){.pcw-grid{grid-template-columns:1fr}}
+.pcw-col{background:var(--bg-card);border:var(--border-thick);padding:22px 22px;margin-left:-2.5px;box-shadow:var(--shadow)}
+.pcw-col:first-child{margin-left:0}
+@media(max-width:800px){.pcw-col{margin-left:0;margin-top:-2.5px}.pcw-col:first-child{margin-top:0}}
+.pcw-col h4{font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px;color:var(--text)}
+.pcw-col.pros h4{color:#1f8a4d}
+.pcw-col.cons h4{color:var(--pink-deep)}
+.pcw-col ul{list-style:none;padding:0;margin:0}
+.pcw-col li{font-size:13.5px;line-height:1.5;color:var(--text-secondary);padding:7px 0 7px 18px;border-bottom:var(--border-dashed);position:relative}
+.pcw-col li:last-child{border-bottom:none}
+.pcw-col li::before{content:'';position:absolute;left:0;top:14px;width:8px;height:2px;background:var(--pink-deep)}
+
+/* Dependencies */
+.deps-block h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:0.08em;color:var(--pink-deep);margin:14px 0 8px}
+.deps-block ul{list-style:none;padding:0;margin:0 0 12px}
+.deps-block li{font-size:14px;color:var(--text-secondary);padding:5px 0;font-family:'Inter',sans-serif}
+.deps-block li code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--pink-wash);padding:2px 8px;border:var(--border-thin);border-color:var(--pink-deep);color:var(--pink-deep)}
+.deps-block p{font-size:14.5px;color:var(--text-secondary);line-height:1.55}
+
+/* Related / Alternatives */
+.alt-list{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.alt-row{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px 22px;background:var(--bg-card);border:var(--border-thick);text-decoration:none;color:inherit;margin-top:-2.5px;transition:transform .15s ease, box-shadow .15s ease}
+.alt-row:first-child{margin-top:0}
+.alt-row:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow);position:relative;z-index:2}
+.alt-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;color:var(--text);letter-spacing:-0.01em;min-width:180px}
+.alt-rule{font-size:13.5px;color:var(--text-secondary);line-height:1.45}
+.alt-arrow{font-family:'Outfit',sans-serif;font-weight:700;color:var(--pink-deep);font-size:18px}
+@media(max-width:640px){.alt-row{grid-template-columns:1fr;gap:6px}.alt-arrow{display:none}}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.faq-item{border:var(--border-thick);background:var(--bg-card);margin-top:-2.5px;padding:0}
+.faq-item:first-child{margin-top:0}
+.faq-item summary{padding:18px 24px;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;color:var(--text);list-style:none;position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';font-family:'Outfit',sans-serif;font-weight:700;font-size:22px;color:var(--pink-deep);transition:transform 0.2s ease;flex-shrink:0}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{padding:0 24px 20px;font-size:14.5px;color:var(--text-secondary);line-height:1.6;margin:0}
+
+/* Final CTA */
+.tool-cta{padding:60px 0 40px}
+.cta-card{padding:36px 38px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow-lg);border-radius:0;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+@media(max-width:760px){.cta-card{grid-template-columns:1fr;text-align:left}}
+.cta-text h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-0.025em;margin:6px 0 10px;line-height:1.1}
+.cta-text p{font-size:15px;color:var(--text-secondary);line-height:1.55;margin:0}
+.cta-btns{display:flex;flex-direction:column;gap:10px}
+@media(max-width:760px){.cta-btns{flex-direction:row;flex-wrap:wrap}}
+.cta-btns a{font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;padding:12px 22px;text-decoration:none;border:var(--border-thick);text-align:center;transition:all .15s ease;display:inline-block;border-radius:0}
+.cta-btns .btn-pink{background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;box-shadow:3px 3px 0 var(--pink-deep);border-color:var(--pink-deep)}
+.cta-btns .btn-pink:hover{box-shadow:1px 1px 0 var(--pink-deep);transform:translate(2px,2px)}
+.cta-btns .btn-glass{background:var(--bg-card);color:var(--text);box-shadow:3px 3px 0 #1a1a1a;backdrop-filter:none;-webkit-backdrop-filter:none}
+.cta-btns .btn-glass:hover{box-shadow:1px 1px 0 #1a1a1a;transform:translate(2px,2px)}
+.runnable{padding:16px 18px;background:#0f0f0f;border:var(--border-thick);border-radius:0;margin-top:14px;box-shadow:var(--shadow)}
+.runnable code{font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.7;color:#e0e0e0;display:block;white-space:pre-wrap;word-break:break-word}
+.runnable code::before{content:'$ ';color:var(--pink)}
+
+.tool-meta-footer{padding:24px 0 60px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted)}
+.breadcrumb a:hover{text-decoration:underline}
+</style>
+
+<!-- Newsletter slide-up popup (shared with rest of site) -->
+<style>
+.nl-popup{position:fixed;right:24px;bottom:24px;width:360px;max-width:calc(100vw - 32px);background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.6);border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(201,80,110,0.18),0 4px 16px rgba(0,0,0,0.06);z-index:9999;transform:translateY(calc(100% + 32px));opacity:0;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1),opacity 0.4s ease;font-family:'Inter',sans-serif}
+.nl-popup.show{transform:translateY(0);opacity:1}
+.nl-popup-close{position:absolute;top:12px;right:12px;width:28px;height:28px;border:none;background:rgba(26,26,26,0.06);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:rgba(26,26,26,0.5);font-size:16px;line-height:1;transition:background 0.2s,color 0.2s;padding:0}
+.nl-popup-close:hover{background:rgba(26,26,26,0.12);color:#1a1a1a}
+.nl-popup-eyebrow{font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;background:linear-gradient(135deg,#E07A95,#C9506E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.nl-popup-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:600;color:#1a1a1a;margin:0 0 6px;line-height:1.3}
+.nl-popup-sub{font-size:13px;color:rgba(26,26,26,0.6);line-height:1.5;margin:0 0 16px}
+.nl-popup-form{display:flex;gap:8px}
+.nl-popup-input{flex:1;min-width:0;padding:10px 12px;border:1px solid rgba(26,26,26,0.12);border-radius:10px;background:rgba(255,255,255,0.6);font-family:'Inter',sans-serif;font-size:13px;color:#1a1a1a;outline:none;transition:border-color 0.2s,background 0.2s}
+.nl-popup-input:focus{border-color:#E07A95;background:#fff}
+.nl-popup-btn{padding:10px 16px;background:linear-gradient(135deg,#E07A95,#C9506E);color:#fff;border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform 0.2s,box-shadow 0.2s}
+.nl-popup-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(201,80,110,0.3)}
+.nl-popup-btn:disabled{opacity:0.6;cursor:wait;transform:none;box-shadow:none}
+.nl-popup-msg{margin-top:10px;font-size:12px;color:rgba(26,26,26,0.6);min-height:14px}
+.nl-popup-msg.error{color:#C9506E}
+.nl-popup-msg.success{color:#1a1a1a}
+@media(max-width:480px){.nl-popup{right:12px;bottom:12px;left:12px;width:auto}}
+</style>
+<div class="nl-popup" id="nlPopup" role="dialog" aria-label="Subscribe to newsletter" aria-hidden="true">
+  <button class="nl-popup-close" id="nlPopupClose" aria-label="Close">&times;</button>
+  <div class="nl-popup-eyebrow">Weekly newsletter</div>
+  <h3 class="nl-popup-title">GTM engineering, from the inside</h3>
+  <p class="nl-popup-sub">What's actually working in AI-native Go to market. One email, every week. No fluff.</p>
+  <form class="nl-popup-form" id="nlPopupForm">
+    <input type="email" class="nl-popup-input" id="nlPopupEmail" placeholder="you@company.com" required autocomplete="email">
+    <button type="submit" class="nl-popup-btn" id="nlPopupBtn">Subscribe</button>
+  </form>
+  <div class="nl-popup-msg" id="nlPopupMsg"></div>
+</div>
+<script>
+(function(){
+  var STORAGE_KEY='veliko_nl_state_v1';
+  var SESSION_KEY='veliko_nl_session_counted';
+  var SESSION_THRESHOLD=3;
+  var REPROMPT_DAYS=14;
+  var SUBSTACK_URL='https://vaishnavschandran.substack.com/api/v1/free';
+
+  function readState(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{}}catch(e){return{}}}
+  function writeState(s){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}}
+
+  var state=readState();
+  if(state.subscribed){return}
+  if(!sessionStorage.getItem(SESSION_KEY)){
+    sessionStorage.setItem(SESSION_KEY,'1');
+    state.sessions=(state.sessions||0)+1;
+    writeState(state);
+  }
+  if(state.dismissedAt){
+    var elapsedDays=(Date.now()-state.dismissedAt)/(1000*60*60*24);
+    if(elapsedDays<REPROMPT_DAYS){return}
+  }
+  if(state.sessions<SESSION_THRESHOLD){return}
+
+  var popup=document.getElementById('nlPopup');
+  var closeBtn=document.getElementById('nlPopupClose');
+  var form=document.getElementById('nlPopupForm');
+  var emailInput=document.getElementById('nlPopupEmail');
+  var submitBtn=document.getElementById('nlPopupBtn');
+  var msg=document.getElementById('nlPopupMsg');
+
+  function show(){popup.classList.add('show');popup.setAttribute('aria-hidden','false');if(window.plausible){plausible('Newsletter Popup Shown')}}
+  function hide(){popup.classList.remove('show');popup.setAttribute('aria-hidden','true')}
+  function dismiss(){var s=readState();s.dismissedAt=Date.now();writeState(s);hide();if(window.plausible){plausible('Newsletter Popup Dismissed')}}
+
+  closeBtn.addEventListener('click',dismiss);
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=emailInput.value.trim();
+    if(!email){return}
+    submitBtn.disabled=true;
+    msg.className='nl-popup-msg';
+    msg.textContent='Subscribing...';
+    fetch(SUBSTACK_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,first_url:location.href,first_referrer:document.referrer||''})
+    }).then(function(){
+      var s=readState();s.subscribed=true;s.subscribedAt=Date.now();writeState(s);
+      msg.className='nl-popup-msg success';msg.textContent='Check your inbox to confirm.';
+      if(window.plausible){plausible('Newsletter Subscribed')}
+      setTimeout(hide,2200);
+    }).catch(function(){
+      var s=readState();s.subscribed=true;s.subscribedAt=Date.now();writeState(s);
+      msg.className='nl-popup-msg success';msg.textContent='Check your inbox to confirm.';
+      if(window.plausible){plausible('Newsletter Subscribed')}
+      setTimeout(hide,2200);
+    });
+  });
+
+  setTimeout(show,2500);
+})();
+</script>
+
+
+</body>
+</html>

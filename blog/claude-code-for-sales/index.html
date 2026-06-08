@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code for Sales: The Operator Runtime in 2026</title>
+<meta name="description" content="Why GTM operators are using Claude Code for sales as the runtime that replaces Outreach, Salesforce automations, and most of the workflow OS layer.">
+<link rel="canonical" href="https://www.veliko.ai/blog/claude-code-for-sales/">
+<link rel="icon" type="image/png" href="/logos/veliko-icon.png">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-fvYf0AeXffkajyW5NDrUr.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<meta property="og:title" content="Claude Code for Sales: The Operator Runtime in 2026">
+<meta property="og:description" content="Why GTM operators are using Claude Code for sales as the runtime that replaces Outreach, Salesforce automations, and most of the workflow OS layer.">
+<meta property="og:image" content="https://www.veliko.ai/blog/hero/claude-code-for-sales.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.veliko.ai/blog/claude-code-for-sales/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Code for Sales: The Operator Runtime in 2026">
+<meta name="twitter:image" content="https://www.veliko.ai/blog/hero/claude-code-for-sales.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pancake.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Code for Sales: Why Operators Run Pipeline From the Terminal","description":"A developer tool quietly became the best sales runtime of 2026. Here's why operators are ripping out Outreach and Salesforce automations to run pipeline from one prompt.","image":"https://www.veliko.ai/blog/hero/claude-code-for-sales.png","datePublished":"2026-05-21","dateModified":"2026-05-21","author":{"@type":"Person","name":"Vaishnav S Chandran"},"publisher":{"@type":"Organization","name":"Veliko","logo":{"@type":"ImageObject","url":"https://www.veliko.ai/logos/veliko-icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.veliko.ai/blog/claude-code-for-sales/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.veliko.ai/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.veliko.ai/blog/"},{"@type":"ListItem","position":3,"name":"Claude Code for Sales: Why Operators Run Pipeline From the Terminal","item":"https://www.veliko.ai/blog/claude-code-for-sales/"}]}</script>
+<link rel="stylesheet" href="/tools/_partials/tool-styles.css">
+</head>
+<body>
+
+<body>
+<!-- NAV -->
+<nav class="pk-nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><img src="/logos/veliko-icon.png" alt="Veliko">veliko</a>
+    <ul class="nav-links">
+      <li><a href="/resources/" class="has-chev is-active-section" data-resources-trigger aria-haspopup="true" aria-expanded="false">Resources
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </a></li>
+      <li><a href="/community/" class="">Community</a></li>
+      <li><a href="/webinar" class="">Webinar</a></li>
+      <li><a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://app.iclosed.io/e/acquisition-and-consulting-llp/veliko-implementation-call" target="_blank" rel="noopener" class="nav-cta">See Veliko live in action</a></li>
+    </ul>
+  </div>
+</nav>
+<script>
+(function(){
+  var trigger=document.querySelector('[data-resources-trigger]');if(!trigger)return;
+  if(window.matchMedia&&window.matchMedia('(max-width: 768px)').matches)return;
+  var panel=document.createElement('div');panel.className='resources-panel';panel.setAttribute('role','menu');
+  panel.innerHTML='<a href="/blog/" role="menuitem"><strong>Blog</strong><span>Operator notes and playbooks</span></a><a href="/skills/" role="menuitem"><strong>Free skills</strong><span>Claude Code skills you can clone</span></a><a href="/tools/" role="menuitem"><strong>AI native sales tools</strong><span>The opinionated stack reviews</span></a><a href="/mcps/" role="menuitem"><strong>MCPs</strong><span>Model Context Protocol servers</span></a>';
+  document.body.appendChild(panel);
+  function position(){var r=trigger.getBoundingClientRect();panel.style.top=(r.bottom+12)+'px';panel.style.right=Math.max(16,window.innerWidth-r.right)+'px';panel.style.left='auto';}
+  function open(){position();panel.classList.add('open');trigger.setAttribute('aria-expanded','true');}
+  function close(){panel.classList.remove('open');trigger.setAttribute('aria-expanded','false');}
+  trigger.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;e.preventDefault();panel.classList.contains('open')?close():open();});
+  document.addEventListener('click',function(e){if(panel.contains(e.target)||trigger.contains(e.target))return;close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  window.addEventListener('resize',function(){if(panel.classList.contains('open'))position();});
+  window.addEventListener('scroll',function(){if(panel.classList.contains('open'))position();},{passive:true});
+})();
+</script>
+
+
+<main class="page">
+
+<div class="breadcrumb"><a href="/">~/veliko</a> / <a href="/blog/">blog</a> / Claude Code for Sales: Why Operators Run Pipeline From the Terminal</div>
+
+<section class="article-hero">
+  <div class="container-narrow">
+    <div class="article-eyebrow">GTM Engineering</div>
+    <h1 class="article-title">Claude Code for Sales: Why Operators Run Pipeline From the Terminal</h1>
+    <p class="article-subtitle">A developer tool quietly became the best sales runtime of 2026. Here&#39;s why operators are ripping out Outreach and Salesforce automations to run pipeline from one prompt.</p>
+    <div class="article-meta">
+      <span class="article-author">Vaishnav S Chandran</span>
+      <span class="article-date">2026-05-21</span>
+      <span class="article-read-time">9 min read</span>
+    </div>
+  </div>
+</section>
+
+<section class="article-hero-image"><div class="article-hero-image-inner"><img src="/blog/hero/claude-code-for-sales.svg" alt="Operator running a sales workflow inside Claude Code on a laptop" loading="eager"></div></section>
+
+<section class="article-skill-cta">
+  <div class="container-narrow">
+    <a href="/skills/qualify-leads/" class="skill-cta-card">
+      <div class="skill-cta-spark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <div class="skill-cta-text">
+        <strong>Run this play with the qualify-leads skill</strong>
+        <span>500 leads in. About 40 Hot, 80 Warm. The rest filtered without spreadsheets.</span>
+      </div>
+      <div class="skill-cta-actions">
+        <span class="skill-cta-btn">See the skill</span>
+        <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system/tree/main/.claude/skills/qualify-leads" class="skill-cta-link" target="_blank" rel="noopener" onclick="event.stopPropagation()">Clone on GitHub <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="article-highlights-section">
+  <div class="container-narrow">
+    <div class="article-highlights">
+      <span class="article-highlights-label">Highlights</span>
+      <ul><li>Why Claude Code for sales replaces the workflow OS</li><li>Three patterns: research, draft, orchestrate</li><li>Markdown skills compound where SaaS UIs cannot</li><li>What you cut: Outreach, Salesforce automations</li><li>First and last mile stay human, middle mile is code</li><li>Set up the runtime in under an hour</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="article-body-section">
+  <div class="container-narrow">
+    <article class="article-body"><p>The best sales tool of 2026 was not built for sales. Operators figured out that a coding agent installed locally outperforms most of the AI SDR category at the work that actually moves pipeline. The shift is quiet, it is happening on individual laptops, and it is reshaping what an outbound stack looks like.</p>
+<p>This is the operator&#39;s guide to Claude Code for sales. Why a developer tool became the sales runtime, the three patterns that actually move pipeline, the operating system that runs on top of it, and the tools you can rip out of your stack once you have it.</p>
+<h2>Why a developer tool became a sales runtime</h2>
+<p>Claude Code was built for engineers. A terminal native agent with file access, shell access, and the ability to read and write markdown configuration on your machine. Nothing in that description sounds like a sales tool. That is exactly why it works.</p>
+<p>Every traditional sales platform is a closed UI. The vendor decides what fields you have, which automations you can run, and how your prompts get applied to outbound. You rent a workflow. You do not own it. When you want to change something, you file a feature request and wait.</p>
+<p>Claude Code inverts that model. You write a markdown file describing the workflow you want, the agent reads it, talks to your data providers and your messaging APIs, and runs the work on your machine. Your data stays local. Your prompts are versioned. Your workflow is auditable. When you want to change it, you edit the file. The agent is the runtime, and the runtime is yours.</p>
+<p>This matters for sales because GTM work is not one workflow. It is dozens of small ones that compound. Source a list. Enrich the people layer. Classify a reply. Pull a hiring signal. Write a draft. Push to CRM. A platform that ships a fixed UI per workflow has to guess what you need. A runtime that reads your markdown files runs whatever you wrote last night. That is the unlock. For more context on why this shift is happening, the operator framing lives in our piece on <a href="/blog/what-is-ai-native-gtm-engineering/">what AI native GTM engineering actually means</a>.</p>
+<h2>Three patterns: research, draft, orchestrate</h2>
+<p>There are three patterns where Claude Code for sales beats the SaaS tools you are paying for today. Each one is worth the install on its own. Running all three on the same machine is where the compounding shows up.</p>
+<h3>Research</h3>
+<p>The first pattern is account and contact research. The operator question is always the same. Who works here, who funded them recently, who joined or left in the last 30 days, what does their product do, what signals are they sending. A bundled sales platform answers parts of this. None answers all of it.</p>
+<p>Claude Code answers all of it because it can pull from multiple data providers in the same prompt. Hit <a href="/tools/crustdata/">Crustdata</a> for firmographic and contact data. Hit a hiring signal feed. Hit the company website. Hit LinkedIn through an API. Synthesize the answer in plain English with the sources cited. A workflow that took 15 minutes in a Clay table or 25 minutes in a manual research doc finishes in under two.</p>
+<p>The honest comparison is not &quot;Claude Code does research.&quot; It is &quot;Claude Code does the research workflow you already run, faster, with the prompt versioned in a file.&quot; Every operator can read the prompt, edit the prompt, and improve the prompt week over week. That is what a <a href="/skills/">skill</a> is on this runtime. A markdown file that describes a recurring piece of operator work, lives in your repo, and gets sharper every time you use it.</p>
+<h3>Draft</h3>
+<p>The second pattern is drafting. Cold messages, follow up notes, post call summaries, qualification briefs. The work that an SDR or AE spends an hour on every day, written from real context instead of templated tokens.</p>
+<p>Most AI sales tools draft messages from one field on a contact record. Title, company, maybe a recent news item. The result reads like a mail merge with thesaurus enhancements. Claude Code drafts from whatever you give it access to: the research output from the previous prompt, your previous emails to the same account, the call transcript, the LinkedIn activity from the past 30 days. The draft sounds like someone who actually did the homework because it ran on the homework.</p>
+<p>The other shift is rewrite cycles. In a SaaS sender, you write a sequence once and tweak it on the margin. In a Claude Code workflow, you regenerate the draft from a slightly different prompt and compare both versions. Iteration goes from &quot;edit the existing email&quot; to &quot;ask for a sharper angle and read the new one.&quot; The work the operator owns is taste, not typing.</p>
+<h3>Orchestrate</h3>
+<p>The third pattern is orchestration. This is where the runtime replaces the workflow OS layer. Most outbound teams sit on top of either a graph based workflow tool (n8n, Make, Zapier) or an agent canvas (Clay). Both work. Both also break in predictable ways once your workflow crosses 30 or 40 nodes.</p>
+<p>A Claude Code orchestrator works differently. You describe the play in markdown. The agent reads it, decides which <a href="/mcps/">MCPs</a> and <a href="/tools/">tools</a> to call in what order, runs the steps, and reports the result. When the play changes, you edit the markdown. There is no graph to debug. No node to update when a vendor changes their API. No shared workspace where someone else&#39;s edits silently break your flow.</p>
+<p>This is the same pattern we walked through in the AI SDR landscape: every category breaks at scale, but the orchestration layer underneath them is what teams actually need. For the longer take on those tradeoffs, the <a href="/blog/ai-sdr-tools/">AI SDR tools field map</a> covers each category in depth.</p>
+<h2>Veliko as the canonical sales runtime</h2>
+<p>Claude Code is the agent. Veliko is the operating system you run on top of it.</p>
+<p>The split matters. Claude Code on its own is powerful, but every team that adopts it ends up writing the same dozen markdown files from scratch. The contact research file. The reply classifier file. The signal triggered outbound file. The follow up writer file. After two months of doing that, every operator team has built a half finished version of the same thing.</p>
+<p>Veliko ships those files as a markdown configured operating system. You clone the repo, install the dependencies, point it at your data provider keys, and run. The skills folder has the recurring sales work pre written. The MCP config talks to the providers you already pay for. The agents folder runs the cycles you want to run on a schedule. The whole thing lives on your laptop, gets pushed to your private repo, and compounds every time you edit a skill.</p>
+<p>Three properties matter for sales specifically. The runtime is interoperable, so any data API or messaging API plugs in through a real API call instead of a vendor sponsored integration. It is modifiable, so every prompt that drives outbound lives in a file you can edit, version, and review like code. It compounds, because every research run, every reply classified, every signal acted on feeds the next workflow with a sharper picture of your market.</p>
+<p>The first and last mile stay with the human. You pick the ICP, you pick the angle, you take the call, you negotiate the deal. Everything in the middle mile, the data wrangling, the sequence orchestration, the signal capture, the CRM hygiene, runs on the runtime. That is the split the operator playbook has always wanted. Claude Code finally makes it cheap to run.</p>
+<h2>What you replace: Outreach, Salesforce automations, and the workflow OS</h2>
+<p>Once Claude Code for sales is running and Veliko is on top of it, several line items in your stack stop earning their seat.</p>
+<p>Outreach and Salesloft. The classic sales engagement platforms sell sequencing, dialer, and reporting. The sequencing is exactly what an orchestration prompt can do, with the bonus that the prompt also pulls in signals and rewrites copy. The dialer is a separate tool you can still keep for the calls themselves. The reporting was always thin. Most teams running a real signal triggered play replace the platform entirely.</p>
+<p>Salesforce automations and Flow. Salesforce as a database is fine. Salesforce as a workflow engine is expensive overhead. The cost of building a Flow that pushes a contact from one stage to another, conditional on a custom field, is hours of admin time. The same logic in a markdown skill is five lines. Keep the CRM, kill the Flow, run the automation on the runtime.</p>
+<p>Workflow OS tools. n8n, Make, Zapier, Tray. These exist to wire your other tools together. A Claude Code orchestrator does the wiring through API calls in the same prompt. The graph disappears. The maintenance cost disappears with it. Some teams keep a workflow OS for webhook handling, which is fair. Most can cut it.</p>
+<p>Clay for steady state work. Clay is exceptional for one off enrichment workflows and big experimental sourcing pulls. For the recurring weekly cycles, a markdown skill is faster to spin up and free to iterate on. Run Clay for the experiments, run Veliko for the cycles.</p>
+<p>Per seat AI sales tools that ship features instead of orchestrating your actual workflow. If a tool&#39;s pitch is &quot;we have an AI feature that does X,&quot; and X is a five line prompt, you are paying for the wrapper.</p>
+<p>This is not a &quot;rip out everything&quot; argument. Keep the tools that produce real data. Crustdata supplies firmographic data and contacts. Instantly supplies cold email infrastructure. Unipile supplies LinkedIn access. HubSpot stores the system of record. The runtime replaces the integration glue, the sequencer logic, and most of the per seat AI feature layer. The shift is the same one the <a href="/blog/b2b-lead-generation/">B2B lead generation operator playbook</a> outlined for the broader stack: buy the data, build the runtime.</p>
+<h2>Setup in under an hour</h2>
+<p>The setup for Claude Code for sales is faster than most operators expect. Block 60 minutes on a quiet afternoon and follow this.</p>
+<h3>1. Install Claude Code</h3>
+<p>Install the Claude Code CLI on your machine. Authenticate with your Anthropic key. Confirm it runs from a terminal in any directory.</p>
+<h3>2. Clone Veliko</h3>
+<p>Clone the public Veliko repo into a folder you control. The repo ships with the markdown skills, the MCP configuration, and the agents folder pre wired. Read the README. The whole architecture is six properties and three vertical surfaces. You will recognize the pattern from the rest of this site.</p>
+<h3>3. Connect your data providers</h3>
+<p>Add API keys for the providers you already pay for. Crustdata for firmographic data and contacts. Instantly for cold email. Unipile for LinkedIn. HubSpot for CRM. Each provider has an MCP or a direct API config in the repo. Drop your keys in the env file. The runtime takes care of the rest.</p>
+<h3>4. Run the qualify leads skill</h3>
+<p>Pick the included qualify leads skill as your first run. Feed it a small list of accounts. The skill researches each account, scores against your ICP, drafts a first touch note, and logs the output. Read the markdown that describes the skill. Edit one line. Run it again. You just iterated on a sales workflow in plain text.</p>
+<h3>5. Schedule a cycle</h3>
+<p>Once one skill runs cleanly, schedule a recurring cycle. Daily signal check on a target account list. Weekly enrichment refresh on your CRM. Monthly ICP review against actual closed won. The agents folder ships with patterns for each. The work that ate Friday afternoons quietly runs in the background.</p>
+<p>By the end of the hour, you have a runtime, one working skill, and the path to add more. That is the install. Everything after is iteration.</p>
+<h2>Run pipeline from one prompt</h2>
+<p>The teams winning at outbound in 2026 are not the ones with the slickest AI SDR vendor. They are the ones who treat sales as code, run their workflows on a runtime they own, and compound the playbook week over week.</p>
+<p>Claude Code for sales is the runtime. Veliko is the operating system. The data providers stay the data providers. The closing call stays human. Everything in between runs from one prompt on your machine, and gets sharper every time you ship a new skill.</p>
+<p>That is what modern sales infrastructure looks like. Not 15 tools. One conversation that runs the whole pipeline.</p>
+</article>
+  </div>
+</section>
+
+<section class="article-cta"><div class="container-narrow">
+    <div class="cta-card">
+      <div class="cta-text">
+        <h2>Run this playbook from Claude Code.</h2>
+        <p>Clone the open source repo. Configure once, compound forever.</p>
+      </div>
+      <div class="cta-btns">
+        <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" class="btn btn-primary" target="_blank" rel="noopener">Clone the repo</a>
+        <a href="https://app.iclosed.io/e/acquisition-and-consulting-llp/veliko-implementation-call" class="btn btn-secondary" target="_blank" rel="noopener">We deploy it for you</a>
+      </div>
+    </div>
+  </div></section>
+
+<div class="article-footer-keyword">
+  <div class="container-narrow">
+    <p>Claude Code for sales is the operator runtime that compounds with every prompt.</p>
+  </div>
+</div>
+
+<section class="related-articles"><div class="container">
+    <div class="tool-section-eyebrow">Related reads</div>
+    <h2 class="related-articles-title">More from the Veliko blog</h2>
+    <div class="related-articles-list">
+      <a href="/blog/linkedin-outreach-mistakes/" class="related-article-card">
+        <div class="related-article-eyebrow">LinkedIn Outbound</div>
+        <h3 class="related-article-title">10 LinkedIn Outreach Mistakes Killing Reply Rates in 2026</h3>
+        <p class="related-article-excerpt">Ten LinkedIn outreach mistakes operators still ship in 2026. The request copy, the first DM, the follow up streak, the multichannel timing, and the three fixes that move reply rates fastest.</p>
+        <span class="related-article-arrow">Read article →</span>
+      </a>
+      <a href="/blog/waterfall-enrichment/" class="related-article-card">
+        <div class="related-article-eyebrow">Data Enrichment</div>
+        <h3 class="related-article-title">Waterfall Enrichment in 2026: The Operator Playbook</h3>
+        <p class="related-article-excerpt">Cascade contact requests through cheap, accurate, then deep search providers. Lift coverage from 55 to 85 percent and land verified contacts at operator economics.</p>
+        <span class="related-article-arrow">Read article →</span>
+      </a>
+      <a href="/blog/ways-to-reduce-cost-per-meeting/" class="related-article-card">
+        <div class="related-article-eyebrow">Operator Playbooks</div>
+        <h3 class="related-article-title">10 Ways to Reduce Your Cost Per Booked Meeting in 2026</h3>
+        <p class="related-article-excerpt">Ten operator levers that compress cost per booked meeting in 2026. Tool consolidation, agent automation, signal routing, ICP tightening, channel and cadence tuning.</p>
+        <span class="related-article-arrow">Read article →</span>
+      </a></div>
+  </div></section>
+
+<div class="tool-meta-footer">Last reviewed 2026-05-21 by Vaishnav S Chandran</div>
+
+</main>
+
+<footer class="pk-footer">
+  <div class="footer-inner">
+    <div class="footer-left">© Veliko by Earleads · 2026</div>
+    <div class="footer-links">
+      <a href="/blog/">Blog</a>
+      <a href="/skills/">Skills</a>
+      <a href="/mcps/">MCPs</a>
+      <a href="/tools/">Tools</a>
+      <a href="/webinar/">Webinar</a>
+      <a href="/community/">Community</a>
+      <a href="/ai-information/">AI Info</a>
+      <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+/* Pancake overrides for blog article pages — chrome only.
+   Prose body styles live inline here too (long-form-specific). */
+.article-hero{padding:24px 0 18px;text-align:center}
+.article-hero::before{display:none}
+.article-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--pink-deep);font-weight:500;background:var(--pink-wash);border:var(--border-thin);border-color:var(--pink-deep);border-radius:0;padding:6px 14px;margin-bottom:22px;display:inline-block}
+.article-title{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2rem,4.4vw,3rem);line-height:1.08;letter-spacing:-0.03em;color:var(--text);max-width:22ch;margin:0 auto 14px}
+.article-subtitle{font-family:'Inter',sans-serif;font-style:normal;font-size:clamp(1rem,1.5vw,1.13rem);line-height:1.55;color:var(--text-secondary);max-width:62ch;margin:0 auto 22px;font-weight:400}
+.article-meta{display:inline-flex;align-items:center;gap:0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);font-weight:500;border:var(--border-thin);background:var(--bg-card);padding:0}
+.article-meta>span{padding:8px 14px;border-right:var(--border-thin)}
+.article-meta>span:last-child{border-right:none}
+.article-meta>span::after{display:none}
+.article-meta .article-author{color:var(--pink-deep);font-weight:600}
+.article-hero-image{padding:28px 0 14px}
+.article-hero-image-inner{max-width:880px;margin:0 auto;padding:0 32px}
+.article-hero-image-inner img{width:100%;height:auto;border:var(--border-thick);border-radius:0;box-shadow:var(--shadow-lg);background:var(--bg-card);display:block}
+.article-skill-cta{padding:8px 0 22px}
+.article-skill-cta .container-narrow{max-width:820px}
+.skill-cta-card{display:flex;align-items:center;gap:18px;padding:18px 22px;background:var(--bg-card);border:var(--border-thick);border-radius:0;box-shadow:var(--shadow);backdrop-filter:none;-webkit-backdrop-filter:none;text-decoration:none;color:inherit;transition:transform .2s ease,box-shadow .2s ease}
+.skill-cta-card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lg);border-color:var(--text)}
+.skill-cta-spark{background:var(--pink-wash);border:var(--border-thin);border-color:var(--pink-deep);color:var(--pink-deep);border-radius:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.skill-cta-text strong{font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;display:block;margin-bottom:2px}
+.skill-cta-text span{font-size:13px;color:var(--text-secondary);line-height:1.45}
+.skill-cta-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto}
+.skill-cta-btn{background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;font-family:'Outfit',sans-serif;font-weight:600;font-size:13px;padding:10px 16px;border:var(--border-thin);border-color:var(--pink-deep);border-radius:0;box-shadow:3px 3px 0 var(--pink-deep);text-decoration:none;white-space:nowrap}
+.skill-cta-link{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--pink-deep);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.article-highlights-section{padding:18px 0 30px}
+.article-highlights{background:var(--bg-card);border:var(--border-thick);border-radius:0;box-shadow:var(--shadow);backdrop-filter:none;-webkit-backdrop-filter:none;padding:28px 32px;position:relative}
+.article-highlights-label{position:absolute;top:-13px;left:24px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.12em;color:#fff;text-transform:uppercase;font-weight:600;background:linear-gradient(135deg,var(--pink),var(--pink-deep));padding:5px 12px;border:var(--border-thin);border-color:var(--pink-deep);border-radius:0;box-shadow:2px 2px 0 var(--pink-deep)}
+.article-highlights ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.article-highlights li{font-family:'Inter',sans-serif;font-size:14.5px;line-height:1.5;color:var(--text);padding-left:22px;position:relative}
+.article-highlights li::before{content:'';position:absolute;left:0;top:9px;width:10px;height:2.5px;background:linear-gradient(90deg,var(--pink),var(--pink-deep));border-radius:0}
+.article-body-section{padding:30px 0 44px}
+.article-body-section .container-narrow{max-width:740px}
+.article-body{font-family:'Inter',sans-serif;font-size:17px;line-height:1.75;color:var(--text);font-weight:400}
+.article-body>*+*{margin-top:1.15em}
+.article-body p{margin:0}
+.article-body p+p{margin-top:1.05em}
+.article-body p>strong{font-weight:600;color:var(--text)}
+.article-body em{font-style:italic;color:var(--text)}
+.article-body a{color:var(--pink-deep);text-decoration:none;border-bottom:1.5px solid var(--pink-light);transition:border-color .15s ease,background .15s ease;padding:0 2px}
+.article-body a:hover{border-bottom-color:var(--pink-deep);background:var(--pink-wash)}
+.article-body h2{font-family:'Outfit',sans-serif;font-size:clamp(1.55rem,2.6vw,1.95rem);font-weight:800;letter-spacing:-0.02em;line-height:1.18;color:var(--text);margin:2.1em 0 0.55em;padding-top:1.2em;position:relative;border-top:0}
+.article-body h2::before{content:'';position:absolute;top:0;left:0;width:48px;height:3px;background:linear-gradient(90deg,var(--pink),var(--pink-deep));border-radius:0}
+.article-body h3{font-family:'Outfit',sans-serif;font-size:1.28rem;font-weight:700;letter-spacing:-0.01em;line-height:1.3;color:var(--text);margin:1.6em 0 0.4em}
+.article-body h4{font-family:'Outfit',sans-serif;font-size:1.08rem;font-weight:600;color:var(--text);margin:1.4em 0 0.35em}
+.article-body ul,.article-body ol{margin:0;padding-left:1.4em}
+.article-body li{margin:0.35em 0;line-height:1.7}
+.article-body ul li::marker{color:var(--pink-deep)}
+.article-body ol li::marker{color:var(--pink-deep);font-weight:600}
+.article-body blockquote{margin:1.5em 0;padding:14px 22px;border-left:3px solid var(--pink-deep);background:var(--pink-wash);font-style:italic;color:var(--text)}
+.article-body blockquote p{margin:0}
+.article-body code{font-family:'JetBrains Mono',monospace;font-size:0.88em;background:var(--pink-wash);color:var(--pink-deep);padding:2px 7px;border:1px solid var(--pink-light);border-radius:0}
+.article-body pre{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--bg-card);border:var(--border-thick);border-radius:0;box-shadow:var(--shadow);padding:18px 20px;overflow-x:auto;line-height:1.6;margin:1.6em 0}
+.article-body pre code{background:transparent;border:none;padding:0;color:var(--text);font-size:13px}
+.article-body hr{border:none;height:2.5px;background:var(--text);margin:2.4em auto;width:60px}
+.article-body img{border:var(--border-thick);border-radius:0;box-shadow:var(--shadow);margin:1.6em 0}
+.article-body figure{margin:1.8em 0}
+.article-body figcaption{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted);text-align:center;margin-top:10px;letter-spacing:0.04em}
+.article-body table{width:100%;border-collapse:collapse;margin:1.6em 0;font-family:'Inter',sans-serif;font-size:14.5px;border:var(--border-thick);background:var(--bg-card);box-shadow:var(--shadow)}
+.article-body th,.article-body td{padding:12px 16px;text-align:left;border-bottom:var(--border-thin)}
+.article-body th{font-family:'Outfit',sans-serif;font-weight:700;color:var(--text);background:var(--pink-wash);border-bottom:var(--border-thick)}
+.article-cta{padding:28px 0 36px}
+.cta-card{background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow-lg);padding:36px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta-text h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(1.4rem,2.2vw,1.75rem);letter-spacing:-0.02em;line-height:1.15;margin-bottom:6px}
+.cta-text p{font-size:14.5px;color:var(--text-secondary);line-height:1.5;max-width:46ch}
+.cta-btns{display:flex;gap:12px;flex-wrap:wrap}
+.cta-btns .btn{padding:12px 22px;font-size:14px}
+.article-footer-keyword{padding:8px 0 44px}
+.article-footer-keyword p{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.04em;color:var(--text-muted);text-align:center;margin:0;line-height:1.55}
+.related-articles{padding:36px 0 72px;border-top:var(--border-thin);margin-top:20px}
+.related-articles .tool-section-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--pink-deep);font-weight:500;text-align:center;display:block;margin:24px 0 6px}
+.related-articles-title{font-family:'Outfit',sans-serif;font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-0.02em;color:var(--text);margin:0 0 28px;text-align:center}
+.related-articles-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:980px;margin:0 auto}
+.related-article-card{background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow);padding:22px 24px;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .2s ease,box-shadow .2s ease}
+.related-article-card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lg);border-color:var(--text)}
+.related-article-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--pink-deep);font-weight:500;padding:3px 8px;background:var(--pink-wash);border:var(--border-thin);border-color:var(--pink-deep);border-radius:0;align-self:flex-start}
+.related-article-title{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.3;letter-spacing:-0.01em;color:var(--text);margin:6px 0 0}
+.related-article-excerpt{font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.5;color:var(--text-secondary);margin:0;flex:1}
+.related-article-arrow{font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:var(--pink-deep);margin-top:8px;display:inline-flex;align-items:center;gap:4px;transition:gap .2s ease}
+.related-article-card:hover .related-article-arrow{gap:8px}
+.tool-meta-footer{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);text-align:center;padding:24px 32px;letter-spacing:0.04em}
+@media(max-width:680px){.article-body{font-size:16.5px;line-height:1.72}.article-highlights ul{grid-template-columns:1fr}.article-highlights{padding:24px 22px}.skill-cta-card{flex-wrap:wrap}.skill-cta-actions{margin-left:0}}
+@media(max-width:900px){.related-articles-list{grid-template-columns:1fr}.cta-card{flex-direction:column;align-items:flex-start;padding:28px}}
+</style>
+
+<!-- Newsletter slide-up popup (shared with rest of site) -->
+<style>
+.nl-popup{position:fixed;right:24px;bottom:24px;width:360px;max-width:calc(100vw - 32px);background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.6);border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(201,80,110,0.18),0 4px 16px rgba(0,0,0,0.06);z-index:9999;transform:translateY(calc(100% + 32px));opacity:0;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1),opacity 0.4s ease;font-family:'Inter',sans-serif}
+.nl-popup.show{transform:translateY(0);opacity:1}
+.nl-popup-close{position:absolute;top:12px;right:12px;width:28px;height:28px;border:none;background:rgba(26,26,26,0.06);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:rgba(26,26,26,0.5);font-size:16px;line-height:1;transition:background 0.2s,color 0.2s;padding:0}
+.nl-popup-close:hover{background:rgba(26,26,26,0.12);color:#1a1a1a}
+.nl-popup-eyebrow{font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;background:linear-gradient(135deg,#E07A95,#C9506E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.nl-popup-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:600;color:#1a1a1a;margin:0 0 6px;line-height:1.3}
+.nl-popup-sub{font-size:13px;color:rgba(26,26,26,0.6);line-height:1.5;margin:0 0 16px}
+.nl-popup-form{display:flex;gap:8px}
+.nl-popup-input{flex:1;min-width:0;padding:10px 12px;border:1px solid rgba(26,26,26,0.12);border-radius:10px;background:rgba(255,255,255,0.6);font-family:'Inter',sans-serif;font-size:13px;color:#1a1a1a;outline:none;transition:border-color 0.2s,background 0.2s}
+.nl-popup-input:focus{border-color:#E07A95;background:#fff}
+.nl-popup-btn{padding:10px 16px;background:linear-gradient(135deg,#E07A95,#C9506E);color:#fff;border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform 0.2s,box-shadow 0.2s}
+.nl-popup-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(201,80,110,0.3)}
+.nl-popup-btn:disabled{opacity:0.6;cursor:wait;transform:none;box-shadow:none}
+.nl-popup-msg{margin-top:10px;font-size:12px;color:rgba(26,26,26,0.6);min-height:14px}
+.nl-popup-msg.error{color:#C9506E}
+.nl-popup-msg.success{color:#1a1a1a}
+@media(max-width:480px){.nl-popup{right:12px;bottom:12px;left:12px;width:auto}}
+</style>
+<div class="nl-popup" id="nlPopup" role="dialog" aria-label="Subscribe to newsletter" aria-hidden="true">
+  <button class="nl-popup-close" id="nlPopupClose" aria-label="Close">&times;</button>
+  <div class="nl-popup-eyebrow">Weekly newsletter</div>
+  <h3 class="nl-popup-title">GTM engineering, from the inside</h3>
+  <p class="nl-popup-sub">What's actually working in AI-native Go to market. One email, every week. No fluff.</p>
+  <form class="nl-popup-form" id="nlPopupForm">
+    <input type="email" class="nl-popup-input" id="nlPopupEmail" placeholder="you@company.com" required autocomplete="email">
+    <button type="submit" class="nl-popup-btn" id="nlPopupBtn">Subscribe</button>
+  </form>
+  <div class="nl-popup-msg" id="nlPopupMsg"></div>
+</div>
+<script>
+(function(){
+  var STORAGE_KEY='veliko_nl_state_v1';
+  var SESSION_KEY='veliko_nl_session_counted';
+  var SESSION_THRESHOLD=3;
+  var REPROMPT_DAYS=14;
+  var SUBSTACK_URL='https://vaishnavschandran.substack.com/api/v1/free';
+
+  function readState(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{}}catch(e){return{}}}
+  function writeState(s){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}}
+
+  var state=readState();
+  if(state.subscribed){return}
+  if(!sessionStorage.getItem(SESSION_KEY)){
+    sessionStorage.setItem(SESSION_KEY,'1');
+    state.sessions=(state.sessions||0)+1;
+    writeState(state);
+  }
+  if(state.dismissedAt){
+    var elapsedDays=(Date.now()-state.dismissedAt)/(1000*60*60*24);
+    if(elapsedDays<REPROMPT_DAYS){return}
+  }
+  if(state.sessions<SESSION_THRESHOLD){return}
+
+  var popup=document.getElementById('nlPopup');
+  var closeBtn=document.getElementById('nlPopupClose');
+  var form=document.getElementById('nlPopupForm');
+  var emailInput=document.getElementById('nlPopupEmail');
+  var submitBtn=document.getElementById('nlPopupBtn');
+  var msg=document.getElementById('nlPopupMsg');
+
+  function show(){popup.classList.add('show');popup.setAttribute('aria-hidden','false');if(window.plausible){plausible('Newsletter Popup Shown')}}
+  function hide(){popup.classList.remove('show');popup.setAttribute('aria-hidden','true')}
+  function dismiss(){var s=readState();s.dismissedAt=Date.now();writeState(s);hide();if(window.plausible){plausible('Newsletter Popup Dismissed')}}
+
+  closeBtn.addEventListener('click',dismiss);
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=emailInput.value.trim();
+    if(!email){return}
+    submitBtn.disabled=true;
+    msg.className='nl-popup-msg';
+    msg.textContent='Subscribing...';
+    fetch(SUBSTACK_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,first_url:location.href,first_referrer:document.referrer||''})
+    }).then(function(){
+      var s=readState();s.subscribed=true;s.subscribedAt=Date.now();writeState(s);
+      msg.className='nl-popup-msg success';msg.textContent='Check your inbox to confirm.';
+      if(window.plausible){plausible('Newsletter Subscribed')}
+      setTimeout(hide,2200);
+    }).catch(function(){
+      var s=readState();s.subscribed=true;s.subscribedAt=Date.now();writeState(s);
+      msg.className='nl-popup-msg success';msg.textContent='Check your inbox to confirm.';
+      if(window.plausible){plausible('Newsletter Subscribed')}
+      setTimeout(hide,2200);
+    });
+  });
+
+  setTimeout(show,2500);
+})();
+</script>
+
+</body>
+</html>

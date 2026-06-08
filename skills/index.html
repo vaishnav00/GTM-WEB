@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code skills directory | Veliko</title>
+<meta name="description" content="Curated Claude Code skills for GTM, sales, and marketing operators. Trigger phrases, required inputs, chaining recommendations, and anti patterns from production Veliko workflows.">
+<link rel="canonical" href="https://www.veliko.ai/skills/">
+<link rel="icon" type="image/png" href="/logos/veliko-icon.png">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-fvYf0AeXffkajyW5NDrUr.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<meta property="og:title" content="Claude Code skills directory | Veliko">
+<meta property="og:description" content="Curated Claude Code skills for GTM, sales, and marketing operators. Trigger phrases, required inputs, chaining recommendations, and anti patterns from production Veliko workflows.">
+<meta property="og:image" content="https://www.veliko.ai/logos/veliko-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.veliko.ai/skills/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Code skills directory | Veliko">
+<meta name="twitter:image" content="https://www.veliko.ai/logos/veliko-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pancake.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.veliko.ai/skills/qualify-leads/","name":"Leads Qualification (7-gate)"},{"@type":"ListItem","position":2,"url":"https://www.veliko.ai/skills/claap-weekly-recap/","name":"Claap Weekly Recap"},{"@type":"ListItem","position":3,"url":"https://www.veliko.ai/skills/fullenrich-event-attendees/","name":"FullEnrich Event Attendees"},{"@type":"ListItem","position":4,"url":"https://www.veliko.ai/skills/fullenrich-network-activation/","name":"FullEnrich Network Activation"},{"@type":"ListItem","position":5,"url":"https://www.veliko.ai/skills/lemlist-campaign-from-icp/","name":"Lemlist Campaign from ICP"},{"@type":"ListItem","position":6,"url":"https://www.veliko.ai/skills/linkedin-content-engagers/","name":"LinkedIn Content Engagers"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.veliko.ai/"},{"@type":"ListItem","position":2,"name":"Claude","item":"https://www.veliko.ai/skills/"}]}</script>
+<link rel="stylesheet" href="/tools/_partials/tool-styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="pk-nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><img src="/logos/veliko-icon.png" alt="Veliko">veliko</a>
+    <ul class="nav-links">
+      <li><a href="/resources/" class="has-chev is-active-section" data-resources-trigger aria-haspopup="true" aria-expanded="false">Resources
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </a></li>
+      <li><a href="/community/" class="">Community</a></li>
+      <li><a href="/webinar" class="">Webinar</a></li>
+      <li><a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://app.iclosed.io/e/acquisition-and-consulting-llp/veliko-implementation-call" target="_blank" rel="noopener" class="nav-cta">See Veliko live in action</a></li>
+    </ul>
+  </div>
+</nav>
+<script>
+(function(){
+  var trigger=document.querySelector('[data-resources-trigger]');if(!trigger)return;
+  if(window.matchMedia&&window.matchMedia('(max-width: 768px)').matches)return;
+  var panel=document.createElement('div');panel.className='resources-panel';panel.setAttribute('role','menu');
+  panel.innerHTML='<a href="/blog/" role="menuitem"><strong>Blog</strong><span>Operator notes and playbooks</span></a><a href="/skills/" role="menuitem"><strong>Free skills</strong><span>Claude Code skills you can clone</span></a><a href="/tools/" role="menuitem"><strong>AI native sales tools</strong><span>The opinionated stack reviews</span></a><a href="/mcps/" role="menuitem"><strong>MCPs</strong><span>Model Context Protocol servers</span></a>';
+  document.body.appendChild(panel);
+  function position(){var r=trigger.getBoundingClientRect();panel.style.top=(r.bottom+12)+'px';panel.style.right=Math.max(16,window.innerWidth-r.right)+'px';panel.style.left='auto';}
+  function open(){position();panel.classList.add('open');trigger.setAttribute('aria-expanded','true');}
+  function close(){panel.classList.remove('open');trigger.setAttribute('aria-expanded','false');}
+  trigger.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;e.preventDefault();panel.classList.contains('open')?close():open();});
+  document.addEventListener('click',function(e){if(panel.contains(e.target)||trigger.contains(e.target))return;close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  window.addEventListener('resize',function(){if(panel.classList.contains('open'))position();});
+  window.addEventListener('scroll',function(){if(panel.classList.contains('open'))position();},{passive:true});
+})();
+</script>
+
+
+<main class="page">
+
+  <div class="breadcrumb"><a href="/">~/veliko</a> / skills</div>
+
+  <section class="hero" style="padding:48px 0 24px">
+    <div class="container">
+      <div class="hero-badge">The Veliko Claude Code skills directory</div>
+      <h1>Best Claude Code skills for <span class="accent">GTM, sales, and marketing</span>.</h1>
+      <p class="hero-sub">Battle tested skills from operator workflows. The exact trigger phrases, required inputs, chaining recommendations, and anti patterns to ship outbound from a single Claude Code prompt.</p>
+
+      <div class="hub-search">
+        <svg class="hub-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input type="search" id="toolSearch" placeholder="Search skills..." autocomplete="off" aria-label="Search skills">
+        <span class="hub-search-kbd">⌘K</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="picks-section">
+    <div class="container">
+      <span class="picks-eyebrow">Veliko's skill picks</span>
+      <h2>The skills running every Veliko workflow</h2>
+      <p class="section-sub">Highest Veliko Fit Scores in the directory. Used in production across our client roster, with deep documentation and tested trigger phrases.</p>
+      <div class="picks-grid">
+    <a href="/skills/qualify-leads/" class="pick-card" data-name="Leads Qualification (7-gate)" data-tagline="500 leads in. ~40 Hot, ~80 Warm. The rest filtered without touching a single spreadsheet.">
+      <span class="pick-rank">#1</span>
+      <div class="pick-head">
+        <div class="pick-logo"><img src="/logos/veliko-icon.png" alt="Leads Qualification (7-gate)"></div>
+        <div class="pick-name">Leads Qualification (7-gate)</div>
+      </div>
+      <div class="pick-tagline">500 leads in. ~40 Hot, ~80 Warm. The rest filtered without touching a single spreadsheet.</div>
+      <div class="pick-verdict">The Veliko replacement for Clay. 7 waterfall gates that score any lead source against your ICP. Outputs to the Unified Leads DB ready for campaign.</div>
+      <div class="pick-meta">
+        <div class="pick-cat">Prospecting</div>
+        <div class="pick-fit">10/10</div>
+      </div>
+    </a>
+  
+    <a href="/skills/claap-weekly-recap/" class="pick-card" data-name="Claap Weekly Recap" data-tagline="Every Claap call from the last 7 days clustered by deal, action items extracted with verbatim quotes and timestamped links, focus blocks for next week, Slack DM at Sunday 8am.">
+      <span class="pick-rank">#2</span>
+      <div class="pick-head">
+        <div class="pick-logo"><img src="/logos/claap-icon.png" alt="Claap Weekly Recap"></div>
+        <div class="pick-name">Claap Weekly Recap</div>
+      </div>
+      <div class="pick-tagline">Every Claap call from the last 7 days clustered by deal, action items extracted with verbatim quotes and timestamped links, focus blocks for next week, Slack DM at Sunday 8am.</div>
+      <div class="pick-verdict">Turns Sunday morning from 90 minutes of tab juggling into a coffee. Action items with verbatim quotes and timestamped Claap links. Focus blocks across the week, not per call. Drops in Notion, pings Slack at 8am. Built in partnership with Claap.</div>
+      <div class="pick-meta">
+        <div class="pick-cat">Intelligence</div>
+        <div class="pick-fit">9/10</div>
+      </div>
+    </a>
+  
+    <a href="/skills/fullenrich-event-attendees/" class="pick-card" data-name="FullEnrich Event Attendees" data-tagline="A LinkedIn event has 200 qualified attendees. You have access to zero of them. 9 minutes later, here is the SDR ready CSV.">
+      <span class="pick-rank">#3</span>
+      <div class="pick-head">
+        <div class="pick-logo"><img src="/logos/fullenrich.png" alt="FullEnrich Event Attendees"></div>
+        <div class="pick-name">FullEnrich Event Attendees</div>
+      </div>
+      <div class="pick-tagline">A LinkedIn event has 200 qualified attendees. You have access to zero of them. 9 minutes later, here is the SDR ready CSV.</div>
+      <div class="pick-verdict">Turns LinkedIn events into a usable lead source for the first time. The CSV input mode means anyone can use it without scraper drama. FullEnrich does the verification waterfall so the output is ready for outreach, not a list of guesses.</div>
+      <div class="pick-meta">
+        <div class="pick-cat">Prospecting</div>
+        <div class="pick-fit">9/10</div>
+      </div>
+    </a>
+  
+    <a href="/skills/fullenrich-network-activation/" class="pick-card" data-name="FullEnrich Network Activation" data-tagline="Pool every founder and team member&#39;s LinkedIn Connections export, score against your ICP, enrich the rest with FullEnrich v2, and rank the survivors by who fits and who is reachable.">
+      <span class="pick-rank">#4</span>
+      <div class="pick-head">
+        <div class="pick-logo"><img src="/logos/fullenrich.png" alt="FullEnrich Network Activation"></div>
+        <div class="pick-name">FullEnrich Network Activation</div>
+      </div>
+      <div class="pick-tagline">Pool every founder and team member&#39;s LinkedIn Connections export, score against your ICP, enrich the rest with FullEnrich v2, and rank the survivors by who fits and who is reachable.</div>
+      <div class="pick-verdict">The fastest first 90 day move for a new VP Sales. Turns every team member&#39;s LinkedIn Connections export into a ranked warm intro list. Auto skips anyone with an email already in the export so you do not burn credits. Built in partnership with FullEnrich.</div>
+      <div class="pick-meta">
+        <div class="pick-cat">Prospecting</div>
+        <div class="pick-fit">9/10</div>
+      </div>
+    </a>
+  </div>
+    </div>
+  </section>
+
+  
+<section class="cat-section" data-cat="prospecting">
+  <div class="container">
+    <div class="cat-header">
+      <div>
+        <h2>Prospecting</h2>
+        <p>Skills that source, enrich, and qualify accounts and people for outbound.</p>
+      </div>
+      <span class="cat-count">4 skills</span>
+    </div>
+    <div class="cat-grid">
+    <a href="/skills/qualify-leads/" class="cat-card" data-name="Leads Qualification (7-gate)" data-tagline="500 leads in. ~40 Hot, ~80 Warm. The rest filtered without touching a single spreadsheet." data-cat="prospecting">
+      <span class="cat-medal" aria-label="Top 1">🥇</span>
+      <div class="cat-card-head">
+        <div class="cat-card-logo"><img src="/logos/veliko-icon.png" alt="Leads Qualification (7-gate)"></div>
+        <div class="cat-card-name">Leads Qualification (7-gate)</div>
+      </div>
+      <div class="cat-card-tagline">500 leads in. ~40 Hot, ~80 Warm. The rest filtered without touching a single spreadsheet.</div>
+      <div class="cat-card-meta">
+        <div><span class="cat-card-fit-label">Veliko fit</span><span class="cat-card-fit">10/10</span></div>
+        <div class="cat-card-pricing"></div>
+      </div>
+    </a>
+  
+    <a href="/skills/fullenrich-event-attendees/" class="cat-card" data-name="FullEnrich Event Attendees" data-tagline="A LinkedIn event has 200 qualified attendees. You have access to zero of them. 9 minutes later, here is the SDR ready CSV." data-cat="prospecting">
+      <span class="cat-medal" aria-label="Top 2">🥈</span>
+      <div class="cat-card-head">
+        <div class="cat-card-logo"><img src="/logos/fullenrich.png" alt="FullEnrich Event Attendees"></div>
+        <div class="cat-card-name">FullEnrich Event Attendees</div>
+      </div>
+      <div class="cat-card-tagline">A LinkedIn event has 200 qualified attendees. You have access to zero of them. 9 minutes later, here is the SDR ready CSV.</div>
+      <div class="cat-card-meta">
+        <div><span class="cat-card-fit-label">Veliko fit</span><span class="cat-card-fit">9/10</span></div>
+        <div class="cat-card-pricing"></div>
+      </div>
+    </a>
+  
+    <a href="/skills/fullenrich-network-activation/" class="cat-card" data-name="FullEnrich Network Activation" data-tagline="Pool every founder and team member&#39;s LinkedIn Connections export, score against your ICP, enrich the rest with FullEnrich v2, and rank the survivors by who fits and who is reachable." data-cat="prospecting">
+      <span class="cat-medal" aria-label="Top 3">🥉</span>
+      <div class="cat-card-head">
+        <div class="cat-card-logo"><img src="/logos/fullenrich.png" alt="FullEnrich Network Activation"></div>
+        <div class="cat-card-name">FullEnrich Network Activation</div>
+      </div>
+      <div class="cat-card-tagline">Pool every founder and team member&#39;s LinkedIn Connections export, score against your ICP, enrich the rest with FullEnrich v2, and rank the survivors by who fits and who is reachable.</div>
+      <div class="cat-card-meta">
+        <div><span class="cat-card-fit-label">Veliko fit</span><span class="cat-card-fit">9/10</span></div>
+        <div class="cat-card-pricing"></div>
+      </div>
+    </a>
+  
+    <a href="/skills/linkedin-content-engagers/" class="cat-card" data-name="LinkedIn Content Engagers" data-tagline="Every liker and commenter on any LinkedIn post, ICP scored and verified by FullEnrich, written to a flat CSV ready for outreach." data-cat="prospecting">
+      
+      <div class="cat-card-head">
+        <div class="cat-card-logo"><img src="/logos/fullenrich.png" alt="LinkedIn Content Engagers"></div>
+        <div class="cat-card-name">LinkedIn Content Engagers</div>
+      </div>
+      <div class="cat-card-tagline">Every liker and commenter on any LinkedIn post, ICP scored and verified by FullEnrich, written to a flat CSV ready for outreach.</div>
+      <div class="cat-card-meta">
+        <div><span class="cat-card-fit-label">Veliko fit</span><span class="cat-card-fit">9/10</span></div>
+        <div class="cat-card-pricing"></div>
+      </div>
+    </a>
+  </div>
+  </div>
+</section>
+<section class="cat-section" data-cat="campaigns" style="background:rgba(255,255,255,0.25)">
+  <div class="container">
+    <div class="cat-header">
+      <div>
+        <h2>Campaigns</h2>
+        <p>Skills that design, write, and push outbound sequences end to end.</p>
+      </div>
+      <span class="cat-count">1 skill</span>
+    </div>
+    <div class="cat-grid">
+    <a href="/skills/lemlist-campaign-from-icp/" class="cat-card" data-name="Lemlist Campaign from ICP" data-tagline="One ICP prompt. 24 lemlist atomic skills chained. A DRAFT campaign waiting for your start click in about 5 minutes." data-cat="campaigns">
+      <span class="cat-medal" aria-label="Top 1">🥇</span>
+      <div class="cat-card-head">
+        <div class="cat-card-logo"><img src="/logos/lemlist-icon.png" alt="Lemlist Campaign from ICP"></div>
+        <div class="cat-card-name">Lemlist Campaign from ICP</div>
+      </div>
+      <div class="cat-card-tagline">One ICP prompt. 24 lemlist atomic skills chained. A DRAFT campaign waiting for your start click in about 5 minutes.</div>
+      <div class="cat-card-meta">
+        <div><span class="cat-card-fit-label">Veliko fit</span><span class="cat-card-fit">9/10</span></div>
+        <div class="cat-card-pricing"></div>
+      </div>
+    </a>
+  </div>
+  </div>
+</section>
+<section class="cat-section" data-cat="intelligence" style="background:rgba(255,255,255,0.25)">
+  <div class="container">
+    <div class="cat-header">
+      <div>
+        <h2>Intelligence</h2>
+        <p>Skills that produce reports, audits, and performance intel on top of campaign data.</p>
+      </div>
+      <span class="cat-count">1 skill</span>
+    </div>
+    <div class="cat-grid">
+    <a href="/skills/claap-weekly-recap/" class="cat-card" data-name="Claap Weekly Recap" data-tagline="Every Claap call from the last 7 days clustered by deal, action items extracted with verbatim quotes and timestamped links, focus blocks for next week, Slack DM at Sunday 8am." data-cat="intelligence">
+      <span class="cat-medal" aria-label="Top 1">🥇</span>
+      <div class="cat-card-head">
+        <div class="cat-card-logo"><img src="/logos/claap-icon.png" alt="Claap Weekly Recap"></div>
+        <div class="cat-card-name">Claap Weekly Recap</div>
+      </div>
+      <div class="cat-card-tagline">Every Claap call from the last 7 days clustered by deal, action items extracted with verbatim quotes and timestamped links, focus blocks for next week, Slack DM at Sunday 8am.</div>
+      <div class="cat-card-meta">
+        <div><span class="cat-card-fit-label">Veliko fit</span><span class="cat-card-fit">9/10</span></div>
+        <div class="cat-card-pricing"></div>
+      </div>
+    </a>
+  </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pk-footer">
+  <div class="footer-inner">
+    <div class="footer-left">© Veliko by Earleads · 2026</div>
+    <div class="footer-links">
+      <a href="/blog/">Blog</a>
+      <a href="/skills/">Skills</a>
+      <a href="/mcps/">MCPs</a>
+      <a href="/tools/">Tools</a>
+      <a href="/webinar/">Webinar</a>
+      <a href="/community/">Community</a>
+      <a href="/ai-information/">AI Info</a>
+      <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+/* Pancake overrides for tools/mcps/skills hubs. Same block as /tools/. */
+.hero .hero-sub{max-width:680px}
+.hub-search{max-width:560px;margin:24px auto 0;position:relative}
+.hub-search input{width:100%;padding:12px 18px 12px 44px;border:var(--border-thick);background:var(--bg-card);font-family:'Inter',sans-serif;font-size:15px;color:var(--text);outline:none;transition:box-shadow .15s ease, transform .15s ease;box-shadow:var(--shadow);border-radius:0}
+.hub-search input:focus{box-shadow:2px 2px 0 var(--pink-deep);transform:translate(2px,2px);border-color:var(--pink-deep)}
+.hub-search-icon{left:14px;color:var(--pink-deep)}
+.hub-search-kbd{background:var(--pink-wash);border:var(--border-thin);border-color:var(--pink-deep);color:var(--pink-deep);border-radius:0}
+.picks-section{padding:48px 0 16px}
+.picks-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--pink-deep);font-weight:500;display:block;text-align:center;margin-bottom:8px}
+.picks-section h2{font-family:'Outfit',sans-serif;font-weight:800;letter-spacing:-0.02em;text-align:center;color:var(--text)}
+.picks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1240px;margin:0 auto}
+@media(max-width:1180px){.picks-grid{grid-template-columns:repeat(2,1fr);max-width:760px}}
+.pick-card{background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow);padding:24px 26px;color:inherit;text-decoration:none;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;flex-direction:column;gap:10px;transition:transform .2s ease, box-shadow .2s ease;position:relative}
+.pick-card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lg)}
+.pick-rank{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--pink-deep);background:var(--pink-wash);border:var(--border-thin);border-color:var(--pink-deep);padding:3px 8px;align-self:flex-start}
+.pick-head{display:flex;align-items:center;gap:12px}
+.pick-logo{width:56px;height:56px;border:1.5px solid rgba(26,26,26,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;background:#fff;flex-shrink:0;overflow:hidden;padding:4px;font-family:'Outfit',sans-serif;font-weight:700;font-size:22px;color:var(--pink-deep)}
+.pick-logo img{width:100%;height:100%;object-fit:contain}
+.pick-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:18px;letter-spacing:-0.01em}
+.pick-tagline{font-size:14px;color:var(--text-secondary);line-height:1.5}
+.pick-verdict{font-size:13px;color:var(--text-secondary);line-height:1.5;flex:1}
+.pick-meta{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:var(--border-dashed);font-family:'JetBrains Mono',monospace;font-size:11px}
+.pick-cat{color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em}
+.pick-fit{font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;color:var(--pink-deep)}
+.cat-section{padding:48px 0;background:transparent !important}
+.cat-header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 auto 24px;max-width:980px;flex-wrap:wrap;border-bottom:var(--border-dashed);padding-bottom:16px}
+.cat-header h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(1.4rem,2.5vw,1.9rem);letter-spacing:-0.02em;color:var(--text);margin-bottom:4px}
+.cat-header p{font-size:14px;color:var(--text-secondary);max-width:560px}
+.cat-count{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:980px;margin:0 auto}
+.cat-card{background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow);padding:24px 26px;color:inherit;text-decoration:none;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;flex-direction:column;gap:8px;transition:transform .2s ease, box-shadow .2s ease;position:relative;min-height:200px}
+.cat-card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lg)}
+.cat-medal{position:absolute;top:14px;right:14px;font-size:18px;line-height:1}
+.cat-card-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.cat-card-logo{width:52px;height:52px;border:1.5px solid rgba(26,26,26,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;background:#fff;flex-shrink:0;overflow:hidden;font-family:'Outfit',sans-serif;font-weight:700;font-size:18px;color:var(--pink-deep);padding:4px}
+.cat-card-logo img{width:100%;height:100%;object-fit:contain}
+.cat-card-name{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700;letter-spacing:-0.01em}
+.cat-card-tagline{font-size:13px;color:var(--text-secondary);line-height:1.5;flex:1}
+.cat-card-meta{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:var(--border-dashed);font-family:'JetBrains Mono',monospace;font-size:11px}
+.cat-card-fit-label{color:var(--text-muted);margin-right:6px;text-transform:uppercase;letter-spacing:0.06em}
+.cat-card-fit{font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;color:var(--pink-deep)}
+.cat-card-pricing{color:var(--text-muted)}
+@media(max-width:900px){.picks-grid,.cat-grid{grid-template-columns:1fr}}
+</style>
+
+<script>
+(function(){
+  var input=document.getElementById('toolSearch');
+  if(!input) return;
+  document.addEventListener('keydown',function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key==='k'){
+      e.preventDefault();
+      input.focus();
+      input.select();
+    }
+    if(e.key==='Escape'&&document.activeElement===input){
+      input.value='';
+      input.dispatchEvent(new Event('input'));
+      input.blur();
+    }
+  });
+  function getCards(){return document.querySelectorAll('.pick-card,.cat-card')}
+  function getSections(){return document.querySelectorAll('.cat-section')}
+  input.addEventListener('input',function(){
+    var q=input.value.trim().toLowerCase();
+    var visibleByCat={};
+    getCards().forEach(function(card){
+      var name=(card.getAttribute('data-name')||'').toLowerCase();
+      var tagline=(card.getAttribute('data-tagline')||'').toLowerCase();
+      var match=!q||name.indexOf(q)>-1||tagline.indexOf(q)>-1;
+      card.style.display=match?'':'none';
+      if(match){
+        var cat=card.getAttribute('data-cat');
+        if(cat) visibleByCat[cat]=(visibleByCat[cat]||0)+1;
+      }
+    });
+    getSections().forEach(function(s){
+      var cat=s.getAttribute('data-cat');
+      var hasMatch=!q||(visibleByCat[cat]||0)>0;
+      s.style.display=hasMatch?'':'none';
+    });
+    if(window.plausible&&q){plausible('Skills Search',{props:{q:q}})}
+  });
+})();
+</script>
+
+<!-- Newsletter slide-up popup (shared with rest of site) -->
+<style>
+.nl-popup{position:fixed;right:24px;bottom:24px;width:360px;max-width:calc(100vw - 32px);background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.6);border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(201,80,110,0.18),0 4px 16px rgba(0,0,0,0.06);z-index:9999;transform:translateY(calc(100% + 32px));opacity:0;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1),opacity 0.4s ease;font-family:'Inter',sans-serif}
+.nl-popup.show{transform:translateY(0);opacity:1}
+.nl-popup-close{position:absolute;top:12px;right:12px;width:28px;height:28px;border:none;background:rgba(26,26,26,0.06);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:rgba(26,26,26,0.5);font-size:16px;line-height:1;transition:background 0.2s,color 0.2s;padding:0}
+.nl-popup-close:hover{background:rgba(26,26,26,0.12);color:#1a1a1a}
+.nl-popup-eyebrow{font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;background:linear-gradient(135deg,#E07A95,#C9506E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.nl-popup-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:600;color:#1a1a1a;margin:0 0 6px;line-height:1.3}
+.nl-popup-sub{font-size:13px;color:rgba(26,26,26,0.6);line-height:1.5;margin:0 0 16px}
+.nl-popup-form{display:flex;gap:8px}
+.nl-popup-input{flex:1;min-width:0;padding:10px 12px;border:1px solid rgba(26,26,26,0.12);border-radius:10px;background:rgba(255,255,255,0.6);font-family:'Inter',sans-serif;font-size:13px;color:#1a1a1a;outline:none;transition:border-color 0.2s,background 0.2s}
+.nl-popup-input:focus{border-color:#E07A95;background:#fff}
+.nl-popup-btn{padding:10px 16px;background:linear-gradient(135deg,#E07A95,#C9506E);color:#fff;border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform 0.2s,box-shadow 0.2s}
+.nl-popup-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(201,80,110,0.3)}
+.nl-popup-btn:disabled{opacity:0.6;cursor:wait;transform:none;box-shadow:none}
+.nl-popup-msg{margin-top:10px;font-size:12px;color:rgba(26,26,26,0.6);min-height:14px}
+.nl-popup-msg.error{color:#C9506E}
+.nl-popup-msg.success{color:#1a1a1a}
+@media(max-width:480px){.nl-popup{right:12px;bottom:12px;left:12px;width:auto}}
+</style>
+<div class="nl-popup" id="nlPopup" role="dialog" aria-label="Subscribe to newsletter" aria-hidden="true">
+  <button class="nl-popup-close" id="nlPopupClose" aria-label="Close">&times;</button>
+  <div class="nl-popup-eyebrow">Weekly newsletter</div>
+  <h3 class="nl-popup-title">GTM engineering, from the inside</h3>
+  <p class="nl-popup-sub">What's actually working in AI-native Go to market. One email, every week. No fluff.</p>
+  <form class="nl-popup-form" id="nlPopupForm">
+    <input type="email" class="nl-popup-input" id="nlPopupEmail" placeholder="you@company.com" required autocomplete="email">
+    <button type="submit" class="nl-popup-btn" id="nlPopupBtn">Subscribe</button>
+  </form>
+  <div class="nl-popup-msg" id="nlPopupMsg"></div>
+</div>
+<script>
+(function(){
+  var STORAGE_KEY='veliko_nl_state_v1';
+  var SESSION_KEY='veliko_nl_session_counted';
+  var SESSION_THRESHOLD=3;
+  var REPROMPT_DAYS=14;
+  var SUBSTACK_URL='https://vaishnavschandran.substack.com/api/v1/free';
+
+  function readState(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{}}catch(e){return{}}}
+  function writeState(s){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}}
+
+  var state=readState();
+  if(state.subscribed){return}
+  if(!sessionStorage.getItem(SESSION_KEY)){
+    sessionStorage.setItem(SESSION_KEY,'1');
+    state.sessions=(state.sessions||0)+1;
+    writeState(state);
+  }
+  if(state.dismissedAt){
+    var elapsedDays=(Date.now()-state.dismissedAt)/(1000*60*60*24);
+    if(elapsedDays<REPROMPT_DAYS){return}
+  }
+  if(state.sessions<SESSION_THRESHOLD){return}
+
+  var popup=document.getElementById('nlPopup');
+  var closeBtn=document.getElementById('nlPopupClose');
+  var form=document.getElementById('nlPopupForm');
+  var emailInput=document.getElementById('nlPopupEmail');
+  var submitBtn=document.getElementById('nlPopupBtn');
+  var msg=document.getElementById('nlPopupMsg');
+
+  function show(){popup.classList.add('show');popup.setAttribute('aria-hidden','false');if(window.plausible){plausible('Newsletter Popup Shown')}}
+  function hide(){popup.classList.remove('show');popup.setAttribute('aria-hidden','true')}
+  function dismiss(){var s=readState();s.dismissedAt=Date.now();writeState(s);hide();if(window.plausible){plausible('Newsletter Popup Dismissed')}}
+
+  closeBtn.addEventListener('click',dismiss);
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=emailInput.value.trim();
+    if(!email){return}
+    submitBtn.disabled=true;
+    msg.className='nl-popup-msg';
+    msg.textContent='Subscribing...';
+    fetch(SUBSTACK_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,first_url:location.href,first_referrer:document.referrer||''})
+    }).then(function(){
+      var s=readState();s.subscribed=true;s.subscribedAt=Date.now();writeState(s);
+      msg.className='nl-popup-msg success';msg.textContent='Check your inbox to confirm.';
+      if(window.plausible){plausible('Newsletter Subscribed')}
+      setTimeout(hide,2200);
+    }).catch(function(){
+      var s=readState();s.subscribed=true;s.subscribedAt=Date.now();writeState(s);
+      msg.className='nl-popup-msg success';msg.textContent='Check your inbox to confirm.';
+      if(window.plausible){plausible('Newsletter Subscribed')}
+      setTimeout(hide,2200);
+    });
+  });
+
+  setTimeout(show,2500);
+})();
+</script>
+
+
+</body>
+</html>
+
+

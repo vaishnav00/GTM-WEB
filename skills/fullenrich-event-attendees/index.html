@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FullEnrich Event Attendees Claude Code skill | Veliko</title>
+<meta name="description" content="FullEnrich Event Attendees skill review with trigger phrases, required inputs, chaining recommendations, and anti patterns from production Veliko workflows.">
+<link rel="canonical" href="https://www.veliko.ai/skills/fullenrich-event-attendees/">
+<link rel="icon" type="image/png" href="/logos/veliko-icon.png">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-fvYf0AeXffkajyW5NDrUr.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<meta property="og:title" content="FullEnrich Event Attendees Claude Code skill | Veliko">
+<meta property="og:description" content="FullEnrich Event Attendees skill review with trigger phrases, required inputs, chaining recommendations, and anti patterns from production Veliko workflows.">
+<meta property="og:image" content="https://www.veliko.ai/logos/fullenrich.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.veliko.ai/skills/fullenrich-event-attendees/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FullEnrich Event Attendees Claude Code skill | Veliko">
+<meta name="twitter:image" content="https://www.veliko.ai/logos/fullenrich.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pancake.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"FullEnrich Event Attendees","description":"A LinkedIn event has 200 qualified attendees. You have access to zero of them. 9 minutes later, here is the SDR ready CSV.","url":"https://www.veliko.ai/skills/fullenrich-event-attendees/","codeRepository":"https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system/tree/main/.claude/skills/fullenrich-event-attendees","programmingLanguage":"Markdown","runtimePlatform":"Claude Code"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.veliko.ai/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://www.veliko.ai/skills/"},{"@type":"ListItem","position":3,"name":"FullEnrich Event Attendees","item":"https://www.veliko.ai/skills/fullenrich-event-attendees/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why two input modes instead of one?","acceptedAnswer":{"@type":"Answer","text":"LinkedIn does not expose event attendees through any clean API and Unipile does not cover events. So we ship both paths and let the user pick. CSV mode is the easier path. Apify mode is the URL to CSV path if you have set up an Apify actor with cookies."}},{"@type":"Question","name":"Which Apify actor should I use?","acceptedAnswer":{"@type":"Answer","text":"We do not pin a specific actor. Pick one in the Apify Store like giovannibiancia/linkedin-events-partecipants-scraper. Different actors have different input shapes; pass --actor-input '{\"...\":\"...\"}' if needed."}},{"@type":"Question","name":"How much do FullEnrich credits cost?","acceptedAnswer":{"@type":"Answer","text":"Refer to your FullEnrich plan. As a rule of thumb, 1 credit per work email lookup, 2 per phone. A 200 attendee event with both fields runs about 600 credits."}},{"@type":"Question","name":"What happens if I run out of credits mid run?","acceptedAnswer":{"@type":"Answer","text":"The script reads your balance before any API call and the --max-credits ceiling auto trims the contact list to fit. Even without it, you can pass --max-credits N to set a hard cap."}},{"@type":"Question","name":"Can I trust the email_status values?","acceptedAnswer":{"@type":"Answer","text":"FullEnrich runs every email through a 20 vendor waterfall plus triple verification. DELIVERABLE means it deliverable today. UNKNOWN means the verification was inconclusive. Use DELIVERABLE only for cold outreach."}}]}</script>
+<link rel="stylesheet" href="/tools/_partials/tool-styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="pk-nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><img src="/logos/veliko-icon.png" alt="Veliko">veliko</a>
+    <ul class="nav-links">
+      <li><a href="/resources/" class="has-chev is-active-section" data-resources-trigger aria-haspopup="true" aria-expanded="false">Resources
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </a></li>
+      <li><a href="/community/" class="">Community</a></li>
+      <li><a href="/webinar" class="">Webinar</a></li>
+      <li><a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://app.iclosed.io/e/acquisition-and-consulting-llp/veliko-implementation-call" target="_blank" rel="noopener" class="nav-cta">See Veliko live in action</a></li>
+    </ul>
+  </div>
+</nav>
+<script>
+(function(){
+  var trigger=document.querySelector('[data-resources-trigger]');if(!trigger)return;
+  if(window.matchMedia&&window.matchMedia('(max-width: 768px)').matches)return;
+  var panel=document.createElement('div');panel.className='resources-panel';panel.setAttribute('role','menu');
+  panel.innerHTML='<a href="/blog/" role="menuitem"><strong>Blog</strong><span>Operator notes and playbooks</span></a><a href="/skills/" role="menuitem"><strong>Free skills</strong><span>Claude Code skills you can clone</span></a><a href="/tools/" role="menuitem"><strong>AI native sales tools</strong><span>The opinionated stack reviews</span></a><a href="/mcps/" role="menuitem"><strong>MCPs</strong><span>Model Context Protocol servers</span></a>';
+  document.body.appendChild(panel);
+  function position(){var r=trigger.getBoundingClientRect();panel.style.top=(r.bottom+12)+'px';panel.style.right=Math.max(16,window.innerWidth-r.right)+'px';panel.style.left='auto';}
+  function open(){position();panel.classList.add('open');trigger.setAttribute('aria-expanded','true');}
+  function close(){panel.classList.remove('open');trigger.setAttribute('aria-expanded','false');}
+  trigger.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;e.preventDefault();panel.classList.contains('open')?close():open();});
+  document.addEventListener('click',function(e){if(panel.contains(e.target)||trigger.contains(e.target))return;close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  window.addEventListener('resize',function(){if(panel.classList.contains('open'))position();});
+  window.addEventListener('scroll',function(){if(panel.classList.contains('open'))position();},{passive:true});
+})();
+</script>
+
+
+<main class="page">
+
+<div class="breadcrumb"><a href="/">~/veliko</a> / <a href="/skills/">skills</a> / FullEnrich Event Attendees</div>
+
+<section class="tool-hero">
+  <div class="container">
+    <div class="tool-hero-inner">
+      <div class="tool-hero-logo"><img src="/logos/fullenrich.png" alt="FullEnrich Event Attendees logo"></div>
+      <div>
+        <div class="tool-eyebrow">Prospecting · Claude Code skill</div>
+        <h1>FullEnrich Event Attendees skill and the Veliko Framework</h1>
+        <p class="tool-verdict">Turns LinkedIn events into a usable lead source for the first time. The CSV input mode means anyone can use it without scraper drama. FullEnrich does the verification waterfall so the output is ready for outreach, not a list of guesses.</p>
+      </div>
+    </div>
+
+    <div class="glance">
+      <div class="glance-cell glance-fit">
+        <div class="glance-label">Veliko Fit Score</div>
+        <div class="glance-value">9/10</div>
+      </div>
+      
+      <div class="glance-cell">
+        <div class="glance-label">License</div>
+        <div class="glance-value">MIT (Veliko)</div>
+      </div>
+      <div class="glance-cell">
+        <div class="glance-label">Input modes</div>
+        <div class="glance-value">CSV file or BYO Apify actor</div>
+      </div>
+      <div class="glance-cell">
+        <div class="glance-label">Provider</div>
+        <div class="glance-value">FullEnrich v2 (20 vendor waterfall)</div>
+      </div>
+      <div class="glance-cell">
+        <div class="glance-label">Last reviewed</div>
+        <div class="glance-value">2026-05-06</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">Trigger phrases</div>
+    <h2>Say this to fire the FullEnrich Event Attendees skill</h2>
+    <p class="tool-section-lede">Any of these natural language phrases activates the skill inside Claude Code.</p>
+    <div class="trigger-grid"><div class="prompt-pattern">enrich this LinkedIn event</div><div class="prompt-pattern">enrich attendees of this event</div><div class="prompt-pattern">enrich this attendees CSV</div><div class="prompt-pattern">scrape and enrich LinkedIn event</div><div class="prompt-pattern">FullEnrich event attendees</div><div class="prompt-pattern">turn LinkedIn event into SDR list</div></div>
+  </div>
+</section>
+
+<section class="tool-section tool-section-alt">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">What it does</div>
+    <h2>FullEnrich Event Attendees, plainly</h2>
+    <div class="prose-block"><p>The FullEnrich Event Attendees skill takes a list of LinkedIn event attendees and turns it into an SDR ready CSV with verified work emails and mobile phones. Attendees come from a CSV file you drop in (PhantomBuster, Evaboot, Sales Navigator, or manual paste from the LinkedIn event page) or from a BYO Apify actor you configure with your own LinkedIn cookies.</p>
+<p>Once the contact list lands, the skill estimates the credit cost, blocks on a hard approval prompt, then runs the contacts through FullEnrich v2 bulk enrichment with webhook callback delivery. Output is a flat CSV with email status from the FullEnrich triple verification waterfall.</p>
+<p>Built in partnership with FullEnrich for the Veliko x FullEnrich skill family.</p></div>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">Where it slots in</div>
+    <h2>Position in the GTM operating system</h2>
+    <div class="workflow-diagram"><div class="workflow-step">Intake</div><div class="workflow-arrow">→</div><div class="workflow-step">Enrich</div><div class="workflow-arrow">→</div><div class="workflow-step">Score</div><div class="workflow-arrow">→</div><div class="workflow-step">Route</div><div class="workflow-arrow">→</div><div class="workflow-step">Draft</div><div class="workflow-arrow">→</div><div class="workflow-step">Send</div><div class="workflow-arrow">→</div><div class="workflow-step">Listen</div></div>
+    <div class="prose-block"><p>The FullEnrich Event Attendees skill sits at the **source** node of the Veliko workflow. Most operators ignore LinkedIn events as a lead source because the export does not exist and the attendee list is gated. This skill collapses that gap into a single command.</p>
+<p>The hard approval gate before any FullEnrich API call is the safety story. You always know exactly how much you are about to spend, and the script will not spend a single credit until you type &quot;yes&quot; or pass --yes.</p></div>
+  </div>
+</section>
+
+<section class="tool-section tool-section-alt">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">The Veliko Framework</div>
+    <h2>Running the FullEnrich Event Attendees skill end to end</h2>
+
+    <div class="framework-stack">
+      <div class="framework-block">
+        <h3>Workflow position</h3>
+        <p>First step in any event driven outbound campaign. Output flows downstream into qualify-leads (if you want ICP scoring) or directly into unipile-campaign or email-sequence for outreach.
+</p>
+      </div>
+
+      <div class="framework-block">
+        <h3>Required inputs</h3>
+        <ul class="io-list"><li style="font-size:14px;line-height:1.6;color:rgba(26,26,26,0.78);padding:6px 0">→ Either a CSV of attendees (any common header shape) or a LinkedIn event URL plus a BYO Apify actor with cookies</li><li style="font-size:14px;line-height:1.6;color:rgba(26,26,26,0.78);padding:6px 0">→ FULLENRICH_API_KEY from https://app.fullenrich.com/app/api</li></ul>
+      </div>
+
+      <div class="framework-block">
+        <h3>Outputs</h3>
+        <ul class="io-list"><li style="font-size:14px;line-height:1.6;color:rgba(26,26,26,0.78);padding:6px 0">→ Flat CSV with first_name, last_name, linkedin_url, email, email_status, phone, company_domain</li><li style="font-size:14px;line-height:1.6;color:rgba(26,26,26,0.78);padding:6px 0">→ Per row email_status from FullEnrich triple verification (DELIVERABLE, RISKY, INVALID, UNKNOWN)</li><li style="font-size:14px;line-height:1.6;color:rgba(26,26,26,0.78);padding:6px 0">→ Auditable cost report (credits spent per batch via the webhook payload)</li></ul>
+      </div>
+
+      <div class="framework-block">
+        <h3>Chaining recommendations</h3>
+        <div class="chain-row"><span class="chain-label">Upstream</span><span>PhantomBuster, Evaboot, Sales Navigator, or BYO Apify actor with LinkedIn cookies</span></div><div class="chain-row"><span class="chain-label">Downstream</span><span>Qualified rows can flow into qualify-leads or directly into unipile-campaign or email-sequence</span></div>
+      </div>
+
+      <div class="framework-block">
+        <h3>Anti patterns to avoid</h3>
+        <div class="anti-pattern">Do not skip the --dry-run preview on first run. The cost preview tells you exactly what is about to happen.</div><div class="anti-pattern">Do not run without a --max-credits ceiling on lists you have not verified. Bad CSVs with 5,000 rows are how accidents happen.</div><div class="anti-pattern">Do not paste LinkedIn cookies into a public repo or shared chat. They authenticate the entire account.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">Operator take</div>
+    <h2>Pros, cons, who it's for</h2>
+    <div class="pcw-grid">
+      <div class="pcw-col pros">
+        <h4>Pros</h4>
+        <ul><li>Two input modes cover every realistic source (BYO CSV or BYO Apify)</li><li>Hard approval gate makes credit spend explicit, never silent</li><li>Header mapping is tolerant of PhantomBuster, Evaboot, Sales Navigator, and manual paste</li><li>Webhook based delivery, not polling, so 200 contacts come back in 30 seconds not 5 minutes</li><li>--max-credits ceiling auto trims the list, --dry-run shows the preview without spending</li></ul>
+      </div>
+      <div class="pcw-col cons">
+        <h4>Cons</h4>
+        <ul><li>Apify mode needs you to extract LinkedIn cookies once. They rotate every few weeks.</li><li>FullEnrich credits cost real money. A 200 attendee event runs about 600 credits.</li><li>The skill does not write outreach copy. Pair with personalize-message after.</li></ul>
+      </div>
+      <div class="pcw-col who">
+        <h4>Who it's for</h4>
+        <ul><li>GTM operators running event driven outbound (you find a relevant LinkedIn event, you want the attendees in pipeline by end of day)</li><li>Founders pre and post launch who want to mine industry events without paying for Sales Navigator</li><li>Agencies running multi client outbound who need a repeatable event to outreach pipeline</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tool-section tool-section-alt">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">Dependencies</div>
+    <h2>What this skill expects to find</h2>
+    <div class="prose-block deps-block"><h3>MCP servers</h3><ul><li>FullEnrich MCP (optional, for interactive enrichment via Claude)</li></ul><h3>Environment variables</h3><ul><li><code>FULLENRICH_API_KEY (always)</code></li><li><code>APIFY_TOKEN (Apify mode only)</code></li><li><code>LINKEDIN_LI_AT, LINKEDIN_JSESSIONID, LINKEDIN_USER_AGENT (Apify mode only)</code></li></ul><p>The skill runs the FullEnrich v2 API directly so it works without the FullEnrich MCP. The MCP is a bonus path for ad hoc enrichment from inside Claude Code.
+</p></div>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">Related</div>
+    <h2>The FullEnrich Event Attendees ecosystem inside Veliko</h2>
+    <div class="alt-list">
+    <a href="/skills/linkedin-content-engagers/" class="alt-row">
+      <div class="alt-name">LinkedIn Content Engagers</div>
+      <div class="alt-rule">Sister skill for LinkedIn post engagers. Same pipeline, different source.</div>
+      <div class="alt-arrow">→</div>
+    </a>
+  </div>
+  </div>
+</section>
+
+<section class="tool-section tool-section-alt">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">Alternatives</div>
+    <h2>Skills that overlap</h2>
+    <div class="alt-list">
+    <a href="#" class="alt-row">
+      <div class="alt-name">Manual outreach with LinkedIn DMs</div>
+      <div class="alt-rule">Skip the skill if your event has under 30 attendees and DMing each one is faster than the CSV round trip.</div>
+      <div class="alt-arrow">→</div>
+    </a>
+  
+    <a href="https://clay.com" class="alt-row">
+      <div class="alt-name">Clay.com workflow</div>
+      <div class="alt-rule">Switch if you want a visual no code waterfall instead of a single command.</div>
+      <div class="alt-arrow">→</div>
+    </a>
+  </div>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container-narrow">
+    <div class="tool-section-eyebrow">FAQ</div>
+    <h2>Frequently asked</h2>
+    <div class="faq-list">
+    <details class="faq-item">
+      <summary>Why two input modes instead of one?</summary>
+      <p>LinkedIn does not expose event attendees through any clean API and Unipile does not cover events. So we ship both paths and let the user pick. CSV mode is the easier path. Apify mode is the URL to CSV path if you have set up an Apify actor with cookies.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>Which Apify actor should I use?</summary>
+      <p>We do not pin a specific actor. Pick one in the Apify Store like giovannibiancia/linkedin-events-partecipants-scraper. Different actors have different input shapes; pass --actor-input &#39;{&quot;...&quot;:&quot;...&quot;}&#39; if needed.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>How much do FullEnrich credits cost?</summary>
+      <p>Refer to your FullEnrich plan. As a rule of thumb, 1 credit per work email lookup, 2 per phone. A 200 attendee event with both fields runs about 600 credits.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>What happens if I run out of credits mid run?</summary>
+      <p>The script reads your balance before any API call and the --max-credits ceiling auto trims the contact list to fit. Even without it, you can pass --max-credits N to set a hard cap.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>Can I trust the email_status values?</summary>
+      <p>FullEnrich runs every email through a 20 vendor waterfall plus triple verification. DELIVERABLE means it deliverable today. UNKNOWN means the verification was inconclusive. Use DELIVERABLE only for cold outreach.</p>
+    </details>
+  </div>
+  </div>
+</section>
+
+<section class="tool-cta">
+  <div class="container-narrow">
+    <div class="cta-card">
+      <div class="cta-text">
+        <div class="tool-section-eyebrow">Clone the skill</div>
+        <h2>Get the FullEnrich Event Attendees skill</h2>
+        <p>Clone the Veliko skill set, drop in your env, run from your next Claude Code session.</p>
+        <div class="runnable"><code>gh repo clone Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system &amp;&amp; cd VELIKO-the-GTM-operating-system/.claude/skills/fullenrich-event-attendees &amp;&amp; cp .env.example .env
+</code></div>
+      </div>
+      <div class="cta-btns">
+        <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system/tree/main/.claude/skills/fullenrich-event-attendees" class="btn-pink" target="_blank" rel="noopener">View on GitHub</a>
+        <a href="https://app.iclosed.io/e/acquisition-and-consulting-llp/veliko-implementation-call" class="btn-glass" target="_blank" rel="noopener">See Veliko live in action</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tool-meta-footer">Last reviewed 2026-05-06 by Vaishnav S Chandran</div>
+
+</main>
+
+<footer class="pk-footer">
+  <div class="footer-inner">
+    <div class="footer-left">© Veliko by Earleads · 2026</div>
+    <div class="footer-links">
+      <a href="/blog/">Blog</a>
+      <a href="/skills/">Skills</a>
+      <a href="/mcps/">MCPs</a>
+      <a href="/tools/">Tools</a>
+      <a href="/webinar/">Webinar</a>
+      <a href="/community/">Community</a>
+      <a href="/ai-information/">AI Info</a>
+      <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+/* Pancake overrides for /skills/{slug}/ detail pages — sits on top of tool-styles.css */
+.tool-hero{padding:48px 0 24px;background:transparent}
+.tool-hero-inner{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+@media(max-width:700px){.tool-hero-inner{grid-template-columns:1fr;gap:18px}}
+.tool-hero-logo{width:88px;height:88px;border-radius:0;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:36px;color:var(--pink-deep);overflow:hidden}
+.tool-hero-logo img{width:100%;height:100%;object-fit:contain;padding:14px}
+.tool-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--pink-deep);background:var(--pink-wash);border:var(--border-thin);border-color:var(--pink-deep);padding:5px 14px;border-radius:0;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px;display:inline-block}
+.tool-hero h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-0.035em;line-height:1.05;margin-bottom:18px;color:var(--text)}
+.tool-verdict{font-family:'Inter',sans-serif;font-size:1.1rem;line-height:1.55;color:var(--text-secondary);font-style:normal;border-left:3px solid var(--pink-deep);padding-left:16px;background:transparent}
+.glance{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-radius:0;overflow:visible;margin:36px 0 0;border:var(--border-thick);background:var(--bg-card);box-shadow:var(--shadow)}
+@media(max-width:900px){.glance{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.glance{grid-template-columns:1fr}}
+.glance-cell{padding:18px 20px;background:var(--bg-card);border-right:1.5px solid rgba(26,26,26,0.08);border-bottom:none}
+.glance-cell:last-child{border-right:none}
+.glance-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;font-weight:500}
+.glance-value{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.glance-fit{background:var(--pink-wash)}
+.glance-fit .glance-value{font-size:22px;color:var(--pink-deep)}
+
+.tool-section{padding:56px 0;background:transparent}
+.tool-section-alt{background:rgba(255,255,255,0.28)}
+.tool-section .container-narrow > h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(1.6rem,2.8vw,2.1rem);letter-spacing:-0.025em;margin-bottom:14px;color:var(--text);line-height:1.15}
+.tool-section h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;margin:0 0 8px;color:var(--text);letter-spacing:-0.01em}
+.tool-section-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;color:var(--pink-deep);text-transform:uppercase;font-weight:500;margin-bottom:10px;display:inline-block}
+.tool-section-lede{font-size:14px;color:var(--text-secondary);margin-bottom:18px}
+.prose-block p{font-size:16px;line-height:1.65;color:var(--text-secondary);margin-bottom:14px}
+.prose-block p:last-child{margin-bottom:0}
+.prose-block strong{color:var(--text);font-weight:600}
+
+/* Trigger phrases — pancake terminal pill grid */
+.trigger-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:8px;border:var(--border-thick);background:var(--bg-card)}
+@media(max-width:640px){.trigger-grid{grid-template-columns:1fr}}
+.prompt-pattern{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text);background:var(--bg-card);padding:14px 18px;border-right:1.5px solid rgba(26,26,26,0.08);border-bottom:1.5px solid rgba(26,26,26,0.08);position:relative}
+.prompt-pattern::before{content:'> ';color:var(--pink-deep);font-weight:600}
+.trigger-grid .prompt-pattern:nth-child(2n){border-right:none}
+.trigger-grid .prompt-pattern:nth-last-child(-n+2){border-bottom:none}
+@media(max-width:640px){.prompt-pattern{border-right:none}.trigger-grid .prompt-pattern{border-bottom:1.5px solid rgba(26,26,26,0.08) !important}.trigger-grid .prompt-pattern:last-child{border-bottom:none !important}}
+
+/* Workflow diagram — pancake terminal strip */
+.workflow-diagram{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:24px 0 28px;padding:22px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow);border-radius:0}
+.workflow-step{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;padding:7px 12px;background:var(--bg);border:var(--border-thin);color:var(--text-secondary)}
+.workflow-step.active{background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;border-color:var(--pink-deep);box-shadow:2px 2px 0 var(--pink-deep)}
+.workflow-arrow{color:var(--pink-deep);font-weight:700;font-size:14px}
+
+/* Framework blocks — pancake cards */
+.framework-stack{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.framework-block{padding:22px 24px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow);border-radius:0;margin-bottom:0}
+.framework-block h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:0.08em;color:var(--pink-deep);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.framework-block h3::before{content:'';width:8px;height:8px;background:var(--pink-deep);display:inline-block;flex-shrink:0;border-radius:0}
+.framework-block p{font-size:15px;line-height:1.6;color:var(--text-secondary);margin:0}
+.framework-block ul.io-list{list-style:none;padding:0;margin:0}
+.framework-block ul.io-list li{font-family:'Inter',sans-serif;font-size:14.5px;line-height:1.55;color:var(--text-secondary);padding:6px 0;border-bottom:var(--border-dashed)}
+.framework-block ul.io-list li:last-child{border-bottom:none}
+.chain-row{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:8px 0;font-size:14px;color:var(--text-secondary)}
+.chain-label{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--pink-deep);background:var(--pink-wash);border:var(--border-thin);border-color:var(--pink-deep);padding:3px 8px;flex-shrink:0}
+.anti-pattern{padding:12px 16px;background:var(--pink-wash);border:var(--border-thin);border-color:var(--pink-deep);border-radius:0;margin:8px 0;font-size:14px;line-height:1.5;color:var(--text)}
+.anti-pattern::before{content:'! ';color:var(--pink-deep);font-weight:800;font-family:'JetBrains Mono',monospace}
+
+/* Pros / Cons / Who */
+.pcw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:12px}
+@media(max-width:800px){.pcw-grid{grid-template-columns:1fr}}
+.pcw-col{background:var(--bg-card);border:var(--border-thick);padding:22px 22px;margin-left:-2.5px;box-shadow:var(--shadow)}
+.pcw-col:first-child{margin-left:0}
+@media(max-width:800px){.pcw-col{margin-left:0;margin-top:-2.5px}.pcw-col:first-child{margin-top:0}}
+.pcw-col h4{font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px;color:var(--text)}
+.pcw-col.pros h4{color:#1f8a4d}
+.pcw-col.cons h4{color:var(--pink-deep)}
+.pcw-col ul{list-style:none;padding:0;margin:0}
+.pcw-col li{font-size:13.5px;line-height:1.5;color:var(--text-secondary);padding:7px 0 7px 18px;border-bottom:var(--border-dashed);position:relative}
+.pcw-col li:last-child{border-bottom:none}
+.pcw-col li::before{content:'';position:absolute;left:0;top:14px;width:8px;height:2px;background:var(--pink-deep)}
+
+/* Dependencies */
+.deps-block h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:0.08em;color:var(--pink-deep);margin:14px 0 8px}
+.deps-block ul{list-style:none;padding:0;margin:0 0 12px}
+.deps-block li{font-size:14px;color:var(--text-secondary);padding:5px 0;font-family:'Inter',sans-serif}
+.deps-block li code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--pink-wash);padding:2px 8px;border:var(--border-thin);border-color:var(--pink-deep);color:var(--pink-deep)}
+.deps-block p{font-size:14.5px;color:var(--text-secondary);line-height:1.55}
+
+/* Related / Alternatives */
+.alt-list{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.alt-row{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px 22px;background:var(--bg-card);border:var(--border-thick);text-decoration:none;color:inherit;margin-top:-2.5px;transition:transform .15s ease, box-shadow .15s ease}
+.alt-row:first-child{margin-top:0}
+.alt-row:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow);position:relative;z-index:2}
+.alt-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;color:var(--text);letter-spacing:-0.01em;min-width:180px}
+.alt-rule{font-size:13.5px;color:var(--text-secondary);line-height:1.45}
+.alt-arrow{font-family:'Outfit',sans-serif;font-weight:700;color:var(--pink-deep);font-size:18px}
+@media(max-width:640px){.alt-row{grid-template-columns:1fr;gap:6px}.alt-arrow{display:none}}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.faq-item{border:var(--border-thick);background:var(--bg-card);margin-top:-2.5px;padding:0}
+.faq-item:first-child{margin-top:0}
+.faq-item summary{padding:18px 24px;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;color:var(--text);list-style:none;position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';font-family:'Outfit',sans-serif;font-weight:700;font-size:22px;color:var(--pink-deep);transition:transform 0.2s ease;flex-shrink:0}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{padding:0 24px 20px;font-size:14.5px;color:var(--text-secondary);line-height:1.6;margin:0}
+
+/* Final CTA */
+.tool-cta{padding:60px 0 40px}
+.cta-card{padding:36px 38px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow-lg);border-radius:0;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+@media(max-width:760px){.cta-card{grid-template-columns:1fr;text-align:left}}
+.cta-text h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-0.025em;margin:6px 0 10px;line-height:1.1}
+.cta-text p{font-size:15px;color:var(--text-secondary);line-height:1.55;margin:0}
+.cta-btns{display:flex;flex-direction:column;gap:10px}
+@media(max-width:760px){.cta-btns{flex-direction:row;flex-wrap:wrap}}
+.cta-btns a{font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;padding:12px 22px;text-decoration:none;border:var(--border-thick);text-align:center;transition:all .15s ease;display:inline-block;border-radius:0}
+.cta-btns .btn-pink{background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;box-shadow:3px 3px 0 var(--pink-deep);border-color:var(--pink-deep)}
+.cta-btns .btn-pink:hover{box-shadow:1px 1px 0 var(--pink-deep);transform:translate(2px,2px)}
+.cta-btns .btn-glass{background:var(--bg-card);color:var(--text);box-shadow:3px 3px 0 #1a1a1a;backdrop-filter:none;-webkit-backdrop-filter:none}
+.cta-btns .btn-glass:hover{box-shadow:1px 1px 0 #1a1a1a;transform:translate(2px,2px)}
+.runnable{padding:16px 18px;background:#0f0f0f;border:var(--border-thick);border-radius:0;margin-top:14px;box-shadow:var(--shadow)}
+.runnable code{font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.7;color:#e0e0e0;display:block;white-space:pre-wrap;word-break:break-word}
+.runnable code::before{content:'$ ';color:var(--pink)}
+
+.tool-meta-footer{padding:24px 0 60px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted)}
+.breadcrumb a:hover{text-decoration:underline}
+</style>
+
+<!-- Newsletter slide-up popup (shared with rest of site) -->
+<style>
+.nl-popup{position:fixed;right:24px;bottom:24px;width:360px;max-width:calc(100vw - 32px);background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.6);border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(201,80,110,0.18),0 4px 16px rgba(0,0,0,0.06);z-index:9999;transform:translateY(calc(100% + 32px));opacity:0;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1),opacity 0.4s ease;font-family:'Inter',sans-serif}
+.nl-popup.show{transform:translateY(0);opacity:1}
+.nl-popup-close{position:absolute;top:12px;right:12px;width:28px;height:28px;border:none;background:rgba(26,26,26,0.06);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:rgba(26,26,26,0.5);font-size:16px;line-height:1;transition:background 0.2s,color 0.2s;padding:0}
+.nl-popup-close:hover{background:rgba(26,26,26,0.12);color:#1a1a1a}
+.nl-popup-eyebrow{font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;background:linear-gradient(135deg,#E07A95,#C9506E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.nl-popup-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:600;color:#1a1a1a;margin:0 0 6px;line-height:1.3}
+.nl-popup-sub{font-size:13px;color:rgba(26,26,26,0.6);line-height:1.5;margin:0 0 16px}
+.nl-popup-form{display:flex;gap:8px}
+.nl-popup-input{flex:1;min-width:0;padding:10px 12px;border:1px solid rgba(26,26,26,0.12);border-radius:10px;background:rgba(255,255,255,0.6);font-family:'Inter',sans-serif;font-size:13px;color:#1a1a1a;outline:none;transition:border-color 0.2s,background 0.2s}
+.nl-popup-input:focus{border-color:#E07A95;background:#fff}
+.nl-popup-btn{padding:10px 16px;background:linear-gradient(135deg,#E07A95,#C9506E);color:#fff;border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform 0.2s,box-shadow 0.2s}
+.nl-popup-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(201,80,110,0.3)}
+.nl-popup-btn:disabled{opacity:0.6;cursor:wait;transform:none;box-shadow:none}
+.nl-popup-msg{margin-top:10px;font-size:12px;color:rgba(26,26,26,0.6);min-height:14px}
+.nl-popup-msg.error{color:#C9506E}
+.nl-popup-msg.success{color:#1a1a1a}
+@media(max-width:480px){.nl-popup{right:12px;bottom:12px;left:12px;width:auto}}
+</style>
+<div class="nl-popup" id="nlPopup" role="dialog" aria-label="Subscribe to newsletter" aria-hidden="true">
+  <button class="nl-popup-close" id="nlPopupClose" aria-label="Close">&times;</button>
+  <div class="nl-popup-eyebrow">Weekly newsletter</div>
+  <h3 class="nl-popup-title">GTM engineering, from the inside</h3>
+  <p class="nl-popup-sub">What's actually working in AI-native Go to market. One email, every week. No fluff.</p>
+  <form class="nl-popup-form" id="nlPopupForm">
+    <input type="email" class="nl-popup-input" id="nlPopupEmail" placeholder="you@company.com" required autocomplete="email">
+    <button type="submit" class="nl-popup-btn" id="nlPopupBtn">Subscribe</button>
+  </form>
+  <div class="nl-popup-msg" id="nlPopupMsg"></div>
+</div>
+<script>
+(function(){
+  var STORAGE_KEY='veliko_nl_state_v1';
+  var SESSION_KEY='veliko_nl_session_counted';
+  var SESSION_THRESHOLD=3;
+  var REPROMPT_DAYS=14;
+  var SUBSTACK_URL='https://vaishnavschandran.substack.com/api/v1/free';
+
+  function readState(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{}}catch(e){return{}}}
+  function writeState(s){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}}
+
+  var state=readState();
+  if(state.subscribed){return}
+  if(!sessionStorage.getItem(SESSION_KEY)){
+    sessionStorage.setItem(SESSION_KEY,'1');
+    state.sessions=(state.sessions||0)+1;
+    writeState(state);
+  }
+  if(state.dismissedAt){
+    var elapsedDays=(Date.now()-state.dismissedAt)/(1000*60*60*24);
+    if(elapsedDays<REPROMPT_DAYS){return}
+  }
+  if(state.sessions<SESSION_THRESHOLD){return}
+
+  var popup=document.getElementById('nlPopup');
+  var closeBtn=document.getElementById('nlPopupClose');
+  var form=document.getElementById('nlPopupForm');
+  var emailInput=document.getElementById('nlPopupEmail');
+  var submitBtn=document.getElementById('nlPopupBtn');
+  var msg=document.getElementById('nlPopupMsg');
+
+  function show(){popup.classList.add('show');popup.setAttribute('aria-hidden','false');if(window.plausible){plausible('Newsletter Popup Shown')}}
+  function hide(){popup.classList.remove('show');popup.setAttribute('aria-hidden','true')}
+  function dismiss(){var s=readState();s.dismissedAt=Date.now();writeState(s);hide();if(window.plausible){plausible('Newsletter Popup Dismissed')}}
+
+  closeBtn.addEventListener('click',dismiss);
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=emailInput.value.trim();
+    if(!email){return}
+    submitBtn.disabled=true;
+    msg.className='nl-popup-msg';
+    msg.textContent='Subscribing...';
+    fetch(SUBSTACK_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,first_url:location.href,first_referrer:document.referrer||''})
+    }).then(function(){
+      var s=readState();s.subscribed=true;s.subscribedAt=Date.now();writeState(s);
+      msg.className='nl-popup-msg success';msg.textContent='Check your inbox to confirm.';
+      if(window.plausible){plausible('Newsletter Subscribed')}
+      setTimeout(hide,2200);
+    }).catch(function(){
+      var s=readState();s.subscribed=true;s.subscribedAt=Date.now();writeState(s);
+      msg.className='nl-popup-msg success';msg.textContent='Check your inbox to confirm.';
+      if(window.plausible){plausible('Newsletter Subscribed')}
+      setTimeout(hide,2200);
+    });
+  });
+
+  setTimeout(show,2500);
+})();
+</script>
+
+
+</body>
+</html>

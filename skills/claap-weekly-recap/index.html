@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claap Weekly Recap, a Veliko x Claap open source skill</title>
+<meta name="description" content="Open source Claude Code skill that turns every Claap call from the last 7 days into a Notion Kanban with action items, focus blocks, and a Sunday 8am Slack DM. Built in partnership with Claap.">
+<link rel="canonical" href="https://www.veliko.ai/skills/claap-weekly-recap/">
+<link rel="icon" type="image/png" href="/logos/veliko-icon.png">
+<script async src="https://plausible.io/js/pa-fvYf0AeXffkajyW5NDrUr.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<meta property="og:title" content="Claap Weekly Recap, a Veliko x Claap open source skill">
+<meta property="og:description" content="Turn a week of Claap calls into a Notion Kanban. Action items with verbatim quotes, focus blocks, Slack DM at 8am every Sunday. Open source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.veliko.ai/skills/claap-weekly-recap/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pancake.css">
+<link rel="stylesheet" href="/tools/_partials/tool-styles.css">
+
+<style>
+  /* Co-brand tokens (veliko pink + claap pink from official wordmark). */
+  :root{
+    --claap-pink:#FF5470;
+    --claap-pink-deep:#E63A56;
+    --claap-pink-wash:#FFE5EA;
+  }
+
+  .cwr-hero{position:relative;text-align:center;padding:120px 0 56px}
+  .cwr-hero .container-narrow{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 24px}
+  .cwr-lockup{display:flex;align-items:center;justify-content:center;gap:24px;margin:0 auto 36px;padding:14px 28px;background:#fff;border:var(--border-thick);box-shadow:var(--shadow);width:fit-content}
+  .cwr-lockup-brand{display:inline-flex;align-items:center;gap:10px;font-family:'Outfit',sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.02em;line-height:1}
+  .cwr-lockup-brand img{height:26px;width:26px;display:block;border-radius:6px}
+  .cwr-lockup-brand.veliko{color:var(--pink-deep)}
+  .cwr-lockup-brand.claap{color:#1a1a1a}
+  .cwr-lockup-x{font-family:'Outfit',sans-serif;font-weight:600;font-size:22px;color:#1a1a1a;opacity:0.35;line-height:1}
+
+  .cwr-hero h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(36px,5.6vw,64px);line-height:1.04;letter-spacing:-0.035em;color:var(--text);margin:0 auto 18px;max-width:18ch}
+  .cwr-hero h1 .pink{color:var(--pink-deep)}
+  .cwr-hero h1 .claap{background:var(--claap-pink);color:#fff;padding:0 10px;display:inline-block;line-height:1.1}
+  .cwr-tagline{font-size:18px;color:var(--text-secondary);max-width:60ch;margin:0 auto 0;line-height:1.55}
+
+  /* Two click cards */
+  .cwr-cards{padding:32px 0 24px}
+  .cwr-cards .container{max-width:900px;margin:0 auto;padding:0 24px}
+  .cwr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media (max-width:780px){.cwr-grid{grid-template-columns:1fr}}
+  .cwr-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:32px 28px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow);text-decoration:none;color:var(--text);transition:transform .15s ease, box-shadow .15s ease;min-height:260px}
+  .cwr-card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #1a1a1a}
+  .cwr-card-icon{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:var(--border-thick);font-size:22px;margin-bottom:18px;overflow:hidden}
+  .cwr-card-icon img,.cwr-card-icon svg{width:28px;height:28px;display:block}
+  .cwr-card.claap .cwr-card-icon img{width:34px;height:34px;border-radius:6px}
+  .cwr-card-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:8px}
+  .cwr-card-title{font-family:'Outfit',sans-serif;font-weight:800;font-size:24px;letter-spacing:-0.02em;line-height:1.15;margin:0 0 10px;color:var(--text)}
+  .cwr-card-body{font-size:14px;line-height:1.55;color:var(--text-secondary);margin:0 0 22px}
+  .cwr-card-cta{font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;color:var(--text)}
+  .cwr-card-cta .arrow{transition:transform .15s ease}
+  .cwr-card:hover .cwr-card-cta .arrow{transform:translateX(4px)}
+
+  /* Card variants */
+  .cwr-card.claap .cwr-card-icon{background:var(--claap-pink-wash);color:#1a1a1a;border-color:#1a1a1a}
+  .cwr-card.claap .cwr-card-eyebrow{color:var(--claap-pink-deep)}
+  .cwr-card.claap .cwr-card-cta{color:var(--claap-pink-deep)}
+  .cwr-card.repo .cwr-card-icon{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+  .cwr-card.repo .cwr-card-eyebrow{color:#1a1a1a}
+
+  .cwr-card-badge{position:absolute;top:14px;right:14px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;background:var(--claap-pink);color:#fff;border:1.5px solid #1a1a1a;padding:5px 10px;box-shadow:2px 2px 0 #1a1a1a}
+
+  /* Stages summary band */
+  .cwr-stages{padding:48px 0 8px;background:transparent}
+  .cwr-stages .container{max-width:1080px;margin:0 auto;padding:0 24px}
+  .cwr-stages-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);text-align:center;margin-bottom:14px;font-weight:600}
+  .cwr-stages h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(22px,2.8vw,30px);letter-spacing:-0.02em;line-height:1.15;text-align:center;margin:0 auto 32px;max-width:32ch;color:var(--text)}
+  .cwr-stages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media (max-width:900px){.cwr-stages-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.cwr-stages-grid{grid-template-columns:1fr}}
+  .cwr-stage{padding:18px 18px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow)}
+  .cwr-stage-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--pink-deep);letter-spacing:0.06em;margin-bottom:6px}
+  .cwr-stage-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;color:var(--text);margin-bottom:6px;letter-spacing:-0.01em}
+  .cwr-stage-skills{font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.6;color:var(--text-secondary);word-break:break-word}
+
+  /* Footer CTA */
+  .cwr-footer-section{padding:48px 0 80px}
+  .cwr-footer-section .container{max-width:780px;margin:0 auto;padding:0 24px}
+  .cwr-footer-card{position:relative;text-align:center;padding:48px 36px;background:linear-gradient(135deg,#1a1a1a 0%,#0f0f0f 100%);color:#fff;border:var(--border-thick);box-shadow:var(--shadow-lg);overflow:hidden}
+  .cwr-footer-card::before{content:"";position:absolute;top:-40%;right:-20%;width:380px;height:380px;background:radial-gradient(circle,rgba(224,122,149,0.30) 0%,rgba(224,122,149,0) 70%);pointer-events:none}
+  .cwr-footer-card::after{content:"";position:absolute;bottom:-40%;left:-20%;width:380px;height:380px;background:radial-gradient(circle,rgba(255,84,112,0.32) 0%,rgba(255,84,112,0) 70%);pointer-events:none}
+  .cwr-footer-card > *{position:relative;z-index:1}
+  .cwr-footer-eyebrow{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;font-weight:600;background:linear-gradient(135deg,#E07A95 0%,#FF5470 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:18px;padding:0}
+  .cwr-footer-card h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(26px,3.2vw,34px);letter-spacing:-0.025em;line-height:1.18;margin:0 0 16px;color:#fff;max-width:22ch;margin-left:auto;margin-right:auto}
+  .cwr-footer-card p{font-family:'Inter',sans-serif;color:rgba(255,255,255,0.78);margin:0 auto 26px;max-width:56ch;font-size:15px;line-height:1.6}
+  .cwr-footer-cta{font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;padding:15px 30px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1a1a1a;border:2.5px solid #fff;box-shadow:4px 4px 0 rgba(255,84,112,0.6);transition:all 0.15s ease}
+  .cwr-footer-cta:hover{box-shadow:2px 2px 0 rgba(255,84,112,0.6);transform:translate(2px,2px)}
+  .cwr-footer-meta{margin-top:32px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;color:var(--text-muted);text-transform:uppercase}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="pk-nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><img src="/logos/veliko-icon.png" alt="Veliko">veliko</a>
+    <ul class="nav-links">
+      <li><a href="/resources/" class="has-chev" data-resources-trigger aria-haspopup="true" aria-expanded="false">Resources
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </a></li>
+      <li><a href="/community/">Community</a></li>
+      <li><a href="/webinar">Webinar</a></li>
+      <li><a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://app.iclosed.io/e/acquisition-and-consulting-llp/veliko-implementation-call" target="_blank" rel="noopener" class="nav-cta">See Veliko live in action</a></li>
+    </ul>
+  </div>
+</nav>
+<script>
+(function(){
+  var trigger=document.querySelector('[data-resources-trigger]');if(!trigger)return;
+  if(window.matchMedia&&window.matchMedia('(max-width: 768px)').matches)return;
+  var panel=document.createElement('div');panel.className='resources-panel';panel.setAttribute('role','menu');
+  panel.innerHTML='<a href="/blog/" role="menuitem"><strong>Blog</strong><span>Operator notes and playbooks</span></a><a href="/skills/" role="menuitem"><strong>Free skills</strong><span>Claude Code skills you can clone</span></a><a href="/tools/" role="menuitem"><strong>AI native sales tools</strong><span>The opinionated stack reviews</span></a><a href="/mcps/" role="menuitem"><strong>MCPs</strong><span>Model Context Protocol servers</span></a>';
+  document.body.appendChild(panel);
+  function position(){var r=trigger.getBoundingClientRect();panel.style.top=(r.bottom+12)+'px';panel.style.right=Math.max(16,window.innerWidth-r.right)+'px';panel.style.left='auto';}
+  function open(){position();panel.classList.add('open');trigger.setAttribute('aria-expanded','true');}
+  function close(){panel.classList.remove('open');trigger.setAttribute('aria-expanded','false');}
+  trigger.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;e.preventDefault();panel.classList.contains('open')?close():open();});
+  document.addEventListener('click',function(e){if(panel.contains(e.target)||trigger.contains(e.target))return;close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  window.addEventListener('resize',function(){if(panel.classList.contains('open'))position();});
+  window.addEventListener('scroll',function(){if(panel.classList.contains('open'))position();},{passive:true});
+})();
+</script>
+
+<main class="page">
+
+  <section class="cwr-hero hero" data-section="hero">
+    <div class="glow-orb hero-glow-1"></div>
+    <div class="glow-orb hero-glow-2"></div>
+    <div class="glow-orb hero-glow-3"></div>
+    <div class="container-narrow">
+      <div class="cwr-lockup">
+        <span class="cwr-lockup-brand veliko"><img src="/logos/veliko-icon.png" alt="">veliko</span>
+        <span class="cwr-lockup-x">×</span>
+        <span class="cwr-lockup-brand claap"><img src="/logos/claap-icon.png" alt="">claap</span>
+      </div>
+      <h1>Turn a <span class="pink">week of calls</span> into a <span class="claap">Notion Kanban</span>. Sunday 8am.</h1>
+      <p class="cwr-tagline">Every Claap recording from the last 7 days clustered by deal. Per deal action items with verbatim quotes and timestamped links back to the moment in the call. Two or three focus blocks for next week. Delivered to Slack at 8am.</p>
+    </div>
+  </section>
+
+  <section class="cwr-cards section" data-section="actions">
+    <div class="container">
+      <div class="cwr-grid">
+
+        <a href="https://claap.io/?via=othmane" target="_blank" rel="noopener sponsored" class="cwr-card claap" onclick="if(window.plausible){plausible('Claap Weekly Recap Skill Page Click',{props:{target:'claap'}})}">
+          <span class="cwr-card-badge">Free trial</span>
+          <div>
+            <div class="cwr-card-icon"><img src="/logos/claap-icon.png" alt="Claap"></div>
+            <div class="cwr-card-eyebrow">Plug in the platform</div>
+            <h3 class="cwr-card-title">Create your Claap account</h3>
+            <p class="cwr-card-body">Sign up with our partner link. The free trial covers call recording, transcripts, and the Claap MCP server. Everything this skill needs to query your week of calls.</p>
+          </div>
+          <span class="cwr-card-cta">Claim your trial <span class="arrow">→</span></span>
+        </a>
+
+        <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system/tree/main/.claude/skills/claap-weekly-recap" target="_blank" rel="noopener" class="cwr-card repo" onclick="if(window.plausible){plausible('Claap Weekly Recap Skill Page Click',{props:{target:'github'}})}">
+          <div>
+            <div class="cwr-card-icon"><svg viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg" aria-label="GitHub"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div>
+            <div class="cwr-card-eyebrow">Clone the skill</div>
+            <h3 class="cwr-card-title">Open source on GitHub</h3>
+            <p class="cwr-card-body">The Claude Code skill that wires Claap as an MCP server, walks you through setup on first run, and ships the launchd, cron, and systemd schedulers for Sunday 8am. Read the recipe, fork it, run it.</p>
+          </div>
+          <span class="cwr-card-cta">View the skill on GitHub <span class="arrow">→</span></span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cwr-stages section" data-section="stages">
+    <div class="container">
+      <div class="cwr-stages-eyebrow">What the Sunday agent does</div>
+      <h2>Eight steps, every Sunday, unattended</h2>
+      <div class="cwr-stages-grid">
+        <div class="cwr-stage">
+          <div class="cwr-stage-num">01 · Pull</div>
+          <div class="cwr-stage-title">Last 7 days of calls</div>
+          <div class="cwr-stage-skills">list_workspaces · get_recordings · get_recording_transcript · skip recordings under 3 minutes</div>
+        </div>
+        <div class="cwr-stage">
+          <div class="cwr-stage-num">02 · Cluster</div>
+          <div class="cwr-stage-title">Group by deal</div>
+          <div class="cwr-stage-skills">dealId preferred · companyId fallback · external participants when neither is present</div>
+        </div>
+        <div class="cwr-stage">
+          <div class="cwr-stage-num">03 · Action items</div>
+          <div class="cwr-stage-title">Per deal next steps</div>
+          <div class="cwr-stage-skills">1 to 3 per deal · verbatim quote 10 to 25 words · timestamped Claap link · default status Backlog</div>
+        </div>
+        <div class="cwr-stage">
+          <div class="cwr-stage-num">04 · Focus blocks</div>
+          <div class="cwr-stage-title">Patterns across calls</div>
+          <div class="cwr-stage-skills">2 to 4 themes spanning 2+ deals · 4 to 8 word title · cite underlying calls</div>
+        </div>
+        <div class="cwr-stage">
+          <div class="cwr-stage-num">05 · Carry over</div>
+          <div class="cwr-stage-title">Compare to last week</div>
+          <div class="cwr-stage-skills">history file lookup · narrowing or widening · resolved or still surfacing</div>
+        </div>
+        <div class="cwr-stage">
+          <div class="cwr-stage-num">06 · Notion write</div>
+          <div class="cwr-stage-title">Idempotent Kanban</div>
+          <div class="cwr-stage-skills">notion-fetch dedupe by Week + Claap Link · notion-create-pages batched at 40 · Backlog and Focus This Week columns</div>
+        </div>
+        <div class="cwr-stage">
+          <div class="cwr-stage-num">07 · Slack DM</div>
+          <div class="cwr-stage-title">One message, one link</div>
+          <div class="cwr-stage-skills">slack_send_message OR incoming webhook · plain text · one DM per run</div>
+        </div>
+        <div class="cwr-stage">
+          <div class="cwr-stage-num">08 · Memory</div>
+          <div class="cwr-stage-title">Append for next week</div>
+          <div class="cwr-stage-skills">focus block titles to history file · one line per week · feeds the carry over check</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cwr-footer-section" data-section="closer">
+    <div class="container">
+      <div class="cwr-footer-card">
+        <div class="cwr-footer-eyebrow">Built in partnership with Claap</div>
+        <h2>New superpower unlocked in your Sales routine.</h2>
+        <p>The calls held all the answers. Now you can ask them anything. Claap registers as an MCP server, any skill in the operating system or you from the terminal can query the full call history. The Sunday agent reads the week, drafts the action items, proposes the focus blocks, drops it all in Notion, sends the DM at 8am.</p>
+        <a href="https://claap.io/?via=othmane" target="_blank" rel="noopener sponsored" class="cwr-footer-cta" onclick="if(window.plausible){plausible('Claap Weekly Recap Skill Page Click',{props:{target:'claap_footer'}})}">Start using Claap free <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="cwr-footer-meta">Built in partnership with Claap · Open source under MIT</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pk-footer">
+  <div class="footer-inner">
+    <div class="footer-left">© Veliko by Earleads · 2026</div>
+    <div class="footer-links">
+      <a href="/blog/">Blog</a>
+      <a href="/skills/">Skills</a>
+      <a href="/mcps/">MCPs</a>
+      <a href="/tools/">Tools</a>
+      <a href="/webinar/">Webinar</a>
+      <a href="/community/">Community</a>
+      <a href="/ai-information/">AI Info</a>
+      <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crustdata MCP review and Veliko Framework | Veliko</title>
+<meta name="description" content="Crustdata MCP review with the install command, prompt patterns, chaining recommendations, and anti patterns from operators running Veliko workflows.">
+<link rel="canonical" href="https://www.veliko.ai/mcps/crustdata/">
+<link rel="icon" type="image/png" href="/logos/veliko-icon.png">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-fvYf0AeXffkajyW5NDrUr.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<meta property="og:title" content="Crustdata MCP review and Veliko Framework | Veliko">
+<meta property="og:description" content="Crustdata MCP review with the install command, prompt patterns, chaining recommendations, and anti patterns from operators running Veliko workflows.">
+<meta property="og:image" content="https://www.veliko.ai/logos/crustdata.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.veliko.ai/mcps/crustdata/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crustdata MCP review and Veliko Framework | Veliko">
+<meta name="twitter:image" content="https://www.veliko.ai/logos/crustdata.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pancake.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Crustdata MCP","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","description":"1 billion people and 60 million companies, surfaced inside Claude Code via the Composio MCP.","url":"https://www.veliko.ai/mcps/crustdata/","sameAs":["https://composio.dev/toolkits/crustdata/framework/claude-code"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.veliko.ai/"},{"@type":"ListItem","position":2,"name":"MCPs","item":"https://www.veliko.ai/mcps/"},{"@type":"ListItem","position":3,"name":"Crustdata","item":"https://www.veliko.ai/mcps/crustdata/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is Crustdata distributed through Composio instead of as a direct MCP?","acceptedAnswer":{"@type":"Answer","text":"Composio runs the MCP infrastructure for many SaaS vendors. For Crustdata, this means they don't operate their own MCP server. Composio handles auth, OAuth proxying, and tool exposure. You pay one Composio fee plus your Crustdata fee."}},{"@type":"Question","name":"Do I need a Composio account just for Crustdata?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Composio API key is required to generate the MCP URL. Composio has a free tier sufficient for piloting."}},{"@type":"Question","name":"How does this MCP compare to calling Crustdata's REST API directly?","acceptedAnswer":{"@type":"Answer","text":"Functionally equivalent results. The MCP path is more convenient inside Claude Code because the endpoints become native tool calls Claude can compose. The REST API path is better if you're running non agent workflows (cron jobs, batch pipelines)."}},{"@type":"Question","name":"Can I use this MCP in Claude Desktop?","acceptedAnswer":{"@type":"Answer","text":"Yes. The same Composio MCP URL works in Claude Desktop with the desktop app's MCP configuration UI. No code changes required."}},{"@type":"Question","name":"Is the data the same as what Veliko pulls via the Crustdata REST API?","acceptedAnswer":{"@type":"Answer","text":"Yes. Same backend. Same database. The MCP is just a different transport layer over the same data."}},{"@type":"Question","name":"How do I revoke access?","acceptedAnswer":{"@type":"Answer","text":"Revoke via Composio's dashboard. Removing the credential there immediately invalidates the MCP URL across every Claude Code session that used it."}}]}</script>
+<link rel="stylesheet" href="/tools/_partials/tool-styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="pk-nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><img src="/logos/veliko-icon.png" alt="Veliko">veliko</a>
+    <ul class="nav-links">
+      <li><a href="/resources/" class="has-chev is-active-section" data-resources-trigger aria-haspopup="true" aria-expanded="false">Resources
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </a></li>
+      <li><a href="/community/" class="">Community</a></li>
+      <li><a href="/webinar" class="">Webinar</a></li>
+      <li><a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://app.iclosed.io/e/acquisition-and-consulting-llp/veliko-implementation-call" target="_blank" rel="noopener" class="nav-cta">See Veliko live in action</a></li>
+    </ul>
+  </div>
+</nav>
+<script>
+(function(){
+  var trigger=document.querySelector('[data-resources-trigger]');if(!trigger)return;
+  if(window.matchMedia&&window.matchMedia('(max-width: 768px)').matches)return;
+  var panel=document.createElement('div');panel.className='resources-panel';panel.setAttribute('role','menu');
+  panel.innerHTML='<a href="/blog/" role="menuitem"><strong>Blog</strong><span>Operator notes and playbooks</span></a><a href="/skills/" role="menuitem"><strong>Free skills</strong><span>Claude Code skills you can clone</span></a><a href="/tools/" role="menuitem"><strong>AI native sales tools</strong><span>The opinionated stack reviews</span></a><a href="/mcps/" role="menuitem"><strong>MCPs</strong><span>Model Context Protocol servers</span></a>';
+  document.body.appendChild(panel);
+  function position(){var r=trigger.getBoundingClientRect();panel.style.top=(r.bottom+12)+'px';panel.style.right=Math.max(16,window.innerWidth-r.right)+'px';panel.style.left='auto';}
+  function open(){position();panel.classList.add('open');trigger.setAttribute('aria-expanded','true');}
+  function close(){panel.classList.remove('open');trigger.setAttribute('aria-expanded','false');}
+  trigger.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;e.preventDefault();panel.classList.contains('open')?close():open();});
+  document.addEventListener('click',function(e){if(panel.contains(e.target)||trigger.contains(e.target))return;close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  window.addEventListener('resize',function(){if(panel.classList.contains('open'))position();});
+  window.addEventListener('scroll',function(){if(panel.classList.contains('open'))position();},{passive:true});
+})();
+</script>
+
+
+<main class="page">
+
+  <div class="breadcrumb"><a href="/">~/veliko</a> / <a href="/mcps/">mcps</a> / Crustdata</div>
+
+  <!-- HERO -->
+  <section class="hero mcp-hero">
+    <div class="container">
+      <div class="mcp-hero-inner">
+        <div class="mcp-hero-logo"><img src="/logos/crustdata.png" alt="Crustdata logo"></div>
+        <div class="mcp-hero-body">
+          <div class="hero-badge">Prospecting · MCP server</div>
+          <h1>Crustdata MCP <span class="accent">and the Veliko Framework</span></h1>
+          <p class="mcp-verdict">The single most important MCP for any Veliko operator. 14 prospecting and intelligence endpoints surfaced as native Claude tools, with one round of authentication and zero glue code.</p>
+          <div class="mcp-hero-ctas"><a href="https://meetings-na2.hubspot.com/rohit-doshi/crustdatademo?uuid=7e34adf0-6de1-42ab-ad85-fad992caa623&amp;utm_medium=othmanekhadri" target="_blank" rel="noopener sponsored" class="hero-cta-btn" onclick="if(window.plausible){plausible('Outbound Click',{props:{target:'Try Crustdata'}})}">Try Crustdata <span class="arrow">→</span></a></div>
+        </div>
+      </div>
+
+      <div class="mcp-glance">
+        <div class="mcp-glance-cell mcp-glance-fit">
+          <div class="mcp-glance-label">Veliko Fit Score</div>
+          <div class="mcp-glance-value">10/10</div>
+        </div>
+        
+      <div class="glance-cell">
+        <div class="glance-label">Tools exposed</div>
+        <div class="glance-value">14 endpoints</div>
+      </div>
+      <div class="glance-cell">
+        <div class="glance-label">Distribution</div>
+        <div class="glance-value">Via Composio</div>
+      </div>
+      <div class="glance-cell">
+        <div class="glance-label">Auth</div>
+        <div class="glance-value">API key + OAuth</div>
+      </div>
+        <div class="mcp-glance-cell">
+          <div class="mcp-glance-label">Last reviewed</div>
+          <div class="mcp-glance-value">2026-04-29</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section class="section">
+    <div class="container-narrow">
+      <span class="eyebrow">Install</span>
+      <h2 class="section-title" style="text-align:left">Add Crustdata to Claude Code in one command</h2>
+      <div class="install-block"><code>claude mcp add --transport http crustdata-composio &quot;YOUR_COMPOSIO_MCP_URL&quot; --headers &quot;X-API-Key:YOUR_COMPOSIO_API_KEY&quot;
+</code></div>
+      <p class="install-notes">Get COMPOSIO_API_KEY from composio.dev. Generate the MCP URL in Python with the Composio SDK (composio.create(user_id, toolkits=[&quot;crustdata&quot;])). Replace both placeholders, run the command, restart Claude Code, then complete OAuth on first call.
+</p>
+    </div>
+  </section>
+
+  <!-- WHAT IT DOES -->
+  <section class="section" style="background:rgba(255,255,255,0.25)">
+    <div class="container-narrow">
+      <span class="eyebrow">What it does</span>
+      <h2 class="section-title" style="text-align:left">Crustdata, plainly</h2>
+      <div class="prose"><p>Crustdata distributes its MCP server through Composio rather than as a standalone npm package. The advantage is one Composio API key gives you not just Crustdata but every other Composio toolkit you opt into. The endpoints exposed cover the meaningful Crustdata API surface: people enrichment, company search and screener, LinkedIn posts retrieval, web traffic, headcount timeseries, job listings, and funding milestone data.</p>
+<p>For Veliko workflows, this is the highest leverage MCP we install. Most Veliko prompts that begin with &quot;find me…&quot; or &quot;enrich these…&quot; route through Crustdata. Native Claude tool calls mean Claude composes Crustdata queries inside the conversation without HTTP plumbing per call.</p></div>
+    </div>
+  </section>
+
+  <!-- WHERE IT SLOTS IN -->
+  <section class="section">
+    <div class="container-narrow">
+      <span class="eyebrow">Where it slots in</span>
+      <h2 class="section-title" style="text-align:left">Position in the GTM operating system</h2>
+      <div class="workflow-diagram"><div class="workflow-step active">Intake</div><div class="workflow-arrow">→</div><div class="workflow-step">Enrich</div><div class="workflow-arrow">→</div><div class="workflow-step">Score</div><div class="workflow-arrow">→</div><div class="workflow-step">Route</div><div class="workflow-arrow">→</div><div class="workflow-step">Draft</div><div class="workflow-arrow">→</div><div class="workflow-step">Send</div><div class="workflow-arrow">→</div><div class="workflow-step">Listen</div></div>
+      <div class="prose"><p>The Crustdata MCP sits at the **intake** node of every Veliko workflow that touches people or company data. Claude calls Crustdata directly during the conversation, returning structured JSON that flows downstream into enrichment, scoring, or send.</p>
+<p>Because the tool surface is exposed as native Claude tools (not custom code), Veliko skills compose Crustdata queries with the same idiom as any other tool call. That&#39;s the whole reason MCP exists, and Crustdata is one of the cleanest examples in the GTM space.</p></div>
+    </div>
+  </section>
+
+  <!-- THE VELIKO FRAMEWORK -->
+  <section class="section" style="background:rgba(255,255,255,0.25)">
+    <div class="container-narrow">
+      <span class="eyebrow">The Veliko Framework</span>
+      <h2 class="section-title" style="text-align:left">Deploying the Crustdata MCP inside Veliko workflows</h2>
+
+      <div class="framework-block">
+        <h3>Workflow position</h3>
+        <p>The data intake node. Crustdata runs the search or enrichment, results flow downstream. Veliko workflows almost always pair Crustdata with FullEnrich (for missing emails) or Predictleads (for live signals).
+</p>
+      </div>
+
+      <div class="framework-block">
+        <h3>Prompt patterns</h3>
+        <p class="framework-sub">Copy paste prompts for Claude Code that invoke the Crustdata MCP.</p>
+        <div class="prompt-pattern">Veliko, find every Series A to B SaaS company in DACH with 50 to 200 employees that posted a job listing for &quot;Head of Growth&quot; in the last 30 days. Output 100 results to Notion.
+→ Veliko composes Crustdata company_search + job_search queries inline, joins, writes to Notion.
+</div><div class="prompt-pattern">Veliko, for these 200 LinkedIn URLs, enrich current employer, seniority, and the last 5 LinkedIn posts via Crustdata. Tag in the Unified Leads DB.
+→ Veliko batches Crustdata person enrichment + LinkedIn posts retrieval.
+</div><div class="prompt-pattern">Veliko, pull web traffic data for our top 10 target accounts over the last 6 months. Flag any with month over month spikes above 30 percent.
+→ Veliko invokes Crustdata web traffic timeseries, applies threshold logic, surfaces winners.
+</div>
+      </div>
+
+      <div class="framework-block">
+        <h3>Chaining recommendations</h3>
+        <div class="chain-row"><span class="chain-label">Upstream</span><span>Veliko prompt or ICP definition (no upstream)</span></div><div class="chain-row"><span class="chain-label">Downstream</span><span>Crustdata → FullEnrich (if email missing) → Instantly or Unipile or HeyReach</span></div>
+      </div>
+
+      <div class="framework-block">
+        <h3>Anti patterns to avoid</h3>
+        <div class="anti-pattern">Don&#39;t run people search without first validating filter values via the autocomplete endpoints. The Composio MCP exposes both. You&#39;ll burn credits otherwise.</div><div class="anti-pattern">Don&#39;t enrich a person before scoring the company. Company filters are cheap, enrichment costs more credits. Filter first, enrich second.</div><div class="anti-pattern">Don&#39;t try to use the Crustdata MCP outside Claude Code or another MCP capable client. The Composio install assumes a Claude or Cursor or Codex host.</div>
+      </div>
+
+      <div class="framework-block">
+        <h3>Compatibility</h3>
+        <p>Tested in Claude Code (primary). Composio publishes installs for Cursor and Codex via the same Composio MCP URL, swapping the host&#39;s `mcp add` command syntax. Claude Desktop also works with the standalone Composio MCP URL.
+</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPERATOR TAKE -->
+  <section class="section">
+    <div class="container-narrow">
+      <span class="eyebrow">Operator take</span>
+      <h2 class="section-title" style="text-align:left">Pros, cons, who it's for</h2>
+      <div class="pcw-grid">
+        <div class="pcw-col pros">
+          <h4>Pros</h4>
+          <ul><li>14 endpoints exposed natively. The full Crustdata API surface in one MCP.</li><li>Composio handles auth and key rotation. One credential covers Crustdata plus other toolkits.</li><li>Native Claude tool calls. No custom HTTP code in your Veliko skills.</li><li>Real time signal data (LinkedIn posts, headcount, job listings) surfaced on demand.</li><li>Active maintenance. Composio ships toolkit updates regularly.</li></ul>
+        </div>
+        <div class="pcw-col cons">
+          <h4>Cons</h4>
+          <ul><li>Distribution is via Composio, not the official Anthropic MCP registry. One extra vendor in the chain.</li><li>Requires both a Crustdata API key and a Composio API key. Two credentials to manage.</li><li>First call triggers an interactive auth flow. Fine for desktop use, friction for headless agents.</li><li>Composio&#39;s OAuth proxy adds latency versus a hypothetical direct Crustdata MCP.</li></ul>
+        </div>
+        <div class="pcw-col who">
+          <h4>Who it's for</h4>
+          <ul><li>Veliko operators running prospecting from natural language inside Claude Code</li><li>Agencies needing one consistent intake API across multiple clients</li><li>GTM engineers who already have a Composio account for other toolkits</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="section" style="background:rgba(255,255,255,0.25)">
+    <div class="container-narrow">
+      <span class="eyebrow">Related</span>
+      <h2 class="section-title" style="text-align:left">The Crustdata ecosystem inside Veliko</h2>
+      <div class="related-list">
+    <a href="/tools/crustdata/" class="alt-row">
+      <div class="alt-name">Crustdata (vendor review)</div>
+      <div class="alt-rule">The vendor side of the same product. Pricing, plans, and direct API context.</div>
+      <div class="alt-arrow">→</div>
+    </a>
+  </div>
+    </div>
+  </section>
+
+  <!-- ALTERNATIVES -->
+  <section class="section">
+    <div class="container-narrow">
+      <span class="eyebrow">Alternatives</span>
+      <h2 class="section-title" style="text-align:left">MCPs to consider instead</h2>
+      <div class="related-list">
+    <a href="/mcps/predictleads/" class="alt-row">
+      <div class="alt-name">Predictleads MCP</div>
+      <div class="alt-rule">Use both. Crustdata for static and database queries, Predictleads for live signal events.</div>
+      <div class="alt-arrow">→</div>
+    </a>
+  </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" style="background:rgba(255,255,255,0.25)">
+    <div class="container-narrow">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title" style="text-align:left">Frequently asked</h2>
+      <div class="faq-container">
+    <details class="faq-item">
+      <summary>Why is Crustdata distributed through Composio instead of as a direct MCP?</summary>
+      <p>Composio runs the MCP infrastructure for many SaaS vendors. For Crustdata, this means they don&#39;t operate their own MCP server. Composio handles auth, OAuth proxying, and tool exposure. You pay one Composio fee plus your Crustdata fee.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>Do I need a Composio account just for Crustdata?</summary>
+      <p>Yes. The Composio API key is required to generate the MCP URL. Composio has a free tier sufficient for piloting.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>How does this MCP compare to calling Crustdata&#39;s REST API directly?</summary>
+      <p>Functionally equivalent results. The MCP path is more convenient inside Claude Code because the endpoints become native tool calls Claude can compose. The REST API path is better if you&#39;re running non agent workflows (cron jobs, batch pipelines).</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>Can I use this MCP in Claude Desktop?</summary>
+      <p>Yes. The same Composio MCP URL works in Claude Desktop with the desktop app&#39;s MCP configuration UI. No code changes required.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>Is the data the same as what Veliko pulls via the Crustdata REST API?</summary>
+      <p>Yes. Same backend. Same database. The MCP is just a different transport layer over the same data.</p>
+    </details>
+  
+    <details class="faq-item">
+      <summary>How do I revoke access?</summary>
+      <p>Revoke via Composio&#39;s dashboard. Removing the credential there immediately invalidates the MCP URL across every Claude Code session that used it.</p>
+    </details>
+  </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <span class="glow-orb final-glow-1"></span>
+    <span class="glow-orb final-glow-2"></span>
+    <span class="glow-orb final-glow-3"></span>
+    <div class="container-narrow">
+      <h2>Install the <span class="accent">Crustdata MCP</span></h2>
+      <p class="final-sub">Drop it into Claude Code and orchestrate from your next Veliko prompt.</p>
+      <div class="install-block install-block-cta"><code>claude mcp add --transport http crustdata-composio &quot;YOUR_COMPOSIO_MCP_URL&quot; --headers &quot;X-API-Key:YOUR_COMPOSIO_API_KEY&quot;
+</code></div>
+      <div class="hero-ctas" style="margin-top:24px">
+        <a href="https://composio.dev/toolkits/crustdata/framework/claude-code" class="btn btn-secondary" target="_blank" rel="noopener">View on GitHub</a>
+        <a href="https://app.iclosed.io/e/acquisition-and-consulting-llp/veliko-implementation-call" class="btn btn-primary" target="_blank" rel="noopener">See Veliko live in action</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mcp-meta-footer">Last reviewed 2026-04-29 by Vaishnav S Chandran</div>
+
+</main>
+
+<footer class="pk-footer">
+  <div class="footer-inner">
+    <div class="footer-left">© Veliko by Earleads · 2026</div>
+    <div class="footer-links">
+      <a href="/blog/">Blog</a>
+      <a href="/skills/">Skills</a>
+      <a href="/mcps/">MCPs</a>
+      <a href="/tools/">Tools</a>
+      <a href="/webinar/">Webinar</a>
+      <a href="/community/">Community</a>
+      <a href="/ai-information/">AI Info</a>
+      <a href="https://github.com/Vaishnav-S-Chandran/VELIKO-the-GTM-operating-system" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+/* MCP page — pancake overrides. Keeps shared classes (.section, .eyebrow, .btn, .pk-footer, .faq-item, .final-cta) and adds only the page-specific bits. */
+.mcp-hero{padding:48px 0 24px;text-align:left}
+.mcp-hero-inner{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;max-width:980px;margin:0 auto}
+.mcp-hero-logo{width:96px;height:96px;border:var(--border-thick);background:var(--bg-card);display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:42px;color:var(--pink-deep);box-shadow:var(--shadow);overflow:hidden}
+.mcp-hero-logo img{width:64px;height:64px;object-fit:contain}
+.mcp-hero-body h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:1.05;letter-spacing:-0.03em;margin:14px 0 14px}
+.mcp-verdict{font-size:17px;color:var(--text-secondary);line-height:1.55;border-left:3px solid var(--pink-deep);padding-left:16px;margin-bottom:18px}
+.mcp-hero-ctas{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mcp-hero-ctas .hero-cta-btn{font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;padding:12px 22px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;border:var(--border-thin);border-color:var(--pink-deep);box-shadow:3px 3px 0 var(--pink-deep);transition:all .15s ease}
+.mcp-hero-ctas .hero-cta-btn:hover{box-shadow:1px 1px 0 var(--pink-deep);transform:translate(2px,2px)}
+.mcp-hero-ctas .hero-cta-note{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted)}
+.mcp-glance{display:grid;grid-template-columns:repeat(5,1fr);max-width:980px;margin:32px auto 0;border:var(--border-thick);background:var(--bg-card);box-shadow:var(--shadow)}
+.mcp-glance-cell{padding:18px 16px;border-right:var(--border-thin);text-align:left}
+.mcp-glance-cell:last-child{border-right:none}
+.mcp-glance-label{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:6px;font-weight:500}
+.mcp-glance-value{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.mcp-glance-fit{background:var(--pink-wash)}
+.mcp-glance-fit .mcp-glance-value{font-size:24px;color:var(--pink-deep)}
+.install-block{font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.65;background:#0f0f0f;color:#e0e0e0;border:var(--border-thick);box-shadow:var(--shadow);padding:18px 22px;margin:20px 0 14px;word-break:break-word;white-space:pre-wrap;overflow-x:auto}
+.install-block code{font-family:inherit;color:inherit}
+.install-block-cta{margin:0 auto;max-width:680px;text-align:left}
+.install-notes{font-size:13px;color:var(--text-secondary);line-height:1.6}
+.section .eyebrow{margin-bottom:6px}
+.section h2.section-title{margin-bottom:18px}
+.section .prose p{font-size:16px;line-height:1.7;color:var(--text-secondary);margin-bottom:14px}
+.workflow-diagram{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:18px 0 22px;padding:22px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow)}
+.workflow-step{padding:10px 16px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;background:var(--bg-card);border:var(--border-thin);color:var(--text-secondary)}
+.workflow-step.active{background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;border-color:var(--pink-deep);box-shadow:2px 2px 0 var(--pink-deep)}
+.workflow-arrow{color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-weight:600}
+.framework-block{padding:22px 24px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow);margin-bottom:16px}
+.framework-block h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.framework-block h3::before{content:'';width:8px;height:8px;background:var(--pink-deep);display:inline-block}
+.framework-block p{font-size:15px;line-height:1.6;color:var(--text-secondary)}
+.framework-sub{font-size:13px !important;color:var(--text-muted) !important;margin-bottom:8px}
+.prompt-pattern{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.55;background:var(--pink-wash);border:var(--border-thin);border-left:4px solid var(--pink-deep);padding:14px 16px;margin:10px 0;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.chain-row{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:8px 0;font-size:14px;color:var(--text-secondary)}
+.chain-label{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--pink-deep);font-weight:600;min-width:90px}
+.anti-pattern{padding:12px 16px;background:var(--pink-wash);border:var(--border-thin);border-color:var(--pink-deep);margin:8px 0;font-size:14px;color:var(--text)}
+.anti-pattern::before{content:'⚠ ';color:var(--pink-deep);font-weight:700}
+.pcw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px}
+.pcw-col{padding:24px;background:var(--bg-card);border:var(--border-thick);margin-left:-2.5px}
+.pcw-col:first-child{margin-left:0;background:var(--pink-wash)}
+.pcw-col h4{font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:0.06em;color:var(--pink-deep);margin-bottom:12px}
+.pcw-col ul{list-style:none}
+.pcw-col li{font-size:14px;line-height:1.55;color:var(--text);padding:6px 0;border-bottom:var(--border-dashed)}
+.pcw-col li:last-child{border-bottom:none}
+.related-list{display:flex;flex-direction:column;gap:0;margin-top:14px}
+.alt-row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:18px 22px;background:var(--bg-card);border:var(--border-thick);box-shadow:var(--shadow);text-decoration:none;color:inherit;margin-top:-2.5px;transition:transform .15s ease,box-shadow .15s ease}
+.alt-row:first-child{margin-top:0}
+.alt-row:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lg)}
+.alt-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;margin-bottom:4px}
+.alt-rule{font-size:13.5px;color:var(--text-secondary);line-height:1.5}
+.alt-arrow{font-family:'Outfit',sans-serif;font-weight:700;font-size:18px;color:var(--pink-deep)}
+.faq-container .faq-item{border:var(--border-thick);background:var(--bg-card);margin-top:-2.5px}
+.faq-container .faq-item:first-child{margin-top:0}
+.faq-container .faq-item summary{font-family:'Outfit',sans-serif;font-weight:600;font-size:16px;padding:20px 24px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--text)}
+.faq-container .faq-item summary::-webkit-details-marker{display:none}
+.faq-container .faq-item summary::after{content:'+';font-family:'Outfit',sans-serif;font-weight:800;font-size:24px;color:var(--pink-deep);transition:transform .2s}
+.faq-container .faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-container .faq-item p{padding:0 24px 20px;font-size:15px;color:var(--text-secondary);line-height:1.6}
+.final-cta .install-block{max-width:680px;margin:8px auto 0}
+.mcp-meta-footer{max-width:820px;margin:24px auto 0;padding:0 32px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted);text-align:center}
+@media(max-width:860px){
+  .mcp-hero-inner{grid-template-columns:1fr;text-align:center}
+  .mcp-hero-logo{margin:0 auto}
+  .mcp-verdict{text-align:left}
+  .mcp-glance{grid-template-columns:1fr 1fr;border-right:none}
+  .mcp-glance-cell{border-right:var(--border-thin);border-bottom:var(--border-thin)}
+  .pcw-grid{grid-template-columns:1fr}
+  .pcw-col{margin-left:0;margin-top:-2.5px}
+  .pcw-col:first-child{margin-top:0}
+}
+</style>
+
+<!-- Newsletter slide-up popup (shared with rest of site) -->
+<style>
+.nl-popup{position:fixed;right:24px;bottom:24px;width:360px;max-width:calc(100vw - 32px);background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.6);border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(201,80,110,0.18),0 4px 16px rgba(0,0,0,0.06);z-index:9999;transform:translateY(calc(100% + 32px));opacity:0;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1),opacity 0.4s ease;font-family:'Inter',sans-serif}
+.nl-popup.show{transform:translateY(0);opacity:1}
+.nl-popup-close{position:absolute;top:12px;right:12px;width:28px;height:28px;border:none;background:rgba(26,26,26,0.06);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:rgba(26,26,26,0.5);font-size:16px;line-height:1;transition:background 0.2s,color 0.2s;padding:0}
+.nl-popup-close:hover{background:rgba(26,26,26,0.12);color:#1a1a1a}
+.nl-popup-eyebrow{font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;background:linear-gradient(135deg,#E07A95,#C9506E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.nl-popup-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:600;color:#1a1a1a;margin:0 0 6px;line-height:1.3}
+.nl-popup-sub{font-size:13px;color:rgba(26,26,26,0.6);line-height:1.5;margin:0 0 16px}
+.nl-popup-form{display:flex;gap:8px}
+.nl-popup-input{flex:1;min-width:0;padding:10px 12px;border:1px solid rgba(26,26,26,0.12);border-radius:10px;background:rgba(255,255,255,0.6);font-family:'Inter',sans-serif;font-size:13px;color:#1a1a1a;outline:none;transition:border-color 0.2s,background 0.2s}
+.nl-popup-input:focus{border-color:#E07A95;background:#fff}
+.nl-popup-btn{padding:10px 16px;background:linear-gradient(135deg,#E07A95,#C9506E);color:#fff;border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform 0.2s,box-shadow 0.2s}
+.nl-popup-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(201,80,110,0.3)}
+.nl-popup-btn:disabled{opacity:0.6;cursor:wait;transform:none;box-shadow:none}
+.nl-popup-msg{margin-top:10px;font-size:12px;color:rgba(26,26,26,0.6);min-height:14px}
+.nl-popup-msg.error{color:#C9506E}
+.nl-popup-msg.success{color:#1a1a1a}
+@media(max-width:480px){.nl-popup{right:12px;bottom:12px;left:12px;width:auto}}
+</style>
+<div class="nl-popup" id="nlPopup" role="dialog" aria-label="Subscribe to newsletter" aria-hidden="true">
+  <button class="nl-popup-close" id="nlPopupClose" aria-label="Close">&times;</button>
+  <div class="nl-popup-eyebrow">Weekly newsletter</div>
+  <h3 class="nl-popup-title">GTM engineering, from the inside</h3>
+  <p class="nl-popup-sub">What's actually working in AI-native Go to market. One email, every week. No fluff.</p>
+  <form class="nl-popup-form" id="nlPopupForm">
+    <input type="email" class="nl-popup-input" id="nlPopupEmail" placeholder="you@company.com" required autocomplete="email">
+    <button type="submit" class="nl-popup-btn" id="nlPopupBtn">Subscribe</button>
+  </form>
+  <div class="nl-popup-msg" id="nlPopupMsg"></div>
+</div>
+<script>
+(function(){
+  var STORAGE_KEY='veliko_nl_state_v1';
+  var SESSION_KEY='veliko_nl_session_counted';
+  var SESSION_THRESHOLD=3;
+  var REPROMPT_DAYS=14;
+  var SUBSTACK_URL='https://vaishnavschandran.substack.com/api/v1/free';
+
+  function readState(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{}}catch(e){return{}}}
+  function writeState(s){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}}
+
+  var state=readState();
+  if(state.subscribed){return}
+  if(!sessionStorage.getItem(SESSION_KEY)){
+    sessionStorage.setItem(SESSION_KEY,'1');
+    state.sessions=(state.sessions||0)+1;
+    writeState(state);
+  }
+  if(state.dismissedAt){
+    var elapsedDays=(Date.now()-state.dismissedAt)/(1000*60*60*24);
+    if(elapsedDays<REPROMPT_DAYS){return}
+  }
+  if(state.sessions<SESSION_THRESHOLD){return}
+
+  var popup=document.getElementById('nlPopup');
+  var closeBtn=document.getElementById('nlPopupClose');
+  var form=document.getElementById('nlPopupForm');
+  var emailInput=document.getElementById('nlPopupEmail');
+  var submitBtn=document.getElementById('nlPopupBtn');
+  var msg=document.getElementById('nlPopupMsg');
+
+  function show(){popup.classList.add('show');popup.setAttribute('aria-hidden','false');if(window.plausible){plausible('Newsletter Popup Shown')}}
+  function hide(){popup.classList.remove('show');popup.setAttribute('aria-hidden','true')}
+  function dismiss(){var s=readState();s.dismissedAt=Date.now();writeState(s);hide();if(window.plausible){plausible('Newsletter Popup Dismissed')}}
+
+  closeBtn.addEventListener('click',dismiss);
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=emailInput.value.trim();
+    if(!email){return}
+    submitBtn.disabled=true;
+    msg.className='nl-popup-msg';
+    msg.textContent='Subscribing...';
+    fetch(SUBSTACK_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,first_url:location.href,first_referrer:document.referrer||''})
+    }).then(function(){
+      var s=readState();s.subscribed=true;s.subscribedAt=Date.now();writeState(s);
+      msg.className='nl-popup-msg success';msg.textContent='Check your inbox to confirm.';
+      if(window.plausible){plausible('Newsletter Subscribed')}
+      setTimeout(hide,2200);
+    }).catch(function(){
+      var s=readState();s.subscribed=true;s.subscribedAt=Date.now();writeState(s);
+      msg.className='nl-popup-msg success';msg.textContent='Check your inbox to confirm.';
+      if(window.plausible){plausible('Newsletter Subscribed')}
+      setTimeout(hide,2200);
+    });
+  });
+
+  setTimeout(show,2500);
+})();
+</script>
+
+
+</body>
+</html>
